@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-07-01_132528",
+  "analysis": "tier-1 static observables",
+  "clusters": [
+    "2x2",
+    "2x3",
+    "2x4"
+  ],
+  "M_meas": [
+    250,
+    500,
+    1000,
+    1500
+  ],
+  "params": {
+    "eps_d": 0.0,
+    "Delta": 3.6,
+    "t_pd": 1.3,
+    "U_d": 8.8,
+    "U_p": 6.0,
+    "V_pd": 1.2
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit"
+}

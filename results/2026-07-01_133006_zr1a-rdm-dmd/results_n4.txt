@@ -1,0 +1,33 @@
+ZR-1a DMD pass, N=4 (parent) (Cu4O12, ZR orbital, HS)
+  GS gap=0.0513 (non-degenerate)   retention=0.9856
+  CHECK Tr(Gamma_P)=12.00000 (want N(N-1)=12)   Tr(Gamma_full)=11.90924 (<= that; leakage)
+  CHECK max |Gram - direct| (Gamma_P spot) = 0.00e+00
+  CHECK ||contract(Gamma_P)->rho1||: Tr=4.00000 (want N=4)
+  CHECK ||Gamma_full - Gamma_full^T|| = 0.00e+00
+
+  D2_projection (shape) = 0.08%    (raw 0.78%)
+
+  D2_model (shape, best of 48 starts) = 0.07%   [15/48 restarts converged near best]
+  (D2_model and D2_projection are separate distances to Gamma_full; not additive -- the fitted
+   model can be incidentally closer than the projected state. Reporting both, not their diff.)
+
+  fitted couplings (unit-norm direction; mean +/- restart-std; |mean| sorted):
+       J: +0.466 +/- 0.146  <-- UNSTABLE
+       U: +0.461 +/- 0.118  <-- UNSTABLE
+      Pp: -0.244 +/- 0.153  <-- UNSTABLE
+      Jp: -0.229 +/- 0.188  <-- UNSTABLE
+      Vp: -0.222 +/- 0.188  <-- UNSTABLE
+       P: +0.106 +/- 0.169  <-- UNSTABLE
+       V: -0.098 +/- 0.232  <-- UNSTABLE
+       t: +0.080 +/- 0.185  <-- UNSTABLE
+      tp: -0.071 +/- 0.211  <-- UNSTABLE
+      Xp: +0.066 +/- 0.150  <-- UNSTABLE
+      t3: +0.029 +/- 0.152  <-- UNSTABLE
+       X: +0.008 +/- 0.189  <-- UNSTABLE
+
+  max restart-std over couplings = 0.232  (NON-IDENTIFIABLE directions present)
+  Jacobian d(Gamma_model)/dg at best fit: numerical rank = 2/12  (=> 10 coupling direction(s) unconstrained by the two-body RDM)
+    singular values (relative): 1.0e+00  8.3e-03  6.3e-11  4.2e-11  1.6e-11  1.3e-11  9.4e-12  7.0e-12  5.9e-12  5.1e-12  4.3e-12  2.7e-12
+  sensitive coupling directions (right singular vectors; which couplings the RDM actually sees):
+    dir 1 (rel sv 1.0e+00):  X=+0.70  t=+0.70  Xp=-0.08  t3=+0.08  J=-0.05
+    dir 2 (rel sv 8.3e-03):  t3=-0.57  Xp=+0.57  Pp=+0.29  Vp=+0.29  V=-0.28

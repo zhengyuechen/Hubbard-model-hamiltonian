@@ -1,0 +1,271 @@
+% =====================================================================
+%  Computational summary: ED, NQS, and DMRG on the Emery Cu-O model
+%  A methods+results census of every solver used in the
+%  Hubbard-model-hamiltonian program.
+%
+%  Compile:  pdflatex computational-summary-ed-nqs-dmrg
+%            pdflatex computational-summary-ed-nqs-dmrg   % (refs)
+%  No external image files (tables only) -> compiles anywhere.
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\definecolor{good}{HTML}{1D9E75}
+\definecolor{warn}{HTML}{C0392B}
+\definecolor{mut}{HTML}{6b6b6b}
+\newcommand{\ok}[1]{\textcolor{good}{#1}}
+\newcommand{\no}[1]{\textcolor{warn}{#1}}
+\newcommand{\Eb}{E_{\mathrm{b}}}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\bfseries Computational summary of the cuprate downfolding program:\\
+exact diagonalization, neural quantum states, and DMRG}
+\author{J.\ Chen\thanks{Placeholder author/affiliation --- edit before use.}\\[2pt]
+\small Department of Physics, Washington University in St.\ Louis}
+\date{July 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This note is a census of every solver used against the three-band Emery Cu--O (cuprate) model in
+this program, what each computed, and what it established. \textbf{Exact diagonalization (ED)} carried
+the discovery phase --- the configuration-adaptive / beyond-Hubbard premise came back \emph{negative}
+(the extended-Hubbard vocabulary fully spans the effective model), and two pairing probes returned
+nulls --- but ED is capped near $4$-copper clusters. \textbf{Neural quantum states (NQS)} were tested
+as a cheap route past that cap and \emph{failed the reliability bar}: a plain restricted Boltzmann
+machine (RBM) is unsound for the Hubbard ground state. \textbf{DMRG} is the tool that succeeded: it is
+validated against ED to $\sim\!10^{-13}$, certified to $\sim\!10^{-10}$ on ED-impossible clusters
+($3\!\times\!3$, $4.5\!\times\!10^8$ states), and used to compute pair binding and static observables on
+Emery ladders to $8$ copper. The physics verdicts are stated at the honest altitude the data support:
+the downfolding null is robust; the pairing question on ladders is \emph{unresolved}, not negative.
+\end{abstract}
+
+\section{The model}
+All three solvers target the Emery three-band Hamiltonian in the hole representation on bridging-oxygen
+Cu--O clusters, at parent filling (one hole per Cu, $S_z$ minimal) unless a doping is stated:
+\[
+H=\sum_{i}\varepsilon_i\,n_i
+ +\sum_{\langle pd\rangle}t_{pd}\big(c^{\dagger}_{p}c_{d}+\text{h.c.}\big)
+ +U_d\!\sum_{d}n_{d\uparrow}n_{d\downarrow}
+ +U_p\!\sum_{p}n_{p\uparrow}n_{p\downarrow}
+ +V_{pd}\!\sum_{\langle pd\rangle}n_{p}n_{d}.
+\]
+Parameters (eV-scale, cuprate-typical), used identically across ED and DMRG:
+\begin{center}\small
+\begin{tabular}{ccccccc}
+\toprule
+$\varepsilon_d$ & $\Delta$ (O site) & $t_{pd}$ & $U_d$ & $U_p$ & $V_{pd}$ \\
+\midrule
+$0.0$ & $3.6$ & $1.3$ & $8.8$ & $6.0$ & $1.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Energies below are in these units. The NQS probe (Sec.~\ref{sec:nqs}) instead used the single-band
+Fermi--Hubbard model as a methodological test bed.
+
+\section{Exact diagonalization (ED)}
+ED (dense / sparse Lanczos, \texttt{scipy.eigsh}) served two roles: the discovery engine of the
+downfolding program, and the trusted reference that later validates DMRG. All ED verdicts were
+pre-registered and adversarially checked; each ``discovery'' listed below is one that a guard
+\emph{stopped}.
+
+\paragraph{Downfolding program (the central negative result).}
+On Cu$_2$O$_7$ and the full Cu$_4$O$_{12}$ plaquette (sparse Lanczos, up to a $2.0\!\times\!10^5$-state
+doped sector, symmetry-clean), the configuration-adaptive premise was disconfirmed at three coherent
+checkpoints:
+\begin{itemize}\itemsep2pt
+\item \textbf{Carrier character:} the doped hole is oxygen-rich ($\sim\!81\%$, edge-inflated) and
+uniformly delocalized over the plaquette --- \emph{known} Zhang--Rice / charge-transfer physics, not a
+new adaptive object.
+\item \textbf{Operator hunt (Phase 2):} on a conditioning-clean low-energy sub-manifold, the known
+extended-Hubbard / $t$--$J$ vocabulary \emph{fully spans} the effective model (weight outside
+$\approx 0$); $t$ and $U\!\approx\!9\text{--}10\,t$ are pinned; \no{no novel operator}. A joint
+cross-sector fit is filling-\emph{independent} to $0.8\%$.
+\item \textbf{Injected beyond-Hubbard source (item 6):} an occupation-dependent (breathing) $U$ added by
+construction is \emph{buried} into a $\sim\!0.5\%$ renormalized static $U$ --- $R_2(\le\!2\text{-body})$
+never rises. The strongest form of the null.
+\end{itemize}
+
+\paragraph{Pairing probes (two nulls).}
+\begin{itemize}\itemsep2pt
+\item \textbf{Direction 1 (static dark states):} the one-band-``dark'' charge-transfer states carry more
+pair \emph{density} but their off-diagonal $d$-wave \emph{coherence} (the genuine pairing measure) is
+$\approx 0$, as in the retained states --- no hidden $d$-wave. Bounded: $4$ Cu is too small to host pair
+coherence in either group.
+\item \textbf{Direction 2 / Gate 0 (dynamical vertex):} the dark-mediated dynamical pair vertex
+$M(z)=P^{\mathsf T}W(z)P$ is machine-zero ($|M|\!\sim\!10^{-25}$) at both fillings --- the ``dark'' CT
+states are one-band-orthogonal ($\|A_d\|^2\!\sim\!10^{-24}$), so the second-order downfold has nothing to
+mediate. A \emph{structurally vacuous} null, not a measured negative; well-posed only with a
+bath/embedding or a larger cluster.
+\end{itemize}
+
+\paragraph{ED reference energies and the wall.}
+ED is exact where the Hilbert space is tractable and is the gate that later validates DMRG:
+\begin{center}\small
+\begin{tabular}{lccrr}
+\toprule
+cluster & orbitals & holes & $E_{\mathrm{ED}}$ & sector dim \\
+\midrule
+$2\!\times\!2$ (Cu$_4$O$_4$) & 8 & 4 & $-2.661796$ & $1{,}820$ \\
+$2\!\times\!3$ (Cu$_6$O$_7$) & 13 & 6 & $-4.555834$ & $230{,}230$ \\
+$2\!\times\!4$ (Cu$_8$O$_{10}$) & 18 & 8 & \no{--- infeasible} & $3.0\!\times\!10^{7}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The ED boundary:} tractable to $\sim\!4$-copper clusters and $\sim\!10^{5}$-state sectors; the
+multi-band operator-content question needs a retained space $k\gtrsim 107$ that $4$-site ED cannot reach.
+This wall is precisely what motivated NQS and DMRG.
+
+\section{Neural quantum states (NQS)}\label{sec:nqs}
+NQS were tested as a fresh, mesh-free route past the ED wall (NetKet; env \texttt{NQS}). To have an exact
+reference, the probe used the single-band Fermi--Hubbard model at half filling, $U/t=8$, on $2\!\times\!3$
+($6$ sites, Hilbert dim $400$), complex RBM ($\alpha=4$), best of $3$ seeds, with the sampled Monte-Carlo
+energy reported \emph{beside} the exact variational energy $\langle\psi|H|\psi\rangle$.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+method & $E$ (MC) & $E$ (true) & err(MC) & err(true) \\
+\midrule
+exact (Lanczos) & $-2.3108$ & --- & --- & --- \\
+RBM $+$ SR & \no{diverged} & --- & --- & --- \\
+RBM $+$ Adam & $-1.3350$ & $-1.1701$ & $42.2\%$ & $49.4\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Verdict: a plain RBM is unsound here.} Stochastic reconfiguration \emph{diverges} on every seed;
+in its pre-divergence transient the MC energy drops \emph{below} the true variational energy (the
+optimizer momentarily fools its own sampler), which is what produced sub-ground-state values and NaNs in
+the original size scan. Adam is stable and honest (MC $\approx$ true) but $\sim\!49\%$ above exact --- the
+ansatz simply does not represent the ground state; a fermion-aware backbone (\texttt{Slater2nd}) did not
+train in this setup. A literature review confirms NQS reaches $16\!\times\!16$ single-band Hubbard but
+\emph{no} NQS work treats the three-band Emery model. \no{NQS is ruled out} as the cheap beyond-ED tool
+for this program; a trustworthy build is research-scale (fermion-aware ansatz $+$ exact-variational
+validation), not a one-file demo.
+
+\section{DMRG --- the tool that worked}
+DMRG (\texttt{block2} quantum-chemistry interface; SZ symmetry; Fiedler reordering; staged bond-dimension
+schedule with early stop) is the solver that both validates against ED and reaches genuinely
+ED-impossible sizes. The Emery integrals map to \texttt{block2} as $h_{1e}$ (site energy / hopping),
+$g_{2e}[p,p,p,p]$ (Hubbard $U$), $g_{2e}[p,p,q,q]$ ($V_{pd}$).
+
+\subsection{Benchmark and certification}
+\begin{center}\small
+\begin{tabular}{lccr r c l r}
+\toprule
+cluster & orb & holes & $E_{\mathrm{DMRG}}$ & $E/$hole & $M_{\max}$ & validation & wall time\\
+\midrule
+$2\!\times\!2$ & 8  & 4  & $-2.661796$ & $-0.665$ & 500  & \ok{ED gate, $4\!\times\!10^{-13}$} & 1 s\\
+$2\!\times\!3$ & 13 & 6  & $-4.555834$ & $-0.759$ & 500  & \ok{ED gate, $4\!\times\!10^{-13}$} & 11 s\\
+$2\!\times\!4$ & 18 & 8  & $-6.448423$ & $-0.806$ & 1000 & \ok{conv.\ cert., $\sim\!2\!\times\!10^{-11}$} & 42 s\\
+$3\!\times\!3$ & 21 & 9  & $-7.647894$ & $-0.850$ & 4000 & \ok{conv.\ cert., $\sim\!1\!\times\!10^{-10}$} & 527 s\\
+$4\!\times\!4$ & 40 & 16 & $-15.068937$ & $-0.942$ & 2000 & \no{NOT converged (upper bound)} & 86 min\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Reads.} (i)~The identical $2\!\times\!4$ went $39$ min (un-tuned) $\to 42$ s with multithreading
+$+$ reordering $+$ a staged schedule ($\sim\!55\times$), while $2\!\times\!2/2\!\times\!3$ still match ED
+to $4\!\times\!10^{-13}$ (tuning did not corrupt the result). (ii)~$3\!\times\!3$ ($4.5\!\times\!10^{8}$
+states) converged exactly in $9$ min --- far past ED. Since ED is infeasible there, correctness is
+certified \emph{internally} from the variational convergence tail: the per-$M$ energy decrement is
+geometric (ratio $r$), giving a residual $R=\Delta E_{\mathrm{last}}\,r/(1-r)\sim 10^{-10}$--$10^{-11}$,
+the DMRG analog of the ED gap. (iii)~$4\!\times\!4$ (width-4 2D, $2.7\!\times\!10^{16}$ states) did
+\emph{not} converge ($\Delta E\!\sim\!3.5\!\times\!10^{-3}$ still falling at $M{=}2000$); its energy is a
+variational \emph{upper bound}. The practical ceiling is $2$-leg ladders and $3\!\times\!3$; wide 2D is
+out of reach for a cheap exact answer.
+
+\subsection{Two-hole pair binding on doped ladders}
+$\Eb=E(N{+}2)+E(N)-2E(N{+}1)$ (parent-referenced, hole-doped, spin-scanned for the ground state);
+$\Eb<0$ would mean the two doped holes bind. Each energy is convergence-certified and its residual
+propagated into the error bar.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+cluster (2-leg, $L$) & $E(N)$ & $E(N{+}1)$ & $E(N{+}2)$ & $\Eb$ \\
+\midrule
+$2\!\times\!2$ ($L{=}2$) & $-2.661796$ & $+1.319716$ & $+5.624889$ & $+0.3237$ \\
+$2\!\times\!3$ ($L{=}3$) & $-4.555834$ & $-0.977323$ & $+2.855990$ & $+0.2548$ \\
+$2\!\times\!4$ ($L{=}4$) & $-6.448423$ & $-3.012117$ & $+0.580097$ & $+0.1559$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+No binding on any ladder ($\Eb>0$), but $\Eb$ falls monotonically with length (decrements accelerating).
+\textbf{Verdict: unresolved.} These are all $2$-leg ladders (a length sweep at $\delta=2/N_{\mathrm{Cu}}=
+50\%\!\to\!33\%\!\to\!25\%$); the sign of the $L\!\to\!\infty$ asymptote --- confinement decaying to $0^+$
+(no binding) vs.\ approach to a bound pair ($\Eb<0$) --- is not fixed by three points, and open boundaries
+bias $\Eb$ positive, so $\Eb>0$ at short length is also what a \emph{pairing} system shows.
+
+\subsection{Static observables (in-hand ladders)}
+Ground-state observables on $2\!\times\!2/2\!\times\!3/2\!\times\!4$ using \texttt{block2} operators each
+validated against exact ED before use (density from the 1-particle density matrix; $\langle
+S_i\!\cdot\!S_j\rangle$ and the singlet bond-pair correlation matched to independent ED to $\ge\!6$ digits).
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+cluster & Cu & $\langle S\!\cdot\!S\rangle_{\mathrm{NN}}$ (parent) & doped$\to$O & doped$\to$Cu & spin gap $\Delta_s$ \\
+\midrule
+$2\!\times\!2$ & 4 & $-0.386$ & $+1.51$ & $+0.49$ & $0.0704$ \\
+$2\!\times\!3$ & 6 & $-0.332$ & $+1.55$ & $+0.45$ & $0.0574$ \\
+$2\!\times\!4$ & 8 & $-0.311$ & $+1.47$ & $+0.53$ & $0.0503$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Solid (local quantities).} (i)~\emph{Zhang--Rice:} of $2$ added holes, $\sim\!1.5$ ($\approx75\%$)
+land on oxygen --- the doped carriers form O/ligand states, as three-band physics requires. (ii)~\emph{AFM
+parent} with a \emph{finite, flattening spin gap} $\Delta_s=0.070\!\to\!0.050$ (a $2$-leg rung-singlet
+gap; the textbook pairing precursor).
+\textbf{Unresolved (pairing).} A lumped off-diagonal $d$-wave coherence \emph{cannot} discriminate
+power-law (pairing) from exponential (no pairing) decay on a quasi-1D ladder, and the size ``trend''
+originally reported was a normalization artifact (the raw off-diagonal $d$-wave is non-monotonic,
+$0.219\!\to\!0.337\!\to\!0.201$, over a $2\times$ doping sweep). The discriminating measurement --- the
+pair correlation $P(r)$ vs.\ $r$ with the $d$-form factor, against a single-band ladder control --- was
+not computed. The honest statement is symmetric: \emph{consistent with no pairing, but equally consistent
+with quasi-condensed power-law $d$-wave that these clusters and this scalar cannot resolve.}
+
+\section{Synthesis}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.0cm} p{3.3cm} p{6.6cm} p{2.4cm}}
+\toprule
+\textbf{method} & \textbf{reach} & \textbf{what it established} & \textbf{status}\\
+\midrule
+ED & $\le\!4$ Cu; sectors $\lesssim\!10^{5}$--$10^{6}$ states &
+Downfolding premise \no{negative} (extended-Hubbard spans; no novel operator; filling-independent).
+Two pairing nulls (static coherence $\approx0$; dynamical vertex vacuous). Exact reference for DMRG. &
+\ok{done; capped by size}\\
+NQS & single-band $2\!\times\!3$ (validated); no reliable $>\!6$ site &
+Plain RBM \no{unsound}: SR diverges/fools its MC estimator; Adam stable but $\sim\!49\%$ above exact; no
+three-band NQS exists. &
+\no{ruled out (naive)}\\
+DMRG & ladders $+$ $3\!\times\!3$ exact; $4\!\times\!4$ bound only &
+Validated vs ED to $10^{-13}$; certified to $10^{-10}$ on $10^{8}$-state clusters. Pair binding
+(\emph{unresolved}); Zhang--Rice $+$ AFM $+$ finite spin gap (solid); ladder $d$-wave pairing
+(\emph{unresolved}). &
+\ok{working tool}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Bottom line.} The program's durable result is an ED-established \emph{negative}: on
+Cu--O clusters the one-band/extended-Hubbard description is not beaten by a hidden operator. NQS could not
+extend that reach reliably. DMRG did --- it is now a validated, performance-mapped tool that reaches
+$3\!\times\!3$ exactly and Emery ladders to $8$ Cu, where it confirms correct charge-transfer chemistry
+(Zhang--Rice, AFM, a spin gap) but leaves the ladder pairing question \emph{open}, pending the
+correlation-decay diagnostic and a single-band control that were deliberately not yet run.
+
+\vfill
+{\footnotesize\color{mut}\noindent Sources: \texttt{DMRG/} benchmark, pair-binding, and observables
+records (2026-06-29, 2026-07-01) and their dated write-ups; \texttt{docs/} ED/downfolding findings;
+\texttt{NQS/FINDINGS.md}. Pairing verdicts stated post adversarial self-review (2026-07-01): the ladder
+$d$-wave claim was corrected from ``null'' to ``unresolved.''}
+\end{document}

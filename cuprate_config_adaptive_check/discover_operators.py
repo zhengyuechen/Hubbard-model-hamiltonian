@@ -20,10 +20,21 @@ Setup
                          leave-one-sector-out cross-validation was tested and is WORSE -- it mixes
                          extrapolation directions and gets fooled into promoting decoys.
 
-Ground truth (from the audited program, confirmed by exp1/exp3): V is a genuine extended-Hubbard
-term; X, P and the decoys are NOT warranted for these clusters -- they overfit. A correct discovery
-engine must recover exactly that, and must discover NOTHING in the Hubbard limit (Delta -> inf),
-where {t,U} is already exact.
+Verdict (2026-07-01, after the multistart + stability-margin fix): under a reproducible identification
+protocol -- multistart to the global in-sample minimum, and an operator promoted only if its held-out
+improvement exceeds k_margin=2 times its restart-to-restart spread -- NO operator is robustly warranted
+on these clusters. V is the leading candidate (its held-out improvement ~0.6 is cleanly separated from
+every decoy, all <=0), but it is UNDER-IDENTIFIED: the improvement is only ~1.7 sigma of its restart
+spread, so a conservative discovery bar does not promote it. Decoys are reliably rejected and the Hubbard
+limit (Delta -> inf) correctly discovers nothing. The earlier single-start "PASS: V only" was NOT
+reproducible -- it masked the restart spread -- and lowering k until V passes would reintroduce
+threshold-shopping. The scientifically useful next step is not a lower bar but MORE independent
+constraints (extra charge sectors, parameter points, or clusters) to raise the fit's Jacobian rank; see
+docs/2026-07-01-zr1a-rdm-identifiability-findings.md.
+
+(Historical note: X, P and the decoys were designed as overfit/null controls; the fix confirms they are
+never warranted. The change is that V, previously reported as cleanly recovered, is now correctly shown
+to be under-identified rather than robustly warranted.)
 """
 import numpy as np
 from scipy.optimize import least_squares
@@ -134,11 +145,16 @@ def verify_engine():
     return err
 
 
-def fit(targets, active, fit_sectors):
-    """Fit {t,U} + couplings for `active` operators + O-background offset a+b*nh on `fit_sectors`.
+def fit(targets, active, fit_sectors, n_restart=20, seed=0, return_oos=False):
+    """Fit {t,U} + couplings for `active` + O-background a+b*nh, by MULTISTART to the global minimum.
 
-    Returns (params_dict, rmse_on) where rmse_on(sectors) gives RMSE over the requested sectors with
-    the fitted parameters -- so the same fit can be scored in-sample and on the held-out sector.
+    Single-start least_squares (one fixed p0) was environment-fragile -- the audit's non-reproducible
+    PASS/FAIL. Adding a free-parameter operator opens a FLAT / non-identifiable in-sample basin, and
+    different local minima (with different held-out scores) won depending on BLAS/scipy. Here n_restart
+    randomized starts are run and the lowest in-sample RMSE is kept, so the fitted spectrum is
+    reproducible. With return_oos=True, also returns the held-out RMSE across the restarts that reached
+    ~the global in-sample min; its SPREAD is the stability margin discover() gates on -- a large spread
+    means the operator only helps held-out by luck of the flat direction, not a real improvement.
     """
     names = list(active)
     nlib = len(names)
@@ -149,19 +165,28 @@ def fit(targets, active, fit_sectors):
         a, b = p[2 + nlib], p[3 + nlib]
         return t, U, g, a, b
 
-    def resid(p):
+    def resid_over(p, sectors):
         t, U, g, a, b = unpack(p)
         m = sector_spectrum(assemble(t, U, g))
         r = []
-        for nh in fit_sectors:
+        for nh in sectors:
             r.extend(m[nh] + a + b * nh - targets[nh])
         return np.array(r)
 
     p0 = np.array([0.4, 6.0] + [0.0] * nlib + [0.0, 0.0])
     lb = [0.0, 0.0] + [-5.0] * nlib + [-80.0, -80.0]
     ub = [5.0, 40.0] + [5.0] * nlib + [80.0, 80.0]
-    sol = least_squares(resid, p0, bounds=(lb, ub), max_nfev=10000)
-    t, U, g, a, b = unpack(sol.x)
+    scale = np.array([0.2, 0.8] + [0.4] * nlib + [0.6, 0.6])
+    rng = np.random.default_rng(seed)
+    sols = []
+    for r in range(n_restart):
+        start = p0 if r == 0 else np.clip(p0 + rng.normal(size=p0.size) * scale, lb, ub)
+        sol = least_squares(lambda p: resid_over(p, fit_sectors), start, bounds=(lb, ub), max_nfev=10000)
+        rin = float(np.sqrt(np.mean(resid_over(sol.x, fit_sectors) ** 2)))
+        sols.append((rin, sol.x))
+    sols.sort(key=lambda z: z[0])
+    best_in, best_x = sols[0]
+    t, U, g, a, b = unpack(best_x)
 
     def rmse_on(sectors):
         m = sector_spectrum(assemble(t, U, g))
@@ -171,24 +196,26 @@ def fit(targets, active, fit_sectors):
         return float(np.sqrt(np.mean(np.array(r) ** 2)))
 
     params = dict(t=t, U=U, a=a, b=b, **g)
-    return params, rmse_on
+    if not return_oos:
+        return params, rmse_on
+    tol = best_in + 1e-6 + 0.002 * max(best_in, 1e-6)    # restarts that reached ~the global in-sample min
+    oos = np.array([float(np.sqrt(np.mean(resid_over(x, TEST_SECTOR) ** 2))) for rin, x in sols if rin <= tol])
+    return params, rmse_on, oos
 
 
-def discover(targets, rel_tol=0.05, abs_tol=0.02, noise_floor=0.02, verbose=True):
-    """Greedy forward selection gated by out-of-sample (held-out doped sector) RMSE.
+def discover(targets, rel_tol=0.05, noise_floor=0.02, k_margin=2.0, floor=0.01, verbose=True):
+    """Greedy forward selection gated by out-of-sample RMSE WITH A STABILITY MARGIN (not a hard bar).
 
-    Each round: tentatively add every not-yet-selected library operator, fit on FIT_SECTORS, and
-    score on the held-out TEST_SECTOR. Promote the operator with the best held-out score, but only
-    if it improves the current held-out score by more than BOTH `rel_tol` (relative) AND `abs_tol`
-    (absolute). Two stop conditions:
-      * `noise_floor`: if the current held-out RMSE is already below this, the naive model already
-        explains the data to within precision -- discover NOTHING (don't chase sub-noise structure;
-        this is what stops the Hubbard limit from spuriously promoting an operator).
-      * no candidate clears the relative+absolute improvement bar.
-    Returns the list of promoted operator names (the discovered upgrades), in order.
+    Fixes the single-threshold fragility: an operator is promoted only if its held-out improvement
+    over the current model both (a) is relatively large (> `rel_tol`) AND (b) exceeds
+    `k_margin` * (its own multistart held-out spread) -- i.e. the improvement must be IDENTIFIABLE,
+    reproducible across restarts, not an artifact of a flat in-sample direction that different local
+    minima score differently. `floor` is a small absolute guard so a stable-but-negligible gain is not
+    chased. Same doping-transfer gate (fit N={1,2}, score held-out N=3) and `noise_floor` stop as before.
+    Returns the list of promoted operator names, in order.
     """
     active = []
-    _, rmse0 = fit(targets, active, FIT_SECTORS)
+    _, rmse0, _ = fit(targets, active, FIT_SECTORS, return_oos=True)
     cur_oos = rmse0(TEST_SECTOR)
     cur_in = rmse0(FIT_SECTORS)
     if verbose:
@@ -203,26 +230,32 @@ def discover(targets, rel_tol=0.05, abs_tol=0.02, noise_floor=0.02, verbose=True
         for name in LIBRARY:
             if name in active:
                 continue
-            _, r = fit(targets, active + [name], FIT_SECTORS)
-            trials.append((name, r(FIT_SECTORS), r(TEST_SECTOR)))
+            _, r, oos = fit(targets, active + [name], FIT_SECTORS, return_oos=True)
+            trials.append((name, r(FIT_SECTORS), r(TEST_SECTOR), float(oos.std()), len(oos)))
         if not trials:
             break
         if verbose:
-            for name, rin, roos in sorted(trials, key=lambda z: z[2]):
+            for name, rin, roos, ostd, nres in sorted(trials, key=lambda z: z[2]):
                 tag = "REAL " if name in REAL_PHYSICAL else "decoy"
-                verdict = "OVERFIT" if roos > cur_oos else "helps  "
-                print(f"     try +{name:<12}({tag}): in-sample={rin:.4f}  held-out={roos:.4f}  [{verdict}]")
+                imp = cur_oos - roos
+                mrg = max(floor, k_margin * ostd)
+                verdict = "PROMOTE " if (roos < cur_oos * (1 - rel_tol) and imp > mrg) else \
+                          ("UNSTABLE" if imp > floor else "no-help ")
+                print(f"     try +{name:<12}({tag}): held-out={roos:.4f}  improve={imp:+.4f}  "
+                      f"restart-std={ostd:.4f}  margin={mrg:.4f}  [{verdict}]")
         best = min(trials, key=lambda z: z[2])
-        name, rin, roos = best
-        if roos < cur_oos * (1.0 - rel_tol) and (cur_oos - roos) > abs_tol:
+        name, rin, roos, ostd, nres = best
+        imp = cur_oos - roos
+        margin = max(floor, k_margin * ostd)
+        if roos < cur_oos * (1.0 - rel_tol) and imp > margin:
             active.append(name)
             cur_oos, cur_in = roos, rin
             if verbose:
-                print(f"  -> PROMOTE +{name}: held-out improved to {cur_oos:.4f}\n")
+                print(f"  -> PROMOTE +{name}: held-out {cur_oos:.4f} (improve {imp:.4f} > margin {margin:.4f})\n")
         else:
             if verbose:
-                print(f"  -> STOP: best candidate +{name} does not clear the bar "
-                      f"(held-out {roos:.4f} vs {cur_oos:.4f}); no operator promoted.\n")
+                print(f"  -> STOP: best +{name} improve {imp:+.4f} vs margin {margin:.4f} "
+                      f"(restart-std {ostd:.4f}); no operator promoted.\n")
             break
     return active
 

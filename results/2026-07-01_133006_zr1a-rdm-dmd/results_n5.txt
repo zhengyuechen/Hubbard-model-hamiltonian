@@ -1,0 +1,42 @@
+ZR-1a DMD pass, N=5 (doped) (Cu4O12, ZR orbital, HS)
+  GS gap=0.0000 (non-degenerate)   retention=0.7871
+  CHECK Tr(Gamma_P)=20.00000 (want N(N-1)=20)   Tr(Gamma_full)=18.19807 (<= that; leakage)
+  CHECK max |Gram - direct| (Gamma_P spot) = 2.78e-17
+  CHECK ||contract(Gamma_P)->rho1||: Tr=5.00000 (want N=5)
+  CHECK ||Gamma_full - Gamma_full^T|| = 0.00e+00
+
+  D2_projection (shape) = 7.15%    (raw 14.44%)
+
+  D2_model (shape, best of 48 starts) = 32.32%   [6/48 restarts converged near best]
+  (D2_model and D2_projection are separate distances to Gamma_full; not additive -- the fitted
+   model can be incidentally closer than the projected state. Reporting both, not their diff.)
+
+  fitted couplings (unit-norm direction; mean +/- restart-std; |mean| sorted):
+       U: +0.348 +/- 0.211  <-- UNSTABLE
+       J: +0.282 +/- 0.141  <-- UNSTABLE
+       X: +0.235 +/- 0.140  <-- UNSTABLE
+      Jp: +0.223 +/- 0.224  <-- UNSTABLE
+      t3: -0.206 +/- 0.108  <-- UNSTABLE
+      tp: +0.168 +/- 0.364  <-- UNSTABLE
+       V: -0.143 +/- 0.268  <-- UNSTABLE
+      Vp: -0.120 +/- 0.201  <-- UNSTABLE
+       t: -0.076 +/- 0.106  <-- UNSTABLE
+       P: -0.060 +/- 0.127  <-- UNSTABLE
+      Pp: +0.011 +/- 0.289  <-- UNSTABLE
+      Xp: +0.010 +/- 0.280  <-- UNSTABLE
+
+  max restart-std over couplings = 0.364  (NON-IDENTIFIABLE directions present)
+  Jacobian d(Gamma_model)/dg at best fit: numerical rank = 11/12  (=> 1 coupling direction(s) unconstrained by the two-body RDM)
+    singular values (relative): 1.0e+00  9.4e-01  4.5e-01  3.5e-01  2.2e-01  3.9e-05  1.4e-05  1.2e-05  7.4e-06  2.7e-06  2.1e-06  5.2e-07
+  sensitive coupling directions (right singular vectors; which couplings the RDM actually sees):
+    dir 1 (rel sv 1.0e+00):  Vp=+0.49  t=+0.48  Pp=+0.45  X=+0.39  J=+0.29
+    dir 2 (rel sv 9.4e-01):  Xp=-0.56  U=+0.44  t3=-0.40  P=+0.38  X=+0.27
+    dir 3 (rel sv 4.5e-01):  J=-0.65  tp=+0.46  Pp=+0.29  U=-0.26  Vp=+0.25
+    dir 4 (rel sv 3.5e-01):  V=+0.49  t=+0.47  tp=-0.32  Xp=-0.32  Vp=-0.32
+    dir 5 (rel sv 2.2e-01):  t=-0.63  t3=+0.38  X=+0.36  tp=-0.34  Pp=+0.27
+    dir 6 (rel sv 3.9e-05):  U=+0.45  X=+0.44  Xp=+0.44  t3=+0.35  P=+0.28
+    dir 7 (rel sv 1.4e-05):  tp=+0.65  Xp=-0.53  t3=+0.36  J=+0.30  X=+0.18
+    dir 8 (rel sv 1.2e-05):  t3=+0.55  P=+0.45  Vp=+0.41  X=-0.41  V=-0.34
+    dir 9 (rel sv 7.4e-06):  Pp=-0.48  U=-0.38  J=-0.37  V=-0.35  X=+0.34
+    dir 10 (rel sv 2.7e-06):  U=+0.56  P=-0.53  J=-0.38  X=-0.33  t=+0.20
+    dir 11 (rel sv 2.1e-06):  Jp=-0.93  P=-0.24  Xp=-0.18  J=-0.14  Pp=+0.10
