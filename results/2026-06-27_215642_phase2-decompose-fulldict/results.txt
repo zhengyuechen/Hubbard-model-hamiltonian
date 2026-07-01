@@ -1,0 +1,24 @@
+PHASE 2 — operator decomposition, full V_known dictionary (Cu4O12 @ HS)
+==============================================================================
+Dictionary: const, eps, U, t, tp, V, Vp, J, Jp, X, P, Pp, Xp, t3
+
+N=3: matched 52/56, min-eig(M_sub)=0.599, rank 12/14
+   R2=0.37%  centered-R2=0.60%  (extended-Hubbard spans it)
+   /t: U=+9.33  t=+1.00  tp=+0.07  V=-4.49  Vp=-4.90  J=+0.01  Jp=+0.00  X=-0.14  P=+0.18  Pp=+0.01  Xp=+0.02  t3=-0.02
+
+N=4: matched 61/70, min-eig(M_sub)=0.619, rank 12/14
+   R2=0.47%  centered-R2=0.76%  (extended-Hubbard spans it)
+   /t: U=+10.28  t=+1.00  tp=+0.07  V=-3.82  Vp=-4.47  J=+0.00  Jp=+0.00  X=-0.11  P=+0.20  Pp=+0.01  Xp=+0.01  t3=-0.01
+
+N=5: matched 32/56, min-eig(M_sub)=0.618, rank 11/14
+   R2=0.00%  centered-R2=0.00%  (extended-Hubbard spans it)
+   /t: U=+6.55  t=+1.00  tp=+0.04  V=-1.88  Vp=-2.18  J=-0.06  Jp=+0.00  X=-0.26  P=+2.73  Pp=-2.59  Xp=-0.01  t3=+0.00
+
+[N=4 robustness] gap-16 vs retained-61 (coupling/t):
+   U: 16 -0.02   61 +10.28   (DIFFER (16 too small))
+   V: 16 -10.40   61 -3.82   (DIFFER (16 too small))
+   J: 16 +0.34   61 +0.00   (DIFFER (16 too small))
+
+[joint cross-sector fit] shared couplings across N=3,4,5 + per-sector const gauge
+   joint R2 = 0.80%  (one shared extended-Hubbard model fits all sectors -> filling-INDEPENDENT)
+   shared couplings /t: U=+11.60  t=+1.00  tp=+0.07  V=-2.48  Vp=-2.99  J=+0.00  Jp=-0.00  X=-0.11  P=+0.20  Pp=+0.02  Xp=+0.01  t3=-0.02

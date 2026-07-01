@@ -1,0 +1,50 @@
+engine check: assembled {t,U,V,X,P} matches audited oneband_H (max err 0.0e+00)
+
+Library: V(real), X(decoy), P(decoy), decoy_uu(decoy), decoy_3body(decoy), decoy_rand(decoy)
+Gate: fit undoped sectors N={1,2}, score held-out doped sector N=3.
+
+==============================================================================
+DISCOVERY at Delta=3.0  (charge-transfer / cuprate)
+  start {t,U}: in-sample(N12)=0.0088  held-out(N3)=0.8934
+     try +V           (REAL ): in-sample=0.0088  held-out=0.2735  [helps  ]
+     try +decoy_rand  (decoy): in-sample=0.0088  held-out=0.8934  [OVERFIT]
+     try +P           (decoy): in-sample=0.0041  held-out=0.8937  [OVERFIT]
+     try +decoy_uu    (decoy): in-sample=0.0086  held-out=0.8966  [OVERFIT]
+     try +X           (decoy): in-sample=0.0038  held-out=0.9691  [OVERFIT]
+     try +decoy_3body (decoy): in-sample=0.0088  held-out=1.0448  [OVERFIT]
+  -> PROMOTE +V: held-out improved to 0.2735
+
+     try +decoy_uu    (decoy): in-sample=0.0086  held-out=0.2674  [helps  ]
+     try +P           (decoy): in-sample=0.0041  held-out=0.2766  [OVERFIT]
+     try +decoy_rand  (decoy): in-sample=0.0088  held-out=0.3329  [OVERFIT]
+     try +X           (decoy): in-sample=0.0038  held-out=0.5205  [OVERFIT]
+     try +decoy_3body (decoy): in-sample=0.0088  held-out=1.3247  [OVERFIT]
+  -> STOP: best candidate +decoy_uu does not clear the bar (held-out 0.2674 vs 0.2735); no operator promoted.
+
+  DISCOVERED: ['V']    | ground truth: V only    => PASS
+     audit +X on {t,U,V}: in-sample 0.0088->0.0038 (better) | held-out 0.2735->0.5205 (WORSE=overfit)
+     audit +P on {t,U,V}: in-sample 0.0088->0.0041 (better) | held-out 0.2735->0.2766 (WORSE=overfit)
+
+==============================================================================
+DISCOVERY at Delta=100.0  (Hubbard limit)
+  start {t,U}: in-sample(N12)=0.0000  held-out(N3)=0.0007
+  -> STOP: held-out 0.0007 already below noise floor 0.02; naive model explains the data -> discover nothing.
+
+  DISCOVERED: nothing    | ground truth: nothing (t,U already exact)    => PASS
+
+==============================================================================
+REGIME SWEEP: discovered operators vs Delta  (cuprate CT ~3  ->  Hubbard limit)
+   Delta |     discovered | fit |X| (joint) | note
+  ------------------------------------------------------------
+     0.5 |              - |           0.131 | nothing: 1-band downfold breaking down (O not separable)
+     1.0 |              - |           0.085 | nothing: 1-band downfold breaking down (O not separable)
+     2.0 |     ['V', 'P'] |           0.015 | V + pair-hop (charge-fluct regime)
+     3.0 |          ['V'] |           0.037 | V warranted (canonical cuprate)
+     4.0 |          ['V'] |           0.080 | V warranted (canonical cuprate)
+     6.0 |              - |           0.130 | nothing: Hubbard limit, {t,U} already good
+    10.0 |              - |           0.057 | nothing: Hubbard limit, {t,U} already good
+    20.0 |              - |           0.010 | nothing: Hubbard limit, {t,U} already good
+   100.0 |              - |           0.000 | nothing: Hubbard limit, {t,U} already good
+  Note: |X| is nonzero (joint fit would 'find' it), yet the OOS gate never warrants X --
+        large fitted magnitude != real operator. Discovery tracks generalization, not fit.
+

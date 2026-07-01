@@ -1,0 +1,48 @@
+NAIVE (spin-flip only) vocabulary: 4 operators -> ['n_iu*n_ju', 'n_iu*n_jd', 'n_iu*hop_d', 'hop_u*hop_d']
+CORRECT (SU(2)-invariant) vocabulary: 6 operators -> ['SiSj', 'ni*nj', 'ni*hop', 'hop*hop', 'hop*SiSj', 'SiSj*SiSj']
+   physical V is a single operator in the SU(2) vocabulary: 'ni*nj'
+Null bank: 200 random number-conserving Hermitian operators.
+
+==============================================================================
+ARM A -- naive (under-symmetrized) open vocabulary, Delta=3:
+  start {t,U}: held-out(N3)=0.8934   (4 real candidates, 200 nulls)
+     null floor (best random improvement) = +0.0118
+     cand n_iu*n_jd      improvement +0.0031  [----]
+     cand hop_u*hop_d    improvement +0.0000  [----]
+     cand n_iu*n_ju      improvement -0.0032  [----]
+  -> STOP: best n_iu*n_jd (+0.0031) does not beat null floor (+0.0118).
+
+  DISCOVERED: nothing  (V is split across spin channels -> greedy misses it)
+==============================================================================
+ARM B -- SU(2)-invariant open vocabulary, Delta=3:
+  start {t,U}: held-out(N3)=0.8934   (6 real candidates, 200 nulls)
+     null floor (best random improvement) = +0.0118
+     cand ni*nj          improvement +0.6199  [PASS]
+     cand hop*SiSj       improvement +0.0056  [----]
+     cand hop*hop        improvement +0.0016  [----]
+  -> PROMOTE ni*nj: beats null floor; held-out -> 0.2735
+
+     null floor (best random improvement) = +0.1957
+     cand SiSj*SiSj      improvement +0.0790  [----]
+     cand SiSj           improvement -0.0100  [----]
+     cand hop*SiSj       improvement -0.0198  [----]
+  -> STOP: best SiSj*SiSj (+0.0790) does not beat null floor (+0.1957).
+
+  DISCOVERED: ['ni*nj']    (== V) 
+==============================================================================
+Hubbard limit (Delta=100), SU(2) vocabulary:
+  DISCOVERED: nothing
+
+REGIME SWEEP (SU(2) vocabulary, null-calibrated):
+   Delta=  1.0 : nothing
+   Delta=  2.0 : ['V', 'SiSj*SiSj']
+   Delta=  3.0 : ['V']
+   Delta=  4.0 : ['V']
+   Delta=  6.0 : ['ni*hop']
+   Delta=100.0 : nothing
+
+   HONEST read of the sweep: V is discovered CLEANLY only at the canonical point (Delta=3,4).
+   Elsewhere the gate surfaces extra operators ((S_i.S_j)^2 at Delta=2, density-assisted hop at
+   Delta=6) that DO beat the random-null floor -- they are real operators of genuinely ambiguous
+   physical status (real-but-marginal, like P in the item-2 sweep), not random decoys. So even
+   null-calibrated open-vocabulary discovery stays regime-dependent; it is not clean everywhere.

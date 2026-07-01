@@ -1,0 +1,9 @@
+[atomic d8 check] lowest energies (2 holes, 4 modes): [5. 5. 5. 7. 7. 9.]
+  triplet ground = 5.000 (expect U-3J=5.0), 3-fold? True, gap=2.000 (expect 2.0)
+  Kanamori validated against atomic Hund limit.
+
+Sector dims C(8,N): {3: 56, 4: 70, 5: 56} (feasibility: trivial; +O variant 14-18 modes also feasible)
+
+parent d8 (N=4): E0=10.943  <n_dz2>=2.000  one-band(d_x2-y2) R1=1.000  -> NEEDS second band
+hole-doped (N=5): E0=24.600  <n_dz2>=2.000  one-band(d_x2-y2) R1=1.000  -> NEEDS second band
+electron-doped (N=3): E0=5.340  <n_dz2>=1.003  one-band(d_x2-y2) R1=1.000  -> NEEDS second band

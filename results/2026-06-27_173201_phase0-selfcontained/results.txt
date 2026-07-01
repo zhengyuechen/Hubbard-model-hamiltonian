@@ -1,0 +1,32 @@
+PHASE 0 -- self-contained reproduction (package cuo_downfold; no code1/2/3)
+==========================================================================
+
+[A] Fixed one-band projection of the exact ground state (GS), per hole number
+    1.0 = GS fully inside the fixed one-band subspace; lower = it leaks out.
+    d+L (lumped ligand):     N=1 0.988   N=2 0.978   N=3 0.523  (doped)
+    Cu2O7 (explicit oxygen): N=1 0.999   N=2 0.998   N=3 0.703  (doped)
+
+[B] Circularity check: the fixed orbital above was built from N=1.
+    d+L doped (N=3) projection with the N=1 orbital  = 0.523
+    d+L doped (N=3) projection with the BEST orbital = 0.719  (re-optimised)
+    -> ~0.20 of the 'drop' was just a sub-optimal orbital choice, not physics.
+
+[C] Extended-fit identifiability (Cu2O7): fit eps,t,U,V,X,P to the spectrum
+    from 40 random starts; report the spread among fits that match the spectrum.
+    near-perfect fits: 39/40
+      eps: min=-0.994  max=-0.994  std=0.000   pinned (identifiable)
+        t: min=+0.200  max=+0.200  std=0.000   pinned (identifiable)
+        U: min=+2.973  max=+2.973  std=0.000   pinned (identifiable)
+        V: min=+0.035  max=+0.035  std=0.000   pinned (identifiable)
+        X: min=+0.023  max=+0.178  std=0.073   barely identifiable
+        P: min=-2.935  max=+2.981  std=1.532   NOT identifiable
+
+[D] Clean Dyson-orbital diagnostic (corrected headline; phase- & filling-immune)
+    O-weight = oxygen fraction of the best orbital the added hole enters;
+    S_local  = local-orbital overlap across doping (1 = unchanged); A = 1-fidelity.
+    CuO4 d+L, 2 plaquettes (lumped ligand):
+        O-weight  undoped(1->2) 0.202  ->  doped(2->3) 0.167
+        A=1-F     undoped 0.350  ->  doped 0.345        S_local = 0.998
+    Cu2O7 three-band (explicit oxygen):
+        O-weight  undoped(1->2) 0.233  ->  doped(2->3) 0.569
+        A=1-F     undoped 0.385  ->  doped 0.218        S_local = 0.692

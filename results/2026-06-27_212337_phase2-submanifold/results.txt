@@ -1,0 +1,18 @@
+PHASE 2 — sub-manifold conditioning: does any selection de-singularize M? (Cu4O12 @ HS)
+================================================================================
+
+N=4 (parent): dim=35960, full C(8,N)=70, min-eig(M) full = -0.0000 (singular)
+  per-state retention: [0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99
+ 0.99 0.99 0.78 0.77 0.77 0.77 0.74 0.74 0.74 0.74] ...
+  zero-retention states (<0.1) sit at energy positions: [61, 62, 63, 64, 65, 66, 67, 68, 69]
+  [energy-gap sub-manifold] lowest 16 below the largest gap: min-eig(M)=0.9854, min retention inside=0.985  -> OK
+  [retention sub-manifold] 61 states with retention>0.5: min-eig(M)=0.6187  -> usable
+     contiguous low-energy block? True  (False => CT states interleave the one-band ones — itself the finding)
+
+N=5 (doped): dim=201376, full C(8,N)=56, min-eig(M) full = -0.0000 (singular)
+  per-state retention: [0.79 0.79 0.79 0.79 0.79 0.79 0.79 0.79 0.77 0.77 0.74 0.74 0.72 0.72
+ 0.72 0.72 0.72 0.72 0.72 0.72 0.68 0.68 0.66 0.66] ...
+  zero-retention states (<0.1) sit at energy positions: [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43] ...
+  [energy-gap sub-manifold] lowest 32 below the largest gap: min-eig(M)=0.6177, min retention inside=0.618  -> OK
+  [retention sub-manifold] 32 states with retention>0.5: min-eig(M)=0.6177  -> usable
+     contiguous low-energy block? True  (False => CT states interleave the one-band ones — itself the finding)

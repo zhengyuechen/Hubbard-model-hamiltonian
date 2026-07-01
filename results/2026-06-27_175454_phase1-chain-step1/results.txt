@@ -1,0 +1,35 @@
+PHASE 1 (step 1) -- degeneracy-robust, parent-anchored diagnostic
+==========================================================================
+
+[A] Cross-check on Cu2O7 (parent N=2) with the robust diagnostic
+    add-hole  O-weight = 0.569  (Z=0.542, target degeneracy=1)
+    remove    O-weight = 0.233  (Z=0.615, target degeneracy=1)
+    doped-vs-parent orbital rotation S_nat=0.000  S_nat_local=0.692
+    -> doped (add) orbital is oxygen-rich and rotates vs the parent orbital: Phase-0 holds.
+
+[B] 4-Cu explicit-oxygen chain (parent N=4, Delta=3.6)
+    parent in n_up=2 block
+    add-hole  O-weight = 0.496  (Z=0.327, target degeneracy=2)
+    remove    O-weight = 0.122  (Z=0.000, target degeneracy=1)
+    doped-vs-parent orbital rotation S_nat=0.000  S_nat_local=0.345
+    -> S_nat<1 = doped orbital differs from the parent orbital (charge-dependent).
+    NOTE: the electron-doped 'remove' side is Nagaoka-limited at 4 sites (Z=0);
+          use S_nat (parent reference), not add-vs-remove, until a larger ring.
+
+[C] Failure-map slice: doped (add) orbital oxygen weight vs charge-transfer Delta
+     Delta  O-weight       Z  deg   regime
+       2.0     0.621   0.379    2   adaptive (oxygen-dominated)
+       2.8     0.559   0.351    2   adaptive (oxygen-dominated)
+       3.6     0.496   0.327    2   extended / charge-transfer
+       4.5     0.425   0.305    2   extended / charge-transfer
+       6.0     0.313   0.285    2   Hubbard-like (Cu-dominated)
+    (lower Delta -> oxygen-richer doped orbital -> stronger one-band breakdown.)
+
+Notes / honest limitations of this step:
+  * Full-cluster S_nat ~ 0 is momentum orthogonality (parent orbital at k=0, doped
+    quasiparticle at k=pi) -- true at ANY size. Use the LOCAL composition (S_*_local)
+    or the oxygen weight, which are momentum-independent.
+  * The electron-doped (remove) side is Nagaoka-ferromagnetic at 4 sites (Z=0): the
+    N-1 ground state is high-spin, disconnected from the singlet parent. Needs a
+    larger ring to access cleanly; the hole-doped (add) side is well-defined.
+  * Robust check: the diagnostic reproduces Phase 0 on Cu2O7 (add O-weight 0.569).

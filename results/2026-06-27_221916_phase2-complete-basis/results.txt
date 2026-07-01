@@ -1,0 +1,20 @@
+PHASE 2 — automatic complete few-body basis: at what body order is H_eff captured?
+================================================================================
+
+N=3: sub-manifold k=52, symmetric-op space dim=1378, generated 32 1-body + 328 2-body operators
+    <=1-body: 32 ops, independent rank 20/1378,  R2 = 60.15%
+    <=2-body: 360 ops, independent rank 178/1378,  R2 = 0.30%
+   reading: R2(<=2-body) ~ 0 with rank < full  =>  H_eff is a pure 2-body
+            (extended-Hubbard) operator; no 3-site/ring/plaquette term is needed.
+
+N=4: sub-manifold k=61, symmetric-op space dim=1891, generated 32 1-body + 328 2-body operators
+    <=1-body: 32 ops, independent rank 20/1891,  R2 = 60.53%
+    <=2-body: 360 ops, independent rank 178/1891,  R2 = 0.41%
+   reading: R2(<=2-body) ~ 0 with rank < full  =>  H_eff is a pure 2-body
+            (extended-Hubbard) operator; no 3-site/ring/plaquette term is needed.
+
+N=5: sub-manifold k=32, symmetric-op space dim=528, generated 32 1-body + 328 2-body operators
+    <=1-body: 32 ops, independent rank 20/528,  R2 = 1.33%
+    <=2-body: 360 ops, independent rank 141/528,  R2 = 0.00%
+   reading: R2(<=2-body) ~ 0 with rank < full  =>  H_eff is a pure 2-body
+            (extended-Hubbard) operator; no 3-site/ring/plaquette term is needed.

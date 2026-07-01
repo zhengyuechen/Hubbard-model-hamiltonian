@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-06-29_132005",
+  "n_threads": 16,
+  "M_stages": [
+    250,
+    500,
+    1000,
+    2000,
+    4000
+  ],
+  "sweeps_per_stage": 6,
+  "conv_tol": 1e-07,
+  "params": {
+    "eps_d": 0.0,
+    "Delta": 3.6,
+    "t_pd": 1.3,
+    "U_d": 8.8,
+    "U_p": 6.0,
+    "V_pd": 1.2
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.11.15",
+  "bridging_oxygen": true,
+  "filling": "parent (1 hole/Cu), Sz=min",
+  "block2_version": "unknown"
+}

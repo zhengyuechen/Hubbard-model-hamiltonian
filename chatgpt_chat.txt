@@ -1,0 +1,2843 @@
+AI解数学与物理难题
+==========
+
+You:
+最近有人用AI,就是大语言模型,解决了数学上存在了80年的难题,几何难题。还有人在物理的这个高能物理领域里面,好像也解决了一些难题。我觉得这些问题的特点就是它是一种,怎么说呢,closed form,就是我们大概知道是怎么一个东西,但是我们人算啊,他算不出来,就是思路也不行,或者说啥,有一些这个地方走不通,逻辑推理啊,等等不通。这个让我想到啊,我们其实还有很多类似的这样的问题。我现在大概想呢,比如说你在这个,在凝聚态物理里面,你用AI去解这个哈密顿量,去寻找哈密顿量的近似的写法,这个是不是已经是一个非常普遍的事情了?大家是不是很多人都在弄这个事情?那么就除了这个,有没有像那个数学这样的一种比较更那个的难题,我们挖掘几个出来,然后直接AI可以算。
+
+
+ChatGPT:
+我先把你说的“AI 解数学/高能难题”的最新例子核对一下，再把它类比到凝聚态里：哪些已经很普遍，哪些还像“可被 AI 撬开的闭式难题”。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+我已经确认到两个关键例子：你说的 80 年几何问题是 Erdős 的 planar unit-distance problem；高能那个很像 gluon scattering amplitude 的闭式公式。它们共同点不是“AI 大规模拟合”，而是“表达式搜索 + 符号推理 + 人类验证”。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+你的判断很准。这里面要分清两类 AI：
+第一类：AI 做 Hamiltonian surrogate / Hamiltonian learning。这个在凝聚态和材料里已经很普遍了，而且正在快速变成常规工具。比如 ML-Ham 用结构直接预测 Kohn–Sham 或 tight-binding Hamiltonian，目标是绕开昂贵的 DFT/SCF/diagonalization；综述里已经把 ML interatomic potential 和 ML Hamiltonian 放在一起，说它们在原子尺度和电子结构模拟里已经是重要方向。citeturn817195view0 DeePTB 这类方法可以从结构预测 tight-binding Hamiltonian，并做到百万原子尺度电子结构模拟。citeturn817195view1 还有 active-learning effective Hamiltonian，可以自动参数化铁电/复杂氧化物的有效哈密顿量，目标甚至到 $10^7$ 原子量级。citeturn817195view2 所以你说的“用 AI 解 Hamiltonian、找近似写法”，已经不是新奇方向，而是一个很拥挤、很工程化、很材料计算的赛道。
+第二类才是你真正感兴趣的：AI 做 closed-form discovery。这和 Hamiltonian surrogate 不一样。OpenAI 的 80 年 Erdős unit-distance 例子，不是用 AI 近似算数值，而是找到了一个反例构造，用代数数论连接离散几何，并被外部数学家整理验证。citeturn946994view0turn946994view1 高能那个 gluon scattering amplitude 也是类似：人类算到 $n=6$ 表达式已经非常复杂，GPT-5.2 先猜出一般 $n$ 的简洁公式，之后又用递推关系验证。citeturn494048view0 这类问题的核心不是“大数据”，而是：
+有明确方程；有可验证答案；人类卡在表达式爆炸、构造空间太大、或者默认思路太强；AI 能长时间在不自然的路径里搜索。
+凝聚态里其实有这种问题，而且有一个已经发生的例子：Brookhaven 的 Weiguo Yin 用 AI 解决了 1D frustrated Potts model 的一个长期未解问题；报道里说这个 1D frustrated Potts model 即使三态情形也长期没有解，AI 给出了更优雅的数学结构。citeturn494048view3 这说明凝聚态不是没有“数学式 AI 突破”的土壤，只是我们要选对问题。
+我觉得可以挖这几类。
+
+
+
+方向
+为什么像数学/高能那个例子
+AI 可以具体做什么
+是否值得做
+
+
+
+强耦合展开：multi-orbital Hubbard/Kondo + SOC 到有效 spin Hamiltonian
+形式上明确：Schrieffer–Wolff / degenerate perturbation theory；但高阶项、SOC、轨道、非中心对称一上来，人类代数很快爆炸
+自动推导 $J,K,\Gamma,D$, ring exchange, biquadratic terms；再用小 cluster exact diagonalization 验证
+非常值得，尤其适合 quantum materials
+
+
+frustrated spin model 的 exact / semi-exact solution
+类似 Potts 例子：transfer matrix、recursion、Bethe ansatz-like ansatz，很多模型“应该可解但没人愿意推”
+搜索 transfer-matrix factorization、隐藏变量变换、特殊点 exact solution
+很像 AI breakthrough，但要选足够小的模型
+
+
+PSG / spin liquid ansatz 自动分类
+约束明确：space group + time reversal + gauge redundancy；人类容易漏 ansatz
+自动列举 symmetry-allowed spinon mean-field Hamiltonians，找 gauge-inequivalent classes
+很适合 QSL，也适合你后面 SQUID noise 方向
+
+
+magnetic space group 下的最小 $k\cdot p$ Hamiltonian
+本质是群表示 + 矩阵约束 + 低阶多项式搜索
+给定空间群/磁群，自动生成所有允许的 band splitting、Berry curvature、nonlinear Hall tensor
+很适合 altermagnet / third-order Hall
+
+
+QSL magnetic-noise closed-form scaling
+有场论框架，但实验可观测量 $\chi''(q,\omega)$、noise spectrum 常常没有直接闭式可用表达
+给定 Dirac spinon、spinon FS、$Z_2$、U(1) gauge fluctuation，推导 SQUID 可测噪声标度
+很适合你自己的 EPiQS/SQUID 计划
+
+
+Kondo hybridization 如何压制 CDW 的解析判据
+你们 UTe$_3$ 这种问题里，人类说法常是定性；但可以要求 AI 找一个 minimal two-band/three-band criterion
+从 susceptibility $\chi(q)$ 出发，推导 hybridization 打开后 nesting 仍在但 instability 被削弱的解析条件
+可转化为你现有文章的 theory supplement
+
+
+非中心/手性晶体里的高阶 Hall tensor 约束
+纯 group theory + Berry curvature multipole；很多 tensor allowed/forbidden 容易人工漏掉
+自动从 point group / magnetic group 推导 $2\omega$, $3\omega$ Hall allowed components 和 minimal model
+很适合你 I-43d third-order Hall 结果
+
+
+我会把它再压缩成三个最有潜力的“AI 能直接算”的项目：
+第一优先：AI-derived effective Hamiltonian for correlated quantum materials.不要泛泛地说“用 AI 拟合 Hamiltonian”。而是设定一个具体闭式任务：从一个 multi-orbital Hubbard/Kondo/SOC model 出发，自动做高阶 Schrieffer–Wolff，得到人类没有完整写出的 effective spin/orbital Hamiltonian。这个和数学例子最像：方程已知、答案可验证、人类卡在代数爆炸。验证也清楚：小 cluster exact diagonalization、已知极限、对称性、Hermiticity、time-reversal/inversion constraints。
+第二优先：AI PSG engine for real frustrated magnets.现在 QSL 很多文章都在说某某材料是 triangular/kagome/honeycomb QSL，但真正把实际晶体空间群、SOC、磁各向异性、DM、non-symmorphic symmetry 全部放进去做 PSG 分类，人类做起来很痛苦。这个特别适合 AI agent：一个 agent 生成 ansatz，一个 symbolic engine 检查群关系，一个 ED/mean-field code 检查谱和结构因子。最后产物不是“拟合”，而是一套新的可验证 spin-liquid Hamiltonian/ansatz catalogue。
+第三优先：AI minimal model for nonlinear/third-order Hall in chiral or magnetic crystals.你已有 I-43d third-order Hall 的背景，这个方向非常自然。给 AI 一个空间群/点群，要求它生成最小 $k\cdot p$ Hamiltonian，使得一阶/二阶 Hall 被禁止而三阶 Hall 允许，或者解释为什么只出现 $3\omega$。这个问题封闭、可验证、和实验直接连接，而且容易形成一篇短而有冲击力的 theory+experiment paper。AI-accelerated altermagnet discovery已经显示，结合晶体结构、对称性、GNN 和第一性原理验证可以发现新磁性材料；但你这里可以进一步走向“AI 找 closed-form minimal theory”，比单纯筛材料更深。citeturn766958view0
+所以我的结论是：
+Hamiltonian learning 已经很普遍；真正有新意的是不要做“AI 近似 Hamiltonian”，而是做“AI 发现可验证的有效理论结构”。  
+你可以把目标定义成一句话：
+> We use AI not to replace numerical many-body solvers, but to discover compact, symmetry-consistent, analytically verifiable effective Hamiltonians and response formulas that are hidden inside otherwise intractable algebra.
+这个定位比“AI for condensed matter”更锋利。它正好对标数学和高能的最新突破：不是让 AI 做大规模拟合，而是让 AI 在人类已经知道方程、但推不动的地方，找到一个闭式结构。
+
+
+You:
+AI-derived effective Hamiltonian for correlated quantum materials.   我们先来具体讨论一下这个。这个里面有没有什么特别重要的问题，一个一解决就会非常受关注的问题
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+我觉得这里要分成“影响力最大”和“AI 最容易真的打穿”两条线。前者是 cuprate/nickelate；后者反而可能是 SOC-Mott/Kitaev 或某个具体材料的多轨道强耦合展开。
+
+
+ChatGPT:
+有。如果只选一个“解决了就很受关注”的问题，我会选：从真实多轨道模型自动推导出 cuprate / nickelate / Kitaev 材料的正确低能有效哈密顿量，并明确哪些被忽略的项才是关键。
+但这句话还太大。我们可以把它拆成几个等级。
+最高影响力：cuprate 的“正确有效模型”问题
+这个是最大牌的问题。几十年来大家都在问：高温铜氧化物到底应该用 single-band Hubbard、three-band Hubbard、$t$-$J$、extended Hubbard，还是还需要更复杂的 charge-transfer terms？最近还有工作直接把问题表述为：理解哪个 minimal effective model 能抓住 cuprate 的本质，是理解 high-$T_c$ 机制的关键一步。citeturn646374search0
+这个方向为什么适合 AI？因为它不是单纯数值求解，而是一个downfolding / effective Hamiltonian discovery 问题：
+[
+H_{\text{3-band}} \rightarrow H_{\text{eff}} =
+t,t',t'',U,V,J,J_{\text{ring}},t_{\text{3-site}},\cdots
+]
+人类常做的是保留几个熟悉项，比如 $t$、$J$、$U$，然后把一堆“小项”丢掉。但问题是，很多“小项”在 competing orders 里可能不是小的。比如 three-site hopping 在 $t$-$J$ 模型里常被忽略，但它的尺度可以和 $J$ 同阶，并且可能改变 $d$-wave superconductivity 与 stripe 的竞争。已有研究也指出 single-band 与 three-band 模型给出的有效参数可能差别很大，后来又尝试用实验约束把两者连接起来。citeturn646374search1turn646374academia27
+如果 AI 能做成这样，会很受关注：
+> 从 three-band charge-transfer model 出发，自动推导一个完整、对称性一致、可数值验证的 extended one-band Hamiltonian，并证明某几个传统上被忽略的项决定了 superconductivity、stripe、pseudogap 或 charge order 的竞争。
+这不是“我用 AI 拟合了一个模型”，而是：
+AI 找到了人类漏掉的有效项。
+这就很像你说的数学/高能物理突破。
+不过它风险也最大，因为 cuprate 太拥挤，任何 claim 都会被严厉审查。
+更现实但仍然很强：Kitaev / SOC-Mott 材料的有效 spin Hamiltonian
+我觉得这是最适合作为第一个 AI-derived effective Hamiltonian 项目的方向。
+Kitaev 材料的核心问题是：真实材料里到底有什么交换项？不是只有 Kitaev $K$，还有 Heisenberg $J$、off-diagonal $\Gamma$、$\Gamma'$、DM、further-neighbor terms、ring exchange、phonon-assisted terms。真实材料如 $\alpha$-RuCl$_3$ 很重要，但实验和理论一直有分歧；综述也强调真实 Kitaev 材料里相互作用和实验结果非常复杂。citeturn179717search4turn179717search0
+有效模型一般长这样：
+[
+H_{\text{eff}} =
+\sum_{\langle ij\rangle_\gamma}
+J,\mathbf S_i\cdot\mathbf S_j
++K S_i^\gamma S_j^\gamma
++\Gamma(S_i^\alpha S_j^\beta+S_i^\beta S_j^\alpha)
++\mathbf D_{ij}\cdot(\mathbf S_i\times \mathbf S_j)
++\cdots
+]
+但真正从多轨道 Hubbard + SOC + ligand hopping + trigonal distortion 推到这个形式，代数非常可怕。AI 可以做的不是“猜参数”，而是：
+
+给定局域轨道、SOC、晶场、Hund coupling、ligand-mediated hopping；
+自动做 Schrieffer–Wolff / degenerate perturbation；
+输出 $J,K,\Gamma,\Gamma',D,J_2,J_3$ 的解析表达式；
+自动检查 Hermiticity、time reversal、space-group symmetry；
+用 exact diagonalization / spin-wave / neutron spectrum 反推验证。
+
+这个一旦成功，影响力很高。因为它能回答一个非常具体的问题：
+> 为什么某个真实 Kitaev candidate 没有成为理想 Kitaev spin liquid？到底是哪一个有效项毁掉了它？
+这比直接去碰 cuprate 更容易形成清晰论文。
+很热的新方向：nickelate 的 minimal Hamiltonian
+Nickelate 现在也很适合，因为它足够热，而且问题还没有定型。2026 年 Nature 文章说 Ruddlesden–Popper nickelates 已经是探索 high-$T_c$ 机制的重要平台，但 superconductivity 所需的 Fermi surface topology 仍然未知。citeturn757812view2
+这里的关键问题是：
+[
+\text{Ni } d_{x^2-y^2}? \quad d_{z^2}? \quad \text{rare-earth band?} \quad \text{oxygen charge transfer?}
+]
+如果 AI 能从多轨道模型推导出一个最小有效 Hamiltonian，并解释为什么 bilayer/trilayer/monolayer-bilayer superstructure 有不同 superconductivity，那会非常受关注。
+但它的问题是：实验和材料体系还在快速变化，容易变成“跟热点跑”。相比之下，Kitaev/SOC-Mott 的 effective Hamiltonian 问题更干净。
+和你自己最贴近的方向：Kondo / CDW / 5f 材料的有效模型
+这个对你最有优势。比如你们 UTe$_3$ 的问题，本质上可以变成一个 AI-derived effective Hamiltonian 任务：
+> 从 Te square-net band + U 5$f$ Kondo hybridization 出发，推导一个最小有效模型，说明为什么 nesting 还在，但 CDW instability 被压制。
+这类问题的好处是你有实验体系、有 ARPES、有 susceptibility calculation，有明确物理矛盾：
+nesting still exists, but CDW does not form. Why?
+AI 可以寻找一个最小模型：
+[
+H =
+H_{\text{Te}}
++H_f
++V_{kf}(c^\dagger_k f_k + h.c.)
++U_f n_{f\uparrow}n_{f\downarrow}
++H_{\text{CDW}}
+]
+然后推导 hybridization 之后的 $\chi(q)$ 如何被重构。这个不一定像 cuprate 那样全世界轰动，但对你自己的 research program 非常自然，而且可以做得很有原创性。
+我会这样排序
+| 排名 | 问题 | 影响力 | 可做性 | 我的判断 |
+|---|---:|---:|---|
+| 1 | Cuprate three-band $\rightarrow$ correct extended one-band Hamiltonian | 极高 | 低到中 | moonshot，做成就是大事 |
+| 2 | Kitaev/SOC-Mott 多轨道模型 $\rightarrow$ 完整 spin Hamiltonian | 高 | 中到高 | 最适合作为第一篇 |
+| 3 | Nickelate minimal Hamiltonian | 高 | 中 | 热点强，但体系还不稳定 |
+| 4 | Kondo/CDW effective Hamiltonian | 中高 | 高 | 最贴近你现有实验 |
+| 5 | Moiré flat-band effective interaction Hamiltonian | 高 | 中低 | 很热，但竞争非常拥挤 |
+我的建议是：不要一开始就碰 cuprate。cuprate 是最终宣传上的“grand challenge”，但第一篇应该选一个更封闭、更容易验证的问题。
+我会优先选这个题目：
+AI-assisted derivation of symmetry-complete effective spin Hamiltonians for spin-orbit Mott materials.
+它的卖点非常清楚：
+> The challenge is not solving a given Hamiltonian, but discovering the correct low-energy Hamiltonian itself.
+这个问题一旦做出来，不只是一个材料的模型，而是一个方法：任何有 SOC、晶场、Hund coupling、多轨道 hopping 的材料，都可以自动生成有效 spin Hamiltonian。对 Kitaev materials、altermagnets、rare-earth magnets、QSL candidates 都有用。
+
+
+You:
+就是我其实对这个Herbert model,怎么说呢,我对Herbert model,我不是特别的相信它,因为Herbert model其实是一个非常简化的model,本身就是一个非常简化的model,对吧?它太简化了。这个里面有一个重要的effect,就是它没考虑到你一个electron进来以后,它只考虑这两个它们之间的势能。其实这个地方有很多的变化。你这个轨道已经有一个electron,第二个electron进来的时候,这个轨道会expand。这个Herbert model并没考虑到这个effect,它只是考虑到一个electron,另一个electron加来,它有一个potential energy。所以我不知道Herbert model能不能作为一个,就现在community,整个community都是用Herbert model在研究各种的材料,但我觉得这个,我不知道这是不是一个good starting point,所以我不知道如果最终是去研究各种effective的Herbert model的话,我不知道啊。
+
+
+ChatGPT:
+你这个怀疑很关键，而且不是外行式怀疑：你说的“第二个电子进来时轨道会扩张/重整化”其实对应一整类 beyond-Hubbard 的物理，不只是参数 $U$ 大小的问题。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+你这个怀疑是对的，而且它正好指出了 AI-derived effective Hamiltonian 真正有价值的地方。
+先说一句：你说的应该是 Hubbard model，不是 Herbert model。
+1. Hubbard model 的核心问题：它把轨道当成“刚性的”
+标准 Hubbard model 大概是：
+[
+H=-t\sum_{\langle ij\rangle,\sigma}c^\dagger_{i\sigma}c_{j\sigma}
++U\sum_i n_{i\uparrow}n_{i\downarrow}.
+]
+它的隐含假设是：一个 site 上的 Wannier orbital 是固定的。无论这个 site 是空的、有一个电子、还是有两个电子，轨道形状都不变。第二个电子进来以后，模型只加一个能量惩罚 $U$。
+但你说得对，真实原子/离子轨道不会这样。第二个电子进来以后，局域波函数会重整化、屏蔽会变、轨道会扩张、ligand charge 会重新分布，甚至局域晶场和 hybridization 都会变。这个问题在文献里不是没人注意到；比如 dynamic Hubbard model 就是专门为了描述双占据时的 orbital relaxation，它强调 conventional Hubbard model 只改变能量，而没有改变 wavefunction。citeturn437664search1turn437664search4 Hirsch 早期的 electronic dynamic Hubbard model 也明确说，双占据 Wannier orbital 的波函数不应等于两个单电子波函数的简单乘积。citeturn437664academia29
+所以你的直觉非常重要：
+真正的问题不是 $U$ 取多大，而是 local Hilbert space 本身在 occupation 改变时是否还一样。
+2. 所以 AI 不应该只是去找 “effective Hubbard model”
+如果最后的目标只是：
+[
+\text{real material} \rightarrow t, U, J, V
+]
+那确实没有太大新意。因为这还是在 Hubbard 框架里做参数化。它默认了模型形式是对的，只是参数不知道。
+更有价值的目标应该是：
+[
+\text{real material} \rightarrow \text{minimal non-Hubbard effective Hamiltonian}.
+]
+也就是说，让 AI 发现：标准 Hubbard model 漏掉了什么结构性自由度。
+比如可能需要的是：
+[
+H_{\text{eff}}
+H_{\text{hop}}
++
+H_{\text{Coulomb}}
++
+H_{\text{orbital relaxation}}
++
+H_{\text{correlated hopping}}
++
+H_{\text{retarded screening}}.
+]
+其中关键不是多加几个参数，而是引入新的物理结构：
+[
+U \rightarrow U(n,\omega),
+]
+[
+t \rightarrow t_0+\Delta t(n_i+n_j),
+]
+[
+|w_i\rangle \rightarrow |w_i^{(0)}\rangle,\ |w_i^{(1)}\rangle,\ |w_i^{(2)}\rangle.
+]
+也就是说，局域 orbital 不是一个固定对象，而是随 occupancy 改变。
+这就比 “effective Hubbard model” 深得多。
+3. 这反而可以变成一个很漂亮的大问题
+我觉得真正值得做的问题可以这样表述：
+> Can AI discover occupation-adaptive effective Hamiltonians for correlated materials, beyond the fixed-orbital Hubbard approximation?
+中文说就是：
+AI 能不能从真实材料出发，自动发现一个“占据数依赖的低能有效哈密顿量”，而不是强行把一切塞进固定轨道 Hubbard model？
+这个问题一旦做出来，会很受关注。因为它直接挑战了凝聚态里最常用的简化。
+它不是说 Hubbard model 完全错，而是说：
+Hubbard model 是一个 fixed-basis approximation。AI 的任务是判断什么时候这个 fixed basis approximation 崩溃，并自动生成下一个层级的有效模型。
+这比 “AI 拟合 $U$ 和 $t$” 有意思太多。
+4. 哪些材料最适合做这个问题？
+我觉得有三类。
+第一类：charge-transfer materials，比如 cuprates / nickelates
+这里 Hubbard model 尤其危险。因为电子不是只在 Cu/Ni 的 $d$ orbital 上；oxygen ligand 也强烈参与。所谓 $d^9$、$d^8\underline L$、$d^{10}\underline L$ 这些态之间混合很强。
+所以当你说“第二个电子进来轨道会 expand”，在 charge-transfer system 里更准确地说是：
+第二个 charge 进来以后，整个 metal-ligand cluster 的波函数都变了。
+这时候一个 site 上的 $U$ 根本不是完整描述。
+所以 AI 可以从 cluster exact diagonalization 或 ab initio wavefunction 出发，自动构造一个 occupation-adaptive basis：
+[
+|0\rangle,\quad |1\rangle,\quad |2\rangle
+]
+但这里的 $|2\rangle$ 不是两个 $|1\rangle$ 的乘积，而是一个重整化后的 many-body local state。
+这非常重要。
+第二类：Kondo / heavy fermion / 5f 材料
+这和你自己的体系很接近。5$f$ electron 既不是完全 localized，也不是完全 itinerant。Hubbard/Kondo lattice model 常常把它们强行分成 conduction electron 和 local moment，但真实情况可能是：局域态本身随 hybridization、valence fluctuation、screening 改变。
+比如��们 UTe$_3$ / UBiTe / UOTe 这一类材料，问题不一定是：
+[
+U \text{ 多大？}
+]
+而可能是：
+[
+\text{Te/U hybridized local configuration 如何随 occupancy 变化？}
+]
+AI 如果能从 DFT+Wannier+cluster many-body calculation 里自动生成一个 minimal 5$f$-ligand effective Hamiltonian，这对 uranium quantum materials 很有价值。
+第三类：SOC-Mott / Kitaev 材料
+这里的问题也不是简单 Hubbard。因为 SOC、crystal field、Hund coupling、ligand-mediated hopping、orbital relaxation 都纠缠在一起。最后得到的不是单纯 $J=4t^2/U$，而是一堆 $J,K,\Gamma,\Gamma'$。
+如果 AI 能自动判断哪些局域自由度必须保留，哪些可以 integrate out，这也是一个很强的问题。
+5. 我觉得你的方向应该重新定位
+不要叫：
+AI-derived effective Hubbard models for correlated materials
+这个太普通，而且落入传统框架。
+应该叫：
+AI-derived beyond-Hubbard effective Hamiltonians for correlated quantum materials
+或者更锋利一点：
+AI discovery of occupation-adaptive effective Hamiltonians beyond the Hubbard approximation
+核心论点是：
+> The Hubbard model compresses correlation into an energy penalty within a fixed orbital basis. In real correlated materials, however, local orbitals, screening channels, and ligand configurations reorganize when the local occupancy changes. The central challenge is therefore not only to determine $U$, but to discover the correct occupancy-dependent low-energy Hilbert space.
+这个定位非常好，因为它把问题从“参数拟合”提升成“低能自由度发现”。
+6. 这里面最值得冲的具体问题
+我会把第一个目标设成：
+从一个 metal-ligand cluster 出发，AI 自动推导 beyond-Hubbard effective Hamiltonian，并证明 fixed-orbital Hubbard model 漏掉了一个关键项。
+比如对一个最小 cluster：
+[
+M O_4 \quad \text{or} \quad M O_6
+]
+其中 $M$ 是 Cu、Ni、Ru、Ir、U。AI 的任务不是拟合 $U$，而是输出：
+
+局域 many-body states；
+占据数依赖 orbital；
+correlated hopping；
+retarded or dynamic interaction；
+effective spin/orbital exchange；
+与标准 Hubbard/downfolding 的差异。
+
+现在 ab initio downfolding 已经是一个活跃方向，但最新 benchmarking 也指出，标准 downfolding 里有很多近似，而且 target-space basis 的选择是影响结果质量的关键因素。citeturn437664search14 这正好支持你的想法：真正的难点不是只算参数，而是选对低能 basis。
+7. 最后我的判断
+你的怀疑不是削弱这个方向，反而让这个方向更有价值。
+如果只是说：
+> AI helps derive better Hubbard parameters.
+那不够新。
+但如果说：
+> AI discovers when and how the Hubbard approximation fails, and derives the minimal beyond-Hubbard Hamiltonian required for real correlated materials.
+这就很有冲击力。
+因为 Hubbard model 已经用了几十年。大家知道它是简化，但很多时候没有系统办法超越它。AI 在这里真正可能做的事情，就是自动发现：
+哪些自由度不能被压缩进 $U$，哪些 wavefunction rearrangement 必须显式进入 Hamiltonian。
+这才是一个值得做的大问题。
+
+
+You:
+那你看我们具体怎么做这个事情呢,我觉得这个方向还是不错的。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+我会把它设计成一个“先证明 Hubbard 何时失效，再自动生成 beyond-Hubbard Hamiltonian”的项目。这样它不是又落回给 $t,U,J$ 拟合参数，而是直接抓你刚才说的 occupancy-dependent orbital relaxation。
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+对，这个方向可以做，而且我觉得关键是不要把目标设成“用 AI 拟合 Hubbard 参数”。那样就太普通了。真正有意思的目标应该是：
+让 AI 自动判断 fixed-orbital Hubbard approximation 什么时候失效，并推导一个最小的 beyond-Hubbard effective Hamiltonian。
+也就是从：
+[
+H_{\rm Hubbard}= -t\sum_{\langle ij\rangle,\sigma}c^\dagger_{i\sigma}c_{j\sigma}
++U\sum_i n_{i\uparrow}n_{i\downarrow}
+]
+升级到：
+[
+H_{\rm eff}
+H_{\rm Hubbard}
++
+H_{\rm orbital\ relaxation}
++
+H_{\rm correlated\ hopping}
++
+H_{\rm ligand\ reorganization}
++
+H_{\rm dynamic\ screening}.
+]
+你刚才说的“第二个电子进来以后轨道会 expand”，正是 dynamic Hubbard model 想表达的物理：传统 Hubbard model 只改变双占据能量，而 dynamic Hubbard model 试图包含双占据时的 orbital relaxation / wavefunction change。这个方向已经存在，但还没有变成一套从真实材料自动生成 effective Hamiltonian 的通用方法。citeturn647742search0turn647742search10
+我觉得可以这样具体做
+第一步不要直接冲真实复杂材料。先做一个最小 metal-ligand cluster，比如：
+[
+{\rm CuO}_4,\quad {\rm NiO}_4,\quad {\rm RuCl}_6,\quad {\rm UTe}_n.
+]
+其中最适合第一个 demonstration 的，我觉得是 CuO$_4$ 或 NiO$_4$ plaquette。原因是：它足够重要，大家都知道它和 Hubbard / charge-transfer model 有关；但又足够小，可以用 exact diagonalization、quantum chemistry、DMRG/QMC 生成高质量 ground-truth。现在 ab initio downfolding 领域也已经明确指出，target-space basis 的选择是影响 downfolded Hamiltonian 质量的关键因素，这正好支持你的核心问题：难点不只是算 $U$，而是选对低能 Hilbert space。citeturn496876view1
+核心流程可以分成五层
+1. 建立 full cluster Hamiltonian
+先写一个比 Hubbard 更真实的模型：
+[
+H_{\rm full}
+H_d+H_p+H_{pd}
++H_{\rm Coulomb}
++H_{\rm Hund}
++H_{\rm SOC}
++H_{\rm crystal\ field}.
+]
+这里包括 metal $d$ orbital、ligand $p$ orbital、$p$-$d$ hopping、Coulomb、Hund、SOC、crystal field。然后在不同电子数 sector 里求低能态：
+[
+N=0,\ 1,\ 2,\ 3,\ldots
+]
+真正要看的不是能量本身，而是不同 occupancy 下的局域波函数是否还是同一个 orbital basis 能描述。
+比如比较：
+[
+|w^{(1)}\rangle \quad \text{和} \quad |w^{(2)}\rangle.
+]
+如果双占据态不是两个单占据 Wannier orbital 的简单乘积，那 fixed-orbital Hubbard model 就已经在 local Hilbert space 层面失效了。
+2. 定义一个 “Hubbard failure index”
+这个很重要。我们需要一个清楚的指标，告诉别人 Hubbard 不是“参数不准”，而是模型形式错了。
+可以定义：
+[
+\mathcal{F}_{\rm Hubbard}
+1-
+\max_{\mathcal{H}{\rm fixed}}
+|\langle \Psi{\rm full}^{(N)}|\Psi_{\rm fixed}^{(N)}\rangle|^2.
+]
+意思是：full low-energy wavefunction 在 fixed-orbital Hubbard subspace 里的最大投影有多大。如果投影接近 1，Hubbard 还可以；如果明显小于 1，说明需要 beyond-Hubbard Hilbert space。
+这个指标会非常有杀伤力。因为它不是主观说“我不相信 Hubbard”，而是定量说：
+这个材料的低能态根本不在 Hubbard 假设的 fixed-orbital subspace 里。
+Density matrix downfolding 的已有思想就是从 first-principles many-body wavefunctions / reduced density matrices 里拟合 effective Hamiltonian；他们也指出，effective Hamiltonian 的问题可以被看成从低能波函数中拟合能量泛函和 operator descriptors。citeturn496876view2 我们可以在这个基础上往前推进一步：不仅拟合参数，还让 AI 发现正确的 occupation-adaptive basis 和 Hamiltonian form。
+3. 让 AI 生成候选 beyond-Hubbard terms
+这里 AI 的作用不是瞎猜，而是做 constrained symbolic search。给它一个 operator library：
+[
+H_{\rm eff}=H_0+\sum_a \lambda_a O_a.
+]
+候选项包括：
+correlated hopping
+[
+-\sum_{\langle ij\rangle,\sigma}
+\left[t-X(n_{i\bar\sigma}+n_{j\bar\sigma})\right]
+c^\dagger_{i\sigma}c_{j\sigma},
+]
+pair hopping
+[
+P\sum_{\langle ij\rangle}
+c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow},
+]
+occupation-dependent orbital energy
+[
+\epsilon(n_i)n_i,
+]
+dynamic Hubbard auxiliary mode
+[
+g,\tau_i^x n_{i\uparrow}n_{i\downarrow}
++\omega_0 \tau_i^z,
+]
+ligand-hole degree of freedom
+[
+|d^n\rangle,\quad |d^{n+1}\underline L\rangle,\quad |d^{n+2}\underline L^2\rangle.
+]
+AI 的任务是：在满足 particle number、spin rotation 或 SOC symmetry、time reversal、space group、Hermiticity 的前提下，自动选择最小的一组 operator。
+这一步最好用 LLM + symbolic algebra + sparse regression。LLM 负责提出候选结构；代码负责检查对称性；sparse regression / Bayesian model selection 负责决定哪些项真的需要保留。
+4. 用 spectra、RDM、matrix elements 验证
+不要只拟合能量。要同时拟合：
+[
+E_n^{(N)},
+]
+[
+\langle \Psi_m|c^\dagger_i c_j|\Psi_n\rangle,
+]
+[
+\langle \Psi_m|\mathbf S_i\cdot \mathbf S_j|\Psi_n\rangle,
+]
+[
+\rho^{(1)},\quad \rho^{(2)}.
+]
+也就是要求 effective Hamiltonian 不仅 reproduce spectrum，还要 reproduce wavefunction content 和 physical matrix elements。这样别人很难说你只是 overfitting。
+已有 DFT+cRPA benchmark 显示，标准 downfolding 里 Hamiltonian form、target basis、double counting、screening model 都会影响结果；其中 target-space basis 是关键因素。citeturn496876view1 所以我们这个项目的创新点可以正好放在：AI does not assume the target basis; it discovers it.
+5. 最后比较三个模型
+最后论文里要有一个非常清楚的 comparison：
+
+
+
+模型
+保留自由度
+能否描述 orbital relaxation
+能否 reproduce full cluster
+
+
+
+Standard Hubbard
+fixed orbital + $U$
+不能
+失败
+
+
+Extended Hubbard
+fixed orbital + $U,V,J$
+基本不能
+部分改善
+
+
+AI-derived beyond-Hubbard
+occupation-adaptive local states + correlated hopping/dynamic terms
+可以
+成功
+
+
+这会让文章很清楚。
+第一个 paper 可以这样设计
+题目可以是：
+AI discovery of occupation-adaptive effective Hamiltonians beyond the Hubbard approximation
+核心 claim：
+> We show that in a minimal metal-ligand cluster, the low-energy states cannot be faithfully represented in a fixed-orbital Hubbard subspace. An AI-assisted symbolic downfolding procedure identifies the minimal beyond-Hubbard Hamiltonian, including occupation-dependent orbital relaxation and correlated hopping terms, that reproduces the full low-energy spectrum and matrix elements.
+这篇文章不需要一上来解决 cuprate superconductivity。它只要证明一件事：
+Hubbard model 的失败可以被自动诊断，而且 AI 可以自动生成下一个最小有效模型。
+这就已经有方法学价值。
+我觉得最好的技术路线
+具体做法我会这样排：
+第一阶段：toy full model
+自己构造一个可以完全求解的小模型，比如一个 site 有两个 orbital：compact orbital 和 expanded orbital。双占据时 expanded orbital 能量更低。这个模型可以 exact diagonalization。目标是证明 AI 能从 full data 里重新发现 dynamic Hubbard / correlated hopping structure。
+第二阶段：CuO$_4$ 或 NiO$_4$ cluster
+做 realistic metal-ligand cluster。输入 $d$-$p$ hopping、charge-transfer gap、$U_d$、$U_p$、$V_{pd}$、Hund coupling。求低能态。让 AI 生成 occupation-adaptive effective Hamiltonian。
+第三阶段：真实材料连接
+把参数区间连接到 cuprate、nickelate、Kitaev 或 uranium material。这里不需要一开始就 claim 真实材料全部解决。只需要说：在 realistic parameter regime 里，AI-derived beyond-Hubbard terms 不是小修正，而是改变 effective physics 的 leading correction。
+对你来说，最有优势的版本
+如果从你自己的 research program 出发，我觉得可以有两个版本。
+版本 A：高影响力版本
+CuO$_4$/NiO$_4$：Hubbard approximation 的定量失效。
+这个更容易引起广泛关注，因为大家都关心 cuprate/nickelate。但竞争也大。
+版本 B：你自己更独特的版本
+U-Te cluster / 5$f$-ligand system：Kondo/CDW 材料里的 occupation-adaptive effective Hamiltonian。
+这个和你们 UTe$_3$、UBiTe、UOTe 的材料背景更贴近。别人不容易和你抢，而且可以连接到一个明确物理问题：
+为什么 Te-band nesting 还在，但 CDW 被 Kondo hybridization 压制？
+这里的 beyond-Hubbard 问题不是简单 $U$，而是 5$f$ occupancy、ligand hybridization、valence fluctuation、screening channel 同时重整化。
+最关键的一句话
+这个项目的中心不应该是：
+> AI helps derive a better Hubbard model.
+而应该是：
+> AI discovers the minimal low-energy Hilbert space beyond the fixed-orbital Hubbard approximation.
+也就是说，不是优化 Hubbard，而是判断什么时候必须离开 Hubbard。
+这个定位非常好。因为 community 已经知道 Hubbard 是简化模型，但缺少一个系统、可验证、可自动化的方法来超越它。你的方向如果这样设计，就不只是“AI for model fitting”，而是：
+AI for discovering the correct degrees of freedom in correlated quantum materials.
+
+
+You:
+我认为我们应该从这个copper oxide或者nickel oxide这个出发。虽然就说这个竞争大,但是我现在几乎没有人用这种dynamical Hubbard model,对吧?这个据我所知就是Hirsch,Jorge Hirsch在他自己的,但是实际上没有人理他。主要是他那个其实还没有fully established,我认为。所以我其实我也不想叫,我真正弄出来我也不能叫dynamic Hubbard model,不然的话好像跟他那个是一样了,只是跟他的idea一样,但真正的model最后不一样。但因为这个弄出来以后才有真正的影响力。
+
+
+ChatGPT:
+我同意你的判断：选 Cu/Ni oxide 才有“打中核心问题”的可能。关键是要把 Hirsch 的 dynamic Hubbard idea 当作历史动机，而不是继承他的具体模型和命名。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+对，我觉得你这个判断是对的：就应该从 copper oxide / nickel oxide 出发。因为如果只在一个很冷门材料里证明 Hubbard 不够，影响力不够；但如果在 cuprate/nickelate 的最小单元里证明 fixed-orbital Hubbard approximation 系统性漏掉关键低能结构，这个就有冲击力。
+而且你说得很重要：不要叫 dynamic Hubbard model。
+Hirsch 的物理出发点和你说的是同一个：双占据时 orbital relaxation / wavefunction expansion。Hirsch 自己明确把 dynamic Hubbard model 定义为描述 double occupancy 时电子波函数扩张的模型，并把它和 hole superconductivity、O $p\pi$ 轨道等较强主张联系起来。citeturn859900view0 所以如果我们叫 dynamic Hubbard model，别人马上会把你归到 Hirsch 那条线里，反而不利。
+你的方向应该叫：
+AI-discovered configuration-adaptive effective Hamiltonian
+或者：
+occupation-adaptive low-energy Hamiltonian
+这个名字的好处是，它不是说“我支持 Hirsch 的模型”，而是说：
+> The local low-energy Hilbert space itself changes with charge configuration, and AI is used to discover the minimal Hamiltonian that captures this configuration dependence.
+这比 dynamic Hubbard 更干净。
+关键差别：不是给 Hubbard 加一个 Hirsch boson
+Hirsch 的 dynamic Hubbard 常常是给每个 site 加一个 auxiliary degree of freedom，例如 pseudo-spin/boson，用来模拟 double occupancy 时的 orbital relaxation。这个思路有启发，但容易被认为是 phenomenological。
+我们要做的不一样。我们不先假设 auxiliary boson，也不先假设具体形式。我们从 CuO$_4$ / NiO$_4$ cluster 的真实低能 many-body states 出发，让 AI 自动发现最小有效表示。
+也就是说，标准 Hubbard 是：
+[
+|0\rangle,\quad |\uparrow\rangle,\quad |\downarrow\rangle,\quad |\uparrow\downarrow\rangle
+]
+并默认这些态来自同一个固定 orbital。
+而我们的说法是：
+[
+|0;\alpha_0\rangle,\quad |1;\alpha_1\rangle,\quad |2;\alpha_2\rangle,
+]
+其中 $\alpha_0,\alpha_1,\alpha_2$ 是不同 charge sector 下自动优化出来的 local many-body configuration。比如 $|2;\alpha_2\rangle$ 可能包含更多 ligand-hole、orbital expansion、screening cloud、oxygen reorganization，而不是两个 $|1;\alpha_1\rangle$ 的简单乘积。
+这一下就从“改 Hubbard 参数”变成了“重建低能自由度”。
+这个项目最好的切入口：CuO$_4$，不是整个 cuprate
+第一步不要说“我们解决高温超导”。那样太大。第一篇应该说：
+在最小 CuO$_4$ plaquette 中，AI 自动发现 standard fixed-orbital Hubbard model 缺失的 configuration-adaptive terms。
+这个选择非常好，因为 cuprate 社区已经接受 ab initio effective Hamiltonian 的重要性。比如 Imada/Hirayama 等人已经从 first principles 推导过 cuprate 的 one-band、two-band、three-band effective Hamiltonians，并强调这些模型是进一步研究 superconducting mechanism 的平台。citeturn859900view1 也就是说，community 认可“effective Hamiltonian for cuprates”这个问题的重要性。
+但已有路线多数还是：
+[
+\text{DFT / GW / cRPA} \rightarrow \text{Wannier basis} \rightarrow t,U,V,J,\cdots
+]
+它通常先选定 target basis。2024 年一个 ab initio downfolding benchmark 明确指出，target-space basis 的选择是 downfolded Hamiltonian 质量的关键因素。citeturn757014view1 这正好给你提供了切口：
+我们不是只在给定 basis 上算参数，而是让 AI 发现 basis 本身是否需要随 local configuration 改变。
+最强的文献支点：density-assisted hopping
+这里有一个非常好的桥梁文献。Jiang、Scalapino、White 在 2023 年做了 DMRG-based downfolding of the three-band Hubbard model，发现 downfold 到 single-band 后会出现很大的 two-site density-assisted hopping，量级大约 $t_n\sim 0.6t$；这个项会影响 electron-hole asymmetry、carrier mobility，并增强 hole-doped cuprate 的 pairing。citeturn653084search1
+这非常重要。因为它说明：从 three-band model 下折叠到 single-band 后，出来的不只是 Hubbard $t,U$，而是有强烈 occupation-dependent hopping。
+这就是你想做的方向的第一块证据。我们可以说：
+> Recent many-body downfolding already shows that non-Hubbard terms such as density-assisted hopping can be large in cuprate-relevant models. The next step is to determine whether these terms originate from a deeper configuration-adaptive local Hilbert space, rather than treating them as isolated corrections.
+这个表述非常有力。
+我建议的第一篇文章结构
+题目不要太大，可以是：
+AI Discovery of Configuration-Adaptive Effective Hamiltonians in CuO$_4$ Plaquettes
+或者更有冲击力：
+Beyond Fixed-Orbital Hubbard: AI-Discovered Configuration-Adaptive Hamiltonians for Copper-Oxide Clusters
+核心问题：
+> Does the low-energy Hilbert space of a copper-oxide unit admit a faithful fixed-orbital Hubbard representation, or does the optimal local basis change with charge configuration?
+然后做三件事。
+第一，证明 fixed-orbital Hubbard subspace 不够
+对 CuO$_4$ cluster 做 exact diagonalization 或 DMRG/quantum chemistry，得到不同 charge sector 的低能态：
+[
+|\Psi^{N}_{m}\rangle.
+]
+然后比较它们在 fixed Wannier-Hubbard basis 里的投影：
+[
+P_{\rm Hub}^{(N)} =
+\sum_{\mu\in \mathcal H_{\rm fixed}^{(N)}}
+|\mu\rangle\langle \mu|.
+]
+定义一个很干净的指标：
+[
+\eta_N =
+1-
+\sum_m w_m
+\langle \Psi_m^{N}|P_{\rm Hub}^{(N)}|\Psi_m^{N}\rangle.
+]
+如果 $\eta_N$ 不小，就说明问题不是 $U$ 没选好，而是 fixed-orbital Hilbert space 本身漏掉了东西。
+这个比“我觉得 Hubbard 太简化”强很多。
+第二，让 AI 生成 configuration-adaptive local states
+不要一上来用 $c^\dagger_{i\sigma}$ 写模型。先用 Hubbard operator：
+[
+X_i^{ab}=|a_i\rangle\langle b_i|.
+]
+这里 $|a_i\rangle$ 不是固定 orbital Fock state，而是 AI 从 cluster many-body states 中提取出来的 local configuration，例如：
+[
+|d^9\rangle,\quad |d^{10}\underline L\rangle,\quad |d^8\rangle,\quad |d^9\underline L\rangle,\quad |d^{10}\underline L^2\rangle.
+]
+然后 Hamiltonian 写成：
+[
+H_{\rm eff}
+\sum_{i,a} E_a X_i^{aa}
++
+\sum_{\langle ij\rangle}
+\sum_{abcd}
+T_{ij}^{ab,cd}
+X_i^{ab}X_j^{cd}
++\cdots.
+]
+这一步非常关键。它完全绕开了 Hirsch dynamic Hubbard 的命名和具体模型。我们不是说“加一个 dynamic Hubbard boson”，而是说：
+local state basis is learned from many-body wavefunctions.
+这就现代得多，也更容易被接受。
+第三，再把它投影回熟悉的 operator form
+为了让 condensed matter 社区理解，最后可以把 AI-derived Hamiltonian 映射回类似形式：
+[
+H_{\rm eff}
+-t\sum_{\langle ij\rangle,\sigma}c^\dagger_{i\sigma}c_{j\sigma}
++
+U\sum_i n_{i\uparrow}n_{i\downarrow}
++
+X\sum_{\langle ij\rangle,\sigma}
+(n_{i\bar\sigma}+n_{j\bar\sigma})
+c^\dagger_{i\sigma}c_{j\sigma}
++
+P\sum_{\langle ij\rangle}
+c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow}
++\cdots.
+]
+但是这个形式只是最后的解释。核心不是我们手动加 $X$、$P$，而是 AI 发现这些项是 necessary minimal terms。
+这时候你可以说：
+density-assisted hopping is not an ad hoc correction; it is the operator fingerprint of configuration-adaptive local orbitals.
+这个说法非常漂亮。
+CuO$_4$ 之后再做 NiO$_4$
+Nickelate 很热，但比 cuprate 更乱。比如 bilayer/trilayer nickelates里，大家现在讨论 $d_{x^2-y^2}$、$d_{z^2}$、oxygen holes、pressure、bilayer coupling等；2025 年已经有工作提出 bilayer/trilayer nickelates处在 charge-transfer regime，需要把 doped holes on oxygen $p$ orbitals 放进低能模型。citeturn387236search3 这说明 nickelate 特别适合你的思想，但第一篇如果直接做 nickelate，争议会更多。
+所以我会这样安排：
+Paper 1: CuO$_4$ method paper.证明 configuration-adaptive effective Hamiltonian 这个概念。
+Paper 2: NiO$_4$ / La$_3$Ni$_2$O$_7$ application paper.问：nickelate 的 low-energy model 到底是不是一个 ordinary two-orbital Hubbard model，还是需要 oxygen/charge-sector adaptive local states？
+这样路线清楚。
+这个项目真正的 punchline
+我觉得最有冲击力的说法不是：
+> We improve the Hubbard model.
+而是：
+> The Hubbard model fails not because its parameters are inaccurate, but because its local basis is fixed. In copper-oxide clusters, the optimal low-energy state reorganizes with charge configuration. AI identifies the minimal configuration-adaptive Hamiltonian required to represent this reorganization.
+这句话非常强。它把问题从参数层面提升到了 Hilbert space 层面。
+最后我的判断
+你这个方向可以做，而且它比单纯 “AI-derived Hubbard parameters” 高一个层级。
+最好的定位是：
+Hirsch pointed to an important physical effect, but the historical dynamic-Hubbard formulation did not become a broadly accepted ab initio framework. We now revisit the underlying issue using AI-assisted many-body downfolding, without assuming Hirsch’s model, mechanism, or terminology.
+也就是说：
+
+承认 Hirsch 的物理洞察：double occupancy changes the orbital/wavefunction。
+不继承 Hirsch 的具体模型：不叫 dynamic Hubbard，不预设 pseudo-spin/boson。
+用现代方法重做：ED/DMRG/quantum chemistry + AI symbolic discovery + symmetry constraints。
+打 cuprate/nickelate 核心问题：低能 effective Hamiltonian 到底该长什么样。
+
+如果做出来，真正会让人注意的不是“AI 用在 cuprate”，而是：
+AI reveals that the fixed-orbital Hubbard approximation is not the correct minimal language for copper-oxide low-energy physics.
+
+
+You:
+那现在我们就具体开始做了,这个做呢是怎么弄?是你给我写一个code,我自己再到别的地方去run吗?还是你这里就可以帮我运行这个?还是我要到什么地方去调P,调取这个API来运行呢?还是你这里就可以运行?还是呢,比如说你写一个code,我到Python上面去运行?
+
+
+ChatGPT:
+可以这样理解：第一步我这里就可以帮你做，不需要你先去调用 API，也不需要你马上上 HPC。
+我们先做一个小而完整的 prototype。等它跑通以后，再迁移到你自己的电脑、cluster 或者真正的 OpenAI API workflow。
+现在最合适的做法
+我建议分三层：
+第一层：我这里直接运行 toy model
+我可以在这里用 Python 帮你写并运行一个最小模型，比如：
+[
+\text{fixed Hubbard orbital}
+\quad \text{vs.} \quad
+\text{occupation-adaptive orbital model}.
+]
+先做一个很小的 exact diagonalization。比如一个 Cu site 有两个 local orbitals：
+[
+d_c = \text{compact orbital}, \qquad d_e = \text{expanded orbital}.
+]
+单占据时主要在 compact orbital；双占据时 expanded configuration 参与进来。然后我们比较：
+
+standard Hubbard model 能不能拟合低能谱；
+加 correlated hopping / occupation-adaptive state 后能不能拟合；
+能不能定义一个 Hubbard failure index。
+
+这一步我这里可以直接跑。它的目标不是发表，而是证明 concept 和 workflow。
+第二层：我给你整理成 Python package / notebook
+等 toy model 跑通以后，我可以给你一个可以复制到本地的 Jupyter notebook 或 Python 文件。你可以在自己电脑上跑，也可以让学生跑。
+结构大概是：
+project/
+  models/
+    toy_adaptive_orbital.py
+    cuo4_cluster.py
+  fitting/
+    fit_hubbard.py
+    sparse_operator_selection.py
+  analysis/
+    hubbard_failure_index.py
+  notebooks/
+    01_toy_model_demo.ipynb
+    02_cuo4_cluster_demo.ipynb
+
+这个阶段不需要 OpenAI API。主要是 Python、NumPy、SciPy、possibly QuSpin / PySCF / OpenFermion。
+第三层：再加入 LLM / API 做 symbolic search
+真正的 AI 部分有两种路线：
+第一种是不用 LLM API，只用 algorithmic AI：
+[
+\text{sparse regression} + \text{symmetry constraints} + \text{model selection}.
+]
+这个更严谨，也更容易被物理社区接受。
+第二种是用 LLM API 作为 symbolic generator：
+LLM 负责提出 candidate operators，比如 correlated hopping、pair hopping、ligand-hole-assisted hopping、occupation-dependent hopping；代码负责检查 Hermiticity、particle number、spin symmetry、space-group symmetry，然后拟合参数并验证。
+所以 API 不是第一步必须的。API 是后面加速“候选 Hamiltonian 搜索”的工具。
+我建议我们现在就从这里开始
+第一版就做这个：
+Toy Problem 1: fixed Hubbard vs occupation-adaptive two-orbital atom
+目标是验证你的核心想法：
+> 当双占据态允许 orbital relaxation 时，标准 Hubbard model 不能只靠一个 $U$ 正确表示低能结构；必须出现 occupation-dependent local states 或 correlated hopping terms。
+具体输出三张东西：
+
+full model 的低能谱；
+best-fit Hubbard model 的误差；
+beyond-Hubbard model 的误差显著降低。
+
+然后再定义：
+[
+\eta_{\rm Hub}
+1-
+|\langle \Psi_{\rm full}|\Psi_{\rm Hub}\rangle|^2.
+]
+如果这个 toy model 成功，我们再把它升级到 CuO$_4$ cluster。
+我的建议路线
+不要一开始就上 OpenAI API。先在这里做：
+[
+\text{toy full model}
+\rightarrow
+\text{exact diagonalization}
+\rightarrow
+\text{Hubbard failure index}
+\rightarrow
+\text{minimal beyond-Hubbard fit}.
+]
+然后我把代码整理成 notebook。之后你可以让学生在本地或 cluster 上继续扩展到 CuO$_4$ / NiO$_4$。
+所以答案是：我这里可以先帮你运行第一版。你不需要先准备 API。
+
+
+You:
+好的,你这里先把第一版给我运行出来。
+
+
+ChatGPT:
+我现在先跑一个最小可控版本：不是 CuO$_4$ 真实 cluster，而是一个“两轨道、两站点”的 proof-of-principle。它专门模拟你说的情形：单占据偏 compact orbital，双占据时 expanded orbital 参与进来。
+
+
+ChatGPT:
+跑出来了。第一版 proof-of-principle 是成功的。
+我做的是一个最小 toy model：两站点，每个站点有 compact orbital $c$ 和 expanded orbital $e$。单占据时电子主要在 $c$ orbital；双占据时允许通过 pair-conversion 进入 expanded orbital，模拟你说的“第二个电子进来后轨道会扩张/重整化”。
+代码和输出我也保存了：
+下载 Python 脚本下载运行结果
+最关键结果
+1. Local double occupancy 已经明显不是 Hubbard fixed orbital
+local 两电子基态：
+[
+E_{N=2}^{\rm local}=3.592
+]
+它在 fixed compact-orbital double state 里的投影只有：
+[
+P_{\rm fixed}=0.171.
+]
+所以 Hubbard failure index 是：
+[
+\eta_{\rm Hub}=1-P_{\rm fixed}=0.829.
+]
+也就是说，在这个 toy model 里，双占据态 83% 的权重已经不在 fixed Hubbard orbital 里面。
+这正好对应你的物理直觉：Hubbard model 不只是 $U$ 不准，而是 local Hilbert space 本身错了。
+2. 两站点模型里，Hubbard 在半填充附近还能装得像样，但一到 charge sector 就失败
+full model 的低能谱和 compact-orbital 投影是：
+
+
+
+sector
+full low energies
+compact-only projection
+
+
+
+$N=1$
+$[-1,-1,1,1]$
+$1,1,1,1$
+
+
+$N=2$
+$[-0.519,0,0,0]$
+$0.990,1,1,1$
+
+
+$N=3$
+$[3.317,3.317,3.639,3.639]$
+$0.226,0.226,0.121,0.121$
+
+
+这个结果很好看：$N=1$ 和 $N=2$ 看起来 Hubbard 还可以；但是 $N=3$，也就是出现实质性 double occupancy / charge fluctuation 的 sector，compact-orbital 投影马上掉到 $0.23$ 左右。
+这就是我们要抓的东西：
+Hubbard 不是总是错；它是在 charge reorganization 重要时结构性失效。
+3. Standard Hubbard 可以同时拟合 $N=1$ 和 $N=2$，但完全预测错 $N=3$
+我先让 standard Hubbard model 用 $t$ 拟合 $N=1$ splitting，用 $U$ 拟合 $N=2$ low spectrum，得到：
+[
+t=1.000,\qquad U=7.194.
+]
+它对 $N=1$ 和 $N=2$ 完全没问题：
+
+
+
+sector
+target
+Hubbard prediction
+RMSE
+
+
+
+$N=1$
+$[-1,-1,1,1]$
+$[-1,-1,1,1]$
+$0$
+
+
+$N=2$
+$[-0.519,0,0,0]$
+$[-0.519,0,0,0]$
+$0$
+
+
+但是它预测 $N=3$：
+[
+[6.194,6.194,8.194,8.194],
+]
+而 full model 是：
+[
+[3.317,3.317,3.639,3.639].
+]
+RMSE：
+[
+3.81.
+]
+这就是非常清楚的 failure：Hubbard 可以被调参骗过一部分 sector，但不能同时描述不同 charge configuration。
+4. 加上 configuration-adaptive terms 后，几乎完全恢复 full model
+我让模型库里加入两个 beyond-Hubbard 项：
+density-assisted hopping：
+[
+X(n_{i\bar\sigma}+n_{j\bar\sigma})c^\dagger_{i\sigma}c_{j\sigma},
+]
+pair hopping：
+[
+P c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow}.
+]
+拟合结果：
+[
+t=1.000,\qquad U=3.478,\qquad X=0.419,\qquad P=-1.398.
+]
+然后三个 charge sectors 全部恢复：
+
+
+
+sector
+target
+adaptive effective model
+RMSE
+
+
+
+$N=1$
+$[-1,-1,1,1]$
+$[-1.000,-1.000,1.000,1.000]$
+$2.2\times 10^{-6}$
+
+
+$N=2$
+$[-0.519,0,0,0]$
+$[-0.519,0,0,0]$
+$5.9\times 10^{-7}$
+
+
+$N=3$
+$[3.317,3.317,3.639,3.639]$
+$[3.317,3.317,3.639,3.639]$
+$2.9\times 10^{-6}$
+
+
+所以第一版已经证明了我们想要的逻辑：
+> orbital relaxation 在 full model 中产生的低能物理，不能被 fixed-orbital Hubbard model 同时描述；但会在 effective one-band language 中表现为 density-assisted hopping 和 pair hopping 等 beyond-Hubbard operator fingerprints。
+现在这个结果的意义
+这还不是 CuO$_4$，只是 toy model。但它已经把整个 workflow 跑通了：
+[
+\text{full orbital model}
+\rightarrow
+\text{exact diagonalization}
+\rightarrow
+\text{Hubbard failure index}
+\rightarrow
+\text{standard Hubbard failure}
+\rightarrow
+\text{minimal beyond-Hubbard effective Hamiltonian}.
+]
+下一步就应该把 full model 从 toy two-orbital site 换成 CuO$_4$ plaquette：
+[
+\text{Cu } d_{x^2-y^2} + \text{O } p_x/p_y
+]
+然后重复同样流程。这里真正有物理意义的输出会是：
+[
+\eta_{\rm Hub}^{N},\quad X/t,\quad P/t,\quad V/t,\quad \text{and ligand-hole weight}.
+]
+第一版最重要的 punchline 可以写成：
+The non-Hubbard terms are not arbitrary corrections; they are the operator fingerprints of configuration-dependent local orbital relaxation.
+
+
+You:
+非常好,非常好,你这里再给我解释一下,这个n等于1,n等于2,n等于3,这个是什么意思?就是我们发现n等于1,n等于2好像还可以,是吧?但是到n等于3,那个fixed Herbert model就不行了。
+
+
+ChatGPT:
+对，这里的 $N=1,2,3$ 指的是整个两站点 toy cluster 里的总电子数，不是单个 site 上的电子数。
+我们这第一版模型是：
+[
+\text{site 1} + \text{site 2}
+]
+每个 site 里面有一个 compact orbital 和一个 expanded orbital。然后我们看整个 cluster 装不同数量电子时，full model 和 fixed-orbital Hubbard model 能不能同时描述。
+$N=1$：一个电子
+这个最简单。整个两站点体系里只有一个电子：
+[
+\text{one electron shared between two sites}.
+]
+这时没有 double occupancy。也就是说，不存在“第二个电子进来以后轨道扩张”的问题。
+所以 Hubbard model 在这里一定表现很好。它只需要描述电子从 site 1 hopping 到 site 2：
+[
+-t(c^\dagger_{1\sigma}c_{2\sigma}+h.c.).
+]
+因此 $N=1$ 只是用来确定 hopping $t$。这里 fixed Hubbard 没有什么会失败的地方。
+$N=2$：两个电子，半填充
+两站点、两个电子，就是这个 toy model 的 half filling：
+[
+\text{average one electron per site}.
+]
+低能态主要是：
+[
+\text{site 1 one electron} + \text{site 2 one electron}.
+]
+也就是说，低能态大部分时候没有真实 double occupancy。double occupancy 只是虚过程：
+[
+(1,1) \rightarrow (2,0) \rightarrow (1,1).
+]
+所以虽然我们知道如果真的把两个电子放到同一个 site 上，fixed orbital Hubbard 很差，但是在 $N=2$ 的低能谱里，这个问题没有被强烈暴露出来。
+这就是为什么结果里 $N=2$ 的 compact-only projection 还是很高，大概 $0.99$。
+换句话说：
+$N=2$ 的低能态主要还活在 Hubbard subspace 里面，所以 fixed Hubbard 看起来还可以。
+$N=3$：三个电子，double occupancy 不可避免
+关键是 $N=3$。
+两站点、三个电子。根据 pigeonhole principle，一定有一个 site 是双占据：
+[
+(2,1) \quad \text{or} \quad (1,2).
+]
+这时你关心的那个物理就不可避免地出现了：
+> 第二个电子进入已经有一个电子的 orbital 后，local orbital 会不会 expand / reorganize？
+在 full model 里，双占据 site 可以利用 expanded orbital 来降低能量、改变局域波函数、改变 hopping matrix elements。
+但 fixed Hubbard model 只能说：
+[
+\text{double occupancy costs } U.
+]
+它不能改变 orbital shape，也不能让 hopping 随 occupancy 改变。所以它会把 $N=3$ 的能量预测得太高，而且波函数结构也错。
+这就是为什么我们看到：
+[
+N=3 \text{ full model energy} \sim 3.3-3.6,
+]
+但是 fitted Hubbard 给出：
+[
+N=3 \text{ Hubbard energy} \sim 6.2-8.2.
+]
+误差非常大。
+所以这个结果的物理意思是
+不是说 Hubbard 在所有地方都立刻失败。更准确地说：
+Hubbard 在没有真实 charge reorganization 的 sector 里可以看起来很好；但一旦 double occupancy 成为真实低能结构的一部分，它就暴露出 fixed-orbital approximation 的失败。
+这点非常重要。
+因为真实 cuprate / nickelate 里，低能态不只是简单的 single occupancy。它有：
+[
+d^9,\quad d^{10}\underline L,\quad d^8,\quad d^9\underline L,\quad d^{10}\underline L^2
+]
+这些 charge configurations 的混合。也就是说，真实材料里经常会进入类似 $N=3$ 这种“charge sector 重组”的情形。
+所以我们的 toy model 给出的信息是：
+
+
+
+sector
+物理含义
+Hubbard 为什么行/不行
+
+
+
+$N=1$
+单电子 hopping
+没有 interaction，当然可以
+
+
+$N=2$
+half filling，主要一站点一个电子
+double occupancy 只是虚过程，Hubbard 可拟合
+
+
+$N=3$
+一个 site 必须 double occupied
+orbital relaxation 变成核心，Hubbard 失败
+
+
+最关键的一句话是：
+$N=3$ 不是偶然失败，而是因为它强迫体系访问双占据局域态；而双占据局域态正是 fixed-orbital Hubbard approximation 最不可靠的地方。
+这也说明我们下一步做 CuO$_4$ / NiO$_4$ 时，不能只看 half-filled ground state。我们必须系统看不同 charge sectors，尤其是加入一个 hole 或 electron 后，低能态的 local configuration 是否仍能投影到同一个 fixed Wannier orbital basis。
+
+
+You:
+好,那我们这个是一个非常简单的time model,对吧?它已经说明了问题,但是我们要进一步往下做了。你给我做一个这个copper oxide这个,我们来看一下。还是这个必须在我的电脑上run了。
+
+
+ChatGPT:
+我建议我们这里先跑一个“CuO$4$ 的第一版可控模型”，不是完整四个氧全展开，而是把四个 O 的 $p\sigma$ 组合成一个和 Cu $d_{x^2-y^2}$ 耦合的 $b_{1g}$ ligand orbital。这样它已经是真正 copper-oxide charge-transfer physics，比刚才 toy model 物理得多，而且我这里可以直接跑。
+
+
+ChatGPT:
+可以，我这里已经把 CuO$_4$ 第一版 跑出来了。它还不是完整四个氧全部展开的真实模型，而是一个更合理的第一步：
+[
+\text{Cu } d_{x^2-y^2} + \text{O}4 \text{ 的 } b{1g} \text{ ligand orbital}
+]
+也就是说，把四个 oxygen $p_\sigma$ 组合成一个能和 Cu $d_{x^2-y^2}$ 强耦合的 ligand orbital。这个比刚才 toy model 真实得多，已经是 copper-oxide charge-transfer physics。
+代码和结果在这里：
+下载 CuO4 Python 脚本下载 CuO4 运行结果
+这次模型是什么
+我做的是两个 CuO$_4$ plaquette，每个 plaquette 有：
+[
+d_i = \text{Cu } d_{x^2-y^2},
+\qquad
+L_i = \text{O}4 \ b{1g} \text{ ligand orbital}.
+]
+用的是 hole representation。总 hole 数是：
+[
+N=1,\ 2,\ 3.
+]
+这里：
+
+$N=1$：两个 CuO$_4$ 单元里只有一个 hole；
+$N=2$：parent-like half filling，也就是平均每个 CuO$_4$ 一个 hole；
+$N=3$：两个 CuO$_4$ 单元里多一个 doped hole。
+
+所以真正关键的是 $N=3$，因为它对应 doped cuprate 里多出来的 charge configuration。
+最重要结果 1：局域 CuO$_4$ 双 hole 态已经不是 fixed orbital
+先从一个 CuO$_4$ plaquette 看。
+单 hole 态的 active orbital 是：
+[
+|\phi\rangle
+0.937 |d\rangle
++
+0.350 |L\rangle.
+]
+ligand weight 大概是：
+[
+0.350^2 \approx 0.122.
+]
+这说明单 hole 态主要是 Cu $d$，但已经有约 $12%$ ligand 成分。
+但是到了 local $N=2$，也就是一个 CuO$_4$ plaquette 上放两个 holes，fixed-orbital projection 只有：
+[
+P_{\rm fixed}=0.558.
+]
+也就是说 failure index 是：
+[
+\eta_{\rm Hub}=1-P_{\rm fixed}=0.442.
+]
+这个结果很关键：同一个 CuO$_4$ 局域单元里，单 hole 定义出来的 fixed orbital，已经不能很好表示双 hole 态。
+这正是你说的物理：第二个 charge 进来以后，局域 Cu-O wavefunction 会重组。
+最重要结果 2：两 plaquette 体系里，$N=1,2$ 还像 Hubbard，但 $N=3$ 明显掉出来
+两 plaquette full model 的 fixed one-band projection 是：
+
+
+
+sector
+fixed one-band projection
+
+
+
+$N=1$
+$0.988,\ 0.988,\ 0.988,\ 0.988$
+
+
+$N=2$ low states
+$0.978,\ 0.985,\ 0.985,\ 0.985$
+
+
+$N=3$
+$0.523,\ 0.523,\ 0.383,\ 0.383$
+
+
+这个非常漂亮。
+它说明：
+在 parent-like sector，fixed one-band Hubbard picture 看起来很好；但一旦 doped hole 进入，低能态马上只有大约 40–50% 还在 fixed one-band subspace 里。
+这正是我们要找的东西。
+不是说 Hubbard 在所有地方都错，而是：
+> Hubbard 在 half filling 附近可以看起来非常成功，但在 doped charge sector 中，Cu-O local configuration 会重组，fixed-orbital approximation 开始失效。
+这句话很有力量。
+最重要结果 3：Hubbard 拟合 $N=1,2$ 很好，但预测 $N=3$ 失败
+我让 standard one-band Hubbard model 只用 $N=1$ 和 $N=2$ 来拟合，得到：
+[
+\epsilon=-0.526,\qquad
+t=0.295,\qquad
+U=3.391.
+]
+它对 $N=1$ 和 $N=2$ 拟合非常好：
+
+
+
+sector
+Hubbard RMSE
+
+
+
+$N=1$
+$0.0085$
+
+
+$N=2$
+$0.0058$
+
+
+但是它预测 $N=3$ 时误差变成：
+[
+{\rm RMSE}_{N=3}=0.463.
+]
+这是非常大的误差。
+也就是说：
+你可以用 Hubbard model 把 parent-like physics 拟合得很好，但它不能外推到 doped sector。
+这对 cuprate 很重要，因为 superconductivity 本身就在 doped sector。
+最重要结果 4：加 beyond-Hubbard 项以后，$N=3$ 明显改善
+我又加入了：
+[
+V n_i n_j,
+]
+density-assisted hopping：
+[
+X(n_{i\bar\sigma}+n_{j\bar\sigma})
+c^\dagger_{i\sigma}c_{j\sigma},
+]
+和 pair hopping：
+[
+P c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow}.
+]
+拟合出来：
+[
+V=0.238,\qquad X=0.063,\qquad P=-0.030.
+]
+此时 $N=3$ 的误差降到：
+[
+{\rm RMSE}_{N=3}=0.0259.
+]
+所以第一版 CuO$_4$ 结果已经支持我们的核心逻辑：
+> non-Hubbard terms are not arbitrary corrections; they are operator fingerprints of Cu-O charge-configuration reorganization.
+中文说就是：
+这些 beyond-Hubbard 项不是随便加的修正项，而是 Cu-O 局域态随 charge configuration 重组之后，在低能 one-band 语言里的投影痕迹。
+现在要怎么继续
+这个第一版我这里可以跑。下一步有两个选择：
+下一版 v2 仍然可以在我这里跑：把参数扫一遍，比如扫 charge-transfer energy $\Delta=\epsilon_L-\epsilon_d$、$t_{pd}$、$U_d$，看 Hubbard failure index 在什么 regime 变大。
+再下一步 v3 可能需要你电脑或学生电脑跑：把一个 $b_{1g}$ ligand orbital 展开成真实四个 oxygen $p_\sigma$ orbital。那时 Hilbert space 会大不少，但仍然不一定需要 HPC；小 cluster exact diagonalization 在普通电脑上也可以试。
+所以现在不必立刻上 API，也不必立刻上 cluster。我们已经可以继续在这里做 v2：画出一个 phase diagram：什么时候 Hubbard works，什么时候 beyond-Hubbard 必须出现。
+
+
+You:
+我觉得我们还是应该到四个氧,真实的这个copper oxide这个场景里面,最后在这个场景下面再去画 phase diagram。但我还有一个问题啊,就是即便是这个四个氧,真实的这个,我们现在也一共这个model里面只有两个copper,是这样吗?还是说这个lattice size更大的?
+
+
+ChatGPT:
+你这个问题问到了核心：如果我们说“真实四个氧”，就不能再把它想成两个彼此独立的 CuO$_4$ 小球。真实 CuO$_2$ plane 里，oxygen 是被相邻 Cu 共享的，所以最小模型的几何要重新定义。
+
+
+ChatGPT:
+对，我们刚才 v1 其实是一个压缩版：
+[
+\text{two CuO}4 \text{ plaquettes}
+\rightarrow
+\text{two Cu } d{x^2-y^2} \text{ orbitals}
++
+\text{two } b_{1g} \text{ ligand orbitals}.
+]
+也就是说，它不是四个真实 oxygen，而是把每个 Cu 周围的四个 O 压缩成一个 symmetry-adapted ligand orbital。
+现在如果我们要进入“真实 copper oxide 场景”，就有几个层级。
+1. 单个 CuO$_4$：一颗 Cu 加四个 O
+这是最小真实局域单元：
+[
+\text{CuO}_4 = 1\ \text{Cu} + 4\ \text{O}.
+]
+这个可以研究：
+[
+d^9,\quad d^{10}\underline L,\quad d^8,\quad d^9\underline L,\quad d^{10}\underline L^2
+]
+这些局域 charge configurations 怎么混合。
+它适合回答：
+> 一个 CuO$_4$ 局域单元里，双 hole 态是不是还能被 fixed one-band orbital 表示？
+但是它不适合研究 hopping、superexchange、density-assisted hopping，因为没有第二个 Cu 可以让 hole 跳过去。
+所以单个 CuO$_4$ 是局域 orbital reorganization test，不是完整 effective lattice Hamiltonian test。
+2. 两个 Cu 的真实最小模型不是两个独立 CuO$_4$，而是 Cu$_2$O$_7$
+如果我们要有两个 Cu，而且 oxygen 是真实共享的，那么最小模型应该是：
+[
+\text{Cu}_2\text{O}_7.
+]
+为什么是 O$_7$？因为两个相邻 Cu 各自有四个近邻 O，但中间那个 oxygen 是共享的。
+图像上大概是：
+[
+\text{O}-\text{Cu}-\text{O}-\text{Cu}-\text{O}
+]
+再加上每个 Cu 上下方向的 oxygens。
+所以：
+[
+2\ \text{Cu} + 7\ \text{O}.
+]
+这个是我认为下一步最合适的模型。它已经是真实的 corner-sharing CuO$_2$ geometry，而不是两个孤立 CuO$_4$ 拼起来。
+它可以研究：
+[
+N_h=1,\ 2,\ 3,\ 4
+]
+不同 hole number sector。
+其中：
+
+$N_h=1$：一个 hole 在 Cu-O cluster 里；
+$N_h=2$：parent-like，两 Cu 平均每个一个 hole；
+$N_h=3$：doped one-hole sector；
+$N_h=4$：更强 charge fluctuation / double-hole sector。
+
+真正关键还是：
+[
+N_h=3
+]
+因为这对应 doped cuprate 的最小场景。
+3. 更大的 lattice 才能真正画 phase diagram
+如果我们说“phase diagram”，严格讲两个 Cu 还是太小。两个 Cu 只能证明：
+[
+\text{Hubbard fails or works locally / on one bond}.
+]
+它还不能真正讨论 stripe、pairing、pseudogap、charge order 这些 collective phases。
+要开始有一点 phase-diagram 意义，至少需要：
+[
+2\times 2\ \text{Cu cluster}.
+]
+对应真实 oxygen lattice，大概是：
+开放边界：
+[
+\text{Cu}4\text{O}{12}.
+]
+周期边界：
+[
+\text{Cu}4\text{O}{8}.
+]
+这个层级可以开始看：
+
+doped hole 分布；
+Zhang-Rice-like singlet 是否稳定；
+one-band projection 是否随 doping 下降；
+density-assisted hopping 是否增强；
+effective $t$-$J$-$X$-$P$ terms 怎么随 $\Delta_{pd},t_{pd},U_d,U_p,t_{pp}$ 变化。
+
+但这个计算会比 Cu$_2$O$_7$ 大很多，可能就更适合你电脑或学生电脑跑。
+所以路线应该是这样
+
+
+
+阶段
+模型
+目的
+能不能我这里先跑
+
+
+
+v1
+two Cu + two $b_{1g}$ ligand orbitals
+proof of principle
+已经跑了
+
+
+v2
+single CuO$_4$
+检查真实四氧局域 configuration reorganization
+可以跑
+
+
+v3
+Cu$_2$O$_7$
+真实两 Cu 共享 oxygen，提取 bond-level beyond-Hubbard terms
+我这里可以先尝试小版
+
+
+v4
+Cu$4$O${12}$ or Cu$_4$O$_8$
+开始画 phase diagram
+最好本地/学生电脑/HPC
+
+
+v5
+larger CuO$_2$ cluster
+真正 collective physics
+需要 cluster / DMRG / ED package
+
+
+回答你最直接的问题
+是的，如果我们做最小有效 Hamiltonian extraction，最开始还是两个 Cu。
+但要注意：不是两个孤立 CuO$_4$，而应该是：
+[
+\text{Cu}_2\text{O}_7.
+]
+这是最小的真实 Cu-O-Cu bond cluster。它已经能回答我们最关心的问题：
+> 从真实 Cu-O-Cu cluster downfold 到 one-band model 时，除了 $t$ 和 $U$，是否必然产生 density-assisted hopping、pair hopping、nearest-neighbor interaction、occupation-adaptive local states？
+但是如果我们要画真正 phase diagram，就不能停在两个 Cu。那时要上：
+[
+2\times2\ \text{CuO}_2
+]
+甚至更大。
+我建议下一步
+我们下一步不要直接跳到 phase diagram。先做：
+[
+\boxed{\text{Cu}_2\text{O}_7\ \text{exact diagonalization}}
+]
+然后重复刚才的四个输出：
+
+fixed one-band projection；
+Hubbard failure index；
+standard Hubbard fit to $N_h=1,2$；
+prediction failure in $N_h=3$；
+beyond-Hubbard terms $X,V,P$ 是否自动出现。
+
+如果 Cu$_2$O$_7$ 里也出现类似结果，那就非常有意义，因为这已经不是 toy model，而是真实 copper-oxide bond geometry。
+
+
+You:
+好的,我们可以不直接跳到Phase diagram,可以先做这个Copper 2,oxygen 7这个,这个是你这里就可以运行吗?
+
+
+ChatGPT:
+我这里可以先跑一个小版 Cu$_2$O$_7$ ED。计算规模大概是 9 个空间轨道、18 个 spin-orbitals；$N_h=1,2,3$ 扇区维度分别是 18、153、816，所以在这里可行。
+
+
+ChatGPT:
+可以。Cu$_2$O$_7$ 这个第一版我这里可以运行，而且已经跑出来了。
+我做的是：
+[
+\text{Cu}_2\text{O}_7
+2\ \text{Cu } d_{x^2-y^2}
++
+7\ \text{O } p_\sigma
+]
+也就是两个 Cu 共享中间 oxygen 的真实 Cu-O-Cu bond geometry。这里每个 oxygen 先只放一个和 Cu-O bond 有关的 $p_\sigma$ orbital，还没有放完整的 $p_x,p_y,p_\pi$ 多轨道，所以它是 Cu$_2$O$_7$ v1，但已经比前面那个 $b_{1g}$ 压缩模型真实很多。
+代码和结果在这里：
+下载 Cu2O7 Python 脚本下载 Cu2O7 运行结果
+计算规模
+总共：
+[
+9\ \text{spatial orbitals}
+2\ \text{Cu}
++
+7\ \text{O}
+]
+加 spin 以后是：
+[
+18\ \text{spin orbitals}.
+]
+我看了 hole number：
+[
+N_h=1,\ 2,\ 3.
+]
+Hilbert space 维度是：
+
+
+
+hole number
+Hilbert dimension
+
+
+
+$N_h=1$
+18
+
+
+$N_h=2$
+153
+
+
+$N_h=3$
+816
+
+
+所以这个在这里完全可以跑。真正困难的是后面 $2\times2$ CuO$_2$ cluster，那就最好到你本地电脑或学生电脑上跑。
+最重要结果
+fixed one-band projection 是：
+
+
+
+sector
+fixed one-band projection
+
+
+
+$N_h=1$
+$\sim 0.999$
+
+
+$N_h=2$
+$\sim 0.997$
+
+
+$N_h=3$
+$\sim 0.60$–$0.70$
+
+
+意思是：在 $N_h=1$ 和 $N_h=2$，one-band Hubbard picture 看起来非常好；但到 $N_h=3$，也就是 doped-hole sector，低能态明显掉出 fixed one-band subspace。
+genui{"charts_widget_v2":{"content":{"chartType":"bar","meta":{"title":"Cu2O7 fixed one-band projection","description":"Average projection of the lowest four full-model states onto the fixed one-band subspace."},"xKey":"sector","series":[{"dataKey":"projection","label":"Projection","valueFormat":"raw"}],"data":[{"sector":"Nh = 1","projection":0.999},{"sector":"Nh = 2","projection":0.997},{"sector":"Nh = 3","projection":0.652}]},"language":"recharts-json"}}
+这个结果非常符合我们的物理图像：
+parent-like sector 里 Hubbard 可以装得很好；一旦进入 doped charge sector，Cu-O local configuration 开始重组，fixed-orbital Hubbard approximation 明显失效。
+Standard Hubbard 的表现
+我让 standard one-band Hubbard model 只用 $N_h=1,2$ 拟合，得到：
+[
+\epsilon=-0.981,\qquad t=0.200,\qquad U=4.548.
+]
+它对 $N_h=1,2$ 拟合很好：
+
+
+
+sector
+Hubbard RMSE
+
+
+
+$N_h=1$
+0.013
+
+
+$N_h=2$
+0.0075
+
+
+但是它预测 $N_h=3$ 时失败得很明显：
+[
+{\rm RMSE}_{N_h=3}=1.546.
+]
+也就是说：
+Hubbard 可以被调参后很好地描述 parent sector，但不能外推到 doped sector。
+这个非常重要，因为 cuprate 的 superconductivity 正是在 doped sector。
+加 beyond-Hubbard terms 以后
+我又加入了：
+[
+V n_i n_j,
+]
+density-assisted hopping：
+[
+X(n_{i\bar\sigma}+n_{j\bar\sigma})
+c^\dagger_{i\sigma}c_{j\sigma},
+]
+和 pair hopping：
+[
+P c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow}.
+]
+拟合后得到：
+[
+V=0.0347,\qquad X=0.1776,\qquad P=-2.9345.
+]
+这里不要过度解读 $P$ 的具体数值，因为这是两站点小模型，参数之间会有 overfitting / redundancy。但重要的是：只靠 $t,U$ 不行；必须引入 occupation-dependent hopping / pair-motion 类的非 Hubbard 项，才能同时描述 $N_h=1,2,3$。
+现在这个结果说明什么
+这已经不是前面的 toy model 了。它是一个真实 Cu-O-Cu bond cluster 的第一版 ED。它支持我们要讲的核心逻辑：
+> The failure of the Hubbard model is not merely a parameter problem. The fixed one-band subspace remains excellent in the parent-like sector but loses substantial weight in the doped sector, indicating charge-configuration-dependent Cu-O reorganization.
+中文说就是：
+Hubbard 不是在所有地方都错；它是在 doping 以后最关键的 charge sector 开始结构性失效。
+这正好是一个强问题。下一步应该做 Cu$2$O$7$ v2：扫参数 $\Delta{pd}, t{pd}, U_d, U_p, t_{pp}$，看在哪些 charge-transfer regimes 里 $N_h=3$ 的 Hubbard failure index 最大。
+
+
+You:
+我觉得下面呢,我可以做这个真实的,就完全真实的这个Copper oxide,把所有的轨道都放进去,我可以在本地电脑上跑。但是我们现在呢,先停下来,我们再讨论一下这个东西到底,我们得到的这个结论,现在跟现在的理论来看的话,是这放进出来以后大家会幸福吗?现在是不是大部分的cuprate的工作都是基于这种standard Hubbard model的?还是大家其实已经在用我们得到的这种结论了?
+
+
+ChatGPT:
+这个问题需要放到当前 cuprate 理论生态里判断：不是“大家完全不知道 beyond-Hubbard”，而是“很多人知道三带/电荷转移重要，但主流计算仍大量使用固定 one-band/three-band 框架”。我先核对几类近期文献后再给你判断。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+我觉得结论是：community 不会觉得这是离谱的；相反，很多人会觉得方向是合理的。但如果我们说“Hubbard model 错了”，他们会不舒服；如果我们说“one-band Hubbard 的适用边界在哪里，以及 doped sector 需要哪些 downfolded non-Hubbard terms”，他们会认真听。
+这里要分三层。
+1. 现在主流确实还大量依赖 standard / extended Hubbard
+cuprate 理论里，one-band Hubbard、$t$-$J$、extended Hubbard 仍然是核心语言。原因不是大家不知道它简化，而是它足够简单，能被 DMRG、AFQMC、DMET、cluster DMFT 等方法比较可靠地求解。2024 年有高关注度工作用二维 Hubbard model 加 diagonal hopping 重新得到 cuprate-like superconductivity、stripes 等关键特征，报道里直接说这证明了 Hubbard model 作为理解 cuprate superconductivity 平台的价值。citeturn658066view0
+所以如果我们说：
+> Standard Hubbard model is useless.
+这个肯定会被反感，而且不准确。
+更准确的说法应该是：
+> The standard one-band Hubbard model can be an excellent effective description in selected sectors, especially parent-like low-energy sectors, but it may fail as a fixed-orbital representation when doped charge configurations reorganize the Cu-O local wavefunction.
+这个说法和我们现在的结果完全一致：$N_h=1,2$ 投影接近 1，但 $N_h=3$ 明显掉下来。
+2. 其实很多人已经知道 oxygen / three-band / charge-transfer 很重要
+cuprate 一直不是普通 Mott insulator，而是 charge-transfer insulator。很多理论工作都知道 doped holes 很大程度上在 oxygen 上，并且 Zhang-Rice singlet 是 one-band reduction 的核心依据。Sheshadri 等人的文章就明确讨论 one-band 和 three-band Hubbard model 的连接，并强调 Cu-O hybridization、Zhang-Rice singlet、spectroscopy/scattering constraints 在这个连接里的作用。citeturn248337view5
+所以我们不能把文章写成“别人都傻，都不知道 oxygen”。他们当然知道。
+真正的新点不是：
+> oxygen matters.
+而是：
+> even after one-band reduction is justified in the parent-like sector, the same fixed one-band local basis may not remain faithful in the doped sector.
+这就更锋利。
+3. 我们得到的 beyond-Hubbard terms 也不是没人见过
+非常关键：Jiang、Scalapino、White 2023 年已经做了 DMRG-based downfolding of the three-band Hubbard model。他们发现 downfold 到 single-band 后，会出现很大的 two-site density-assisted hopping，$t_n\sim 0.6t$，并且这些项会影响 electron-hole asymmetry、carrier mobility，还能增强 hole-doped cuprate 的 pairing。citeturn248337view0
+所以我们现在看到 $X$、$P$、$V$ 这些 beyond-Hubbard terms，不是凭空新现象。community 已经有一部分人知道：three-band 到 one-band 的 downfolding 不会只给 $t,U$，而会给 density-assisted hopping 等项。
+但是我们的潜在新意在于：他们主要强调 downfolded operator terms；我们可以进一步强调这些 operator terms 的物理来源：
+> density-assisted hopping is the operator fingerprint of configuration-adaptive Cu-O local states.
+也就是说，$X$ 项不是一个随便的 correction，而是 local orbital / ligand cloud 随 charge configuration 变化之后，在 one-band 语言里的痕迹。
+所以大家会不会“幸福”？
+我的判断是：一部分人会很感兴趣，一部分人会很警惕。
+会感兴趣的人包括：
+
+做 three-band Emery model 的人；
+做 ab initio downfolding / cRPA / DMRG downfolding 的人；
+做 material-specific cuprate theory 的人；
+对 nickelate / cuprate 真实低能模型不满意的人。
+
+会警惕的人包括：
+
+坚持 one-band Hubbard already captures essential physics 的人；
+做大规模 Hubbard numerical simulation 的人；
+不喜欢小 cluster overinterpretation 的人；
+对 AI-discovered Hamiltonian 这个说法天然怀疑的人。
+
+所以文章的姿态非常重要。我们不能写成“推翻 Hubbard”。我们要写成：
+We quantify when the fixed-orbital Hubbard representation is valid and when it breaks down.
+这个姿态会安全很多。
+现在我们的结论和已有理论的关系
+我会这样定位：
+
+
+
+已有理论
+他们已经知道什么
+我们不能重复说什么
+我们的新切口
+
+
+
+one-band Hubbard / $t$-$J$
+能抓住很多 low-energy cuprate physics
+不能简单说它错
+它在 parent sector 有效，但 doped sector fixed basis 可能失效
+
+
+three-band Emery model
+oxygen and charge-transfer physics 很重要
+不能说没人考虑 oxygen
+从真实 multi-orbital cluster 自动 downfold 到 configuration-adaptive one-band
+
+
+Zhang-Rice picture
+doped hole forms Cu-O singlet-like low-energy state
+不能否认 ZRS 本身
+问 ZRS/local basis 是否随 occupancy/doping 改变
+
+
+DMRG downfolding
+density-assisted hopping 可以很大
+不能把 $X$ 项���完全新发现
+把 $X$ 解释为 configuration-adaptive local Hilbert space 的 operator fingerprint
+
+
+ab initio material-specific approaches
+multi-orbital charge fluctuation、covalency、oxygen interactions 很重要
+不能说只有 Hubbard
+提供一个更小、更透明、可自动化的 effective-Hamiltonian discovery route
+
+
+2025 的 ab initio quantum many-body work 也直接指出，强 short-range spin fluctuations 和 multi-orbital charge fluctuations 推动 pairing order，并且 covalency 是描述 cuprate trends 的重要 descriptor。citeturn833327search6 2026 年一篇大规模参数研究进一步说，不同 cuprate families 可能需要更 sophisticated models，并且 across full dataset，three-band 参数、尤其 oxygen $p$ orbital 有效相互作用，比简单 Hubbard 参数更好地关联 $T_c$ trends。citeturn833327search2 这说明我们的方向在趋势上是对的。
+这个方向真正有价值的表述
+我觉得最强的表述不是：
+> Hubbard model is wrong.
+而是：
+> The success of the one-band Hubbard model in parent-like sectors does not guarantee a fixed one-band Hilbert space in doped sectors.
+或者更狠一点：
+> The central limitation of the Hubbard reduction is not only missing parameters, but the assumption that the low-energy orbital basis is charge-configuration independent.
+这个就很有新意。
+下一步必须证明什么，别人才会认真
+我们现在 Cu$_2$O$_7$ v1 只是开始。要让 community 认真，需要做到三件事：
+第一，在完整 Cu$_2$O$_7$ 或 Cu$4$O${12}$ 里证明这个结果稳健。不是某一组参数偶然出现，而是在 realistic charge-transfer regime 里普遍出现。
+第二，把我们的 $X,V,P$ 和 Jiang/Scalapino/White 的 density-assisted hopping 联系起来。如果我们也得到 comparable density-assisted hopping，而且能解释它来自 occupation-dependent Cu-O configuration，那就是非常强的连接。citeturn248337view0
+第三，证明这些项对物理有后果。比如它们改变：
+[
+t_{\rm eff},\quad U/t_{\rm eff},\quad J,\quad \text{electron-hole asymmetry},\quad \text{pair binding},\quad \text{stripe vs pairing competition}.
+]
+如果我们只是说“projection 掉了”，别人会说这是 basis choice；如果我们进一步说“这些 non-Hubbard terms 改变 pairing 或 doping asymmetry”，影响力就大很多。
+总结判断
+现在 community 的状态不是“完全停留在 standard Hubbard”。更准确地说：
+standard Hubbard 仍然是主流工作语言；three-band/oxygen physics 已经被广泛承认；density-assisted hopping 等 beyond-Hubbard terms 已经开始被严肃研究；但还没有形成一个以 configuration-adaptive local Hilbert space 为核心的系统框架。
+所以我们的机会在这里：
+> 不要宣称发现了别人完全不知道的项，而是提出一个更深的统一解释：这些 beyond-Hubbard terms 是 fixed-orbital approximation 在 doped charge sector 失效后的必然结果。
+这个定位我觉得是有影响力的，而且比单纯说“AI 找到了一个更好的 Hubbard 参数”强很多。
+
+
+You:
+那我最关心的是,就是我们加的这些term是别人都知道,人家说,你看,我们早就知道了,我们之所以没加呢,是因为加上去计算太复杂了。你说的这些我们都知道,那我们这个工作就没有意义了。就有没有我们这里边放进来没有别人不知道的东西。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+你这个担心非常对。如果我们最后只是说：Hubbard model 之外还要加 $V$、correlated hopping $X$、pair hopping $P$，那确实不够。 因为这些项很多人早就知道，甚至在 cuprate downfolding 里已经被认真讨论过。
+比如 Jiang、Scalapino、White 2023 年从 three-band Hubbard model downfold 到 single-band，明确得到很大的 two-site density-assisted hopping，量级可以到 $t_n\sim 0.6t$，并且影响 electron-hole asymmetry、carrier mobility 和 hole-doped pairing。citeturn651410search7 早在 1999 年，也已经有人用含 nearest-neighbor correlated hopping 的 generalized Hubbard model 研究 cuprate pairing correlations。citeturn651410academia57 Hirsch 的 dynamic Hubbard model 也早就把 double occupancy 引起 orbital relaxation 作为核心物理，并用 auxiliary boson / two-level degree of freedom 表示这个效应。citeturn651410academia56turn651410academia55
+所以你说的风险是真实的：“这些 term 我们都知道，只是太复杂所以没加”，这个批评很可能会出现。
+但这里面有一个关键区别。我们的工作如果只是：
+> We include known beyond-Hubbard terms.
+那意义不大。
+我们的工作必须变成：
+> We show that these terms are forced by a failure of the fixed-orbital low-energy Hilbert space, and we provide a systematic way to discover the minimal configuration-adaptive Hamiltonian from full Cu-O many-body states.
+也就是说，新意不在于 $X$、$V$、$P$ 这几个符号本身，而在于下面这三件事。
+第一，别人知道 term，但通常没有把它们解释为 fixed-orbital Hilbert space 的失效
+现在很多工作是这样做的：
+[
+\text{three-band model}
+\rightarrow
+\text{one-band model}
++
+X,V,P,\cdots
+]
+他们的重点是：downfolding 以后哪些 operator 大，哪些 operator 小。Jiang/Scalapino/White 就是这个路线，非常重要。citeturn651410search7
+但我们想强调的是更深的一层：
+[
+X,V,P,\cdots
+]
+不是随便多出来的 correction，而是：
+[
+\text{configuration-dependent Cu-O local wavefunction}
+]
+在 fixed one-band language 里的投影痕迹。
+这句话如果能定量证明，就有意义。因为它把问题从“加不加 term”提升为：
+one-band Hubbard 的局域 basis 本身什么时候不再是同一个 basis。
+这个角度我认为现在还没有成为主流框架。
+第二，我们要找的不是 known terms，而是 “sector-dependent local basis”
+真正可能新的东西不是 $X$ 项，而是这个对象：
+[
+|0;\alpha_0\rangle,\quad |1;\alpha_1\rangle,\quad |2;\alpha_2\rangle,\quad |3;\alpha_3\rangle.
+]
+标准 Hubbard 默认：
+[
+|2\rangle = c^\dagger_\uparrow c^\dagger_\downarrow |0\rangle
+]
+也就是说，双占据态由同一个 fixed orbital 生成。
+但真实 Cu-O cluster 里可能是：
+[
+|2;\alpha_2\rangle
+\neq
+c^\dagger_\uparrow c^\dagger_\downarrow |0;\alpha_0\rangle.
+]
+这才是我们的核心。
+如果我们在完整 Cu$_2$O$_7$ 或 Cu$4$O${12}$ 里面证明：$N_h=1,2$ 可以定义一个很好的 Zhang-Rice-like one-band orbital，但 $N_h=3$ 的最优局域态不是同一个 orbital 的 Fock extension，那这就不是简单说“加 $X$ 项”。这是说：
+> The low-energy Hilbert space is charge-sector dependent.
+这个表述比 correlated hopping 本身更深。
+第三，AI 的作用不能只是拟合已知项，而要发现 “最小 operator set”
+如果最后我们手动把 $V,X,P$ 加进去，然后说拟合变好，别人会说：这当然了。
+所以真正要做的是：
+
+不预设 $X,V,P$；
+从完整 Cu-O cluster 的低能谱、transition matrix elements、density matrices 出发；
+让算法从 operator library 里选择最小项；
+看它是否自动选出 $X$、$P$，或者选出我们没预料到的新项；
+再把这些项和 local wavefunction reorganization 联系起来。
+
+这样它不是：
+> 我们知道要加什么，所以加了。
+而是：
+> 给定 full Cu-O many-body states，算法告诉我们 fixed Hubbard 缺什么。
+这才像你最开始说的 AI 解 closed-form 难题。
+那有没有可能真的出来别人不知道的项？
+有可能，但不能保证。现在我们 v1 只跑出 $X,V,P$，这几个当然都已知。要想真正出新东西，完整 Cu$_2$O$_7$ / Cu$4$O${12}$ 里应该往这些方向找：
+1. State-dependent Zhang-Rice orbital
+不是一个 fixed Zhang-Rice singlet，而是不同 doping / local charge sector 下的 Zhang-Rice-like state 发生变化：
+[
+|\text{ZR}^{(1)}\rangle
+\neq
+|\text{ZR}^{(2)}\rangle.
+]
+如果这个变化可以定量提取出来，并且解释 why one-band downfolding succeeds at half filling but fails in doped sector，这会很有价值。
+2. Bond-configuration-dependent hopping
+不是简单的 density-assisted hopping：
+[
+X(n_i+n_j)c_i^\dagger c_j,
+]
+而是 hopping depends on Cu-O-Cu bond configuration：
+[
+t_{\rm eff}
+t_0
++
+X_1 n_i
++
+X_2 n_j
++
+X_O n_{O_{\rm bridge}}
++
+X_{\rm spin},\mathbf S_i\cdot\mathbf S_j
++\cdots.
+]
+也就是说，middle oxygen 的 charge/spin state 可能导致一种更具体的 bridge-oxygen-assisted hopping。这比普通 correlated hopping 更材料化、更像真实 Cu-O-Cu physics。
+3. Occupation-dependent superexchange
+传统上：
+[
+J \sim \frac{4t^2}{U}.
+]
+但如果 Cu-O local state 随 charge sector 改变，那么 $J$ 也可能不是一个固定参数，而是依赖 local ligand-hole configuration：
+[
+J \rightarrow J(n_L, n_i, n_j).
+]
+如果我们能从 full Cu$_2$O$_7$ 提取出这种 bond-dependent / ligand-dependent exchange，那比单纯 $X$ 项更有新意。
+4. Nonorthogonal / Hubbard-operator effective model
+最后也许最自然的 effective Hamiltonian 根本不该写成普通 fermion operator：
+[
+c^\dagger,\ c.
+]
+而应该写成 Hubbard operators：
+[
+X_i^{ab}=|a_i\rangle\langle b_i|.
+]
+这里 $|a_i\rangle$ 是从 CuO$_4$ many-body states 自动学出来的 configuration-adaptive local states。这个形式和普通 one-band Hubbard 不一样，也和 Hirsch 的 auxiliary boson dynamic Hubbard 不一样。Hirsch 是预设一个辅助自由度；我们是从 full Cu-O wavefunction 里学出 local states。citeturn651410academia56turn651410academia55
+这个方向更可能构成真正的新 framework。
+所以我们现在要非常清醒
+现在的 Cu$_2$O$_7$ v1 结论只能说：
+我们看到 fixed one-band projection 在 doped sector 明显下降；standard Hubbard 拟合 parent sector 后不能外推到 doped sector；加入 known beyond-Hubbard terms 可以改善。
+这个本身还不是足够大的发现。
+真正有发表冲击力的版本必须证明下面至少一个：
+
+
+
+目标
+够不够新
+为什么
+
+
+
+只说 $X,V,P$ 很重要
+不够
+文献已经知道 correlated/density-assisted hopping 很重要
+
+
+定量证明 fixed one-band basis 在 doped sector 失效
+中等新意
+如果完整 Cu-O cluster 和 realistic 参数下稳健，会有价值
+
+
+自动学习 charge-sector-dependent Cu-O local states
+强
+这是从 Hilbert-space 层面重新定义 downfolding
+
+
+发现 bridge-oxygen-assisted / spin-dependent / configuration-dependent 新 operator
+强
+这可能是真正别人没系统写出的项
+
+
+证明这些项改变 pairing、electron-hole asymmetry 或 stripe competition
+很强
+直接连接 cuprate 核心问题
+
+
+我建议我们的目标要这样定
+不要把文章目标写成：
+> We add beyond-Hubbard terms.
+而要写成：
+> We develop an AI-assisted many-body downfolding framework that tests whether a fixed one-band Hilbert space exists. Applied to Cu-O clusters, it shows that the parent-like sectors admit an excellent one-band representation, while doped sectors require configuration-adaptive local states. Conventional beyond-Hubbard operators such as density-assisted hopping then emerge as low-energy fingerprints of this basis reorganization.
+这个说法就避开了“我们早知道 $X$”的批评。
+因为我们承认：
+对，$X$ 你们知道。我们不是发现 $X$。我们解释为什么 $X$ 必然出现，并提供一个自动发现更完整 configuration-adaptive Hamiltonian 的方法。
+最关键的一句话
+你这个工作要成立，不能靠“known terms”。它必须靠这个更深的 claim：
+The missing object in standard cuprate downfolding is not merely an operator term, but a charge-configuration-dependent local Hilbert space.
+如果完整 Cu$_2$O$_7$ / Cu$4$O${12}$ 真的支持这个，那就不是别人一句“这些 term 我们都知道”能打掉的。
+
+
+You:
+再一个就是我们这个,我们是说,你看,加入一个电子以后,它这个orbital会变嘛,对吧?这个跟他们说的这个什么three band downfolded到one band,这个是什么意思呢?我们这个跟他们什么关系呢?
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+对，这两个说法非常容易混在一起，但其实层级不一样。
+你说的：
+> 加入一个电子/空穴以后，orbital 会变。
+这是局域波函数层面的问题。
+他们说的：
+> three-band downfold 到 one-band。
+这是模型压缩层面的问题。
+两者关系是：three-band 到 one-band 的 downfolding，正是要把 Cu-O 多轨道波函数压缩成一个有效 one-band 自由度；而我们关心的是，这个 one-band 自由度在不同 charge sector 里是不是同一个。
+1. three-band model 是什么？
+cuprate 最基本的真实模型不是只有 Cu 一个 orbital，而是至少有：
+[
+\text{Cu } d_{x^2-y^2}
+]
+和两个 oxygen orbital：
+[
+\text{O } p_x,\quad \text{O } p_y.
+]
+所以叫 three-band Emery model。它大概描述：
+[
+d\text{-hole},\quad p\text{-hole},\quad d\text{-}p\text{ hopping},\quad U_d,\quad U_p,\quad V_{pd}.
+]
+在 hole picture 里，parent cuprate 大概是每个 CuO$_4$ 单元一个 hole，这个 hole主要在 Cu $d$ 上，但和 O $p$ 强烈 hybridize。
+所以真实局域对象不是裸 Cu $d$ orbital，而是一个 Cu-O 混合态。
+2. one-band model 是什么？
+one-band reduction 的思想是：虽然真实系统有 Cu 和 O，但低能物理也许可以用一个有效 orbital 表示。这个 effective orbital 通常和 Zhang-Rice singlet / Zhang-Rice-like state 有关。
+也就是说，把：
+[
+\text{Cu } d + \text{O } p_x,p_y
+]
+压缩成：
+[
+\tilde c_i
+]
+这个 $\tilde c_i$ 不是裸 Cu $d$，而是一个 Cu-O 混合的低能自由度。
+所以 one-band 不是说 oxygen 不存在，而是说：
+> oxygen 已经被“integrate out”或者“fold into”了 effective orbital。
+这就是 three-band downfold 到 one-band 的意思。Jiang、Scalapino、White 的 DMRG downfolding 也是这个方向：他们用三带 Hubbard 的 many-body 结果构造有效 single-band model，并发现 downfold 后会出现明显的 density-assisted hopping。citeturn755172search0turn755172search3
+3. 我们的问题在哪里？
+传统 one-band downfolding 通常默认存在一个固定的 effective orbital：
+[
+\tilde c_i^\dagger |0\rangle.
+]
+然后所有 local charge states 都从这个同一个 orbital 的 Fock space 生成：
+[
+|0\rangle,\quad
+\tilde c^\dagger_{\uparrow}|0\rangle,\quad
+\tilde c^\dagger_{\downarrow}|0\rangle,\quad
+\tilde c^\dagger_{\uparrow}\tilde c^\dagger_{\downarrow}|0\rangle.
+]
+这就是 fixed-orbital one-band assumption。
+但你说的物理是：当 charge configuration 变了以后，比如多加一个 hole / electron，局域 Cu-O 云会重新组织。那就可能变成：
+[
+|1\rangle = \text{one-hole optimized Cu-O state},
+]
+[
+|2\rangle = \text{two-hole optimized Cu-O state},
+]
+而且：
+[
+|2\rangle \neq
+\tilde c^\dagger_{\uparrow}\tilde c^\dagger_{\downarrow}|0\rangle.
+]
+这就是我们的核心。
+所以我们不是反对 three-band downfolding。恰恰相反，我们是在问：
+three-band downfold 到 one-band 时，那个 one-band basis 是不是 charge-sector independent？
+4. 用一句话区分
+已有 three-band $\rightarrow$ one-band 主要问：
+> 能不能用一个有效 one-band Hamiltonian 复现三带模型的低能谱？
+我们要问：
+> 这个有效 one-band Hamiltonian 背后的 local basis，是不是同一个固定 orbital 的 Fock space？
+这两个问题不一样。
+一个 one-band Hamiltonian 可以拟合得不错，但它背后可能已经隐含了很多非 Hubbard 项：
+[
+X,\quad P,\quad V,\quad \text{longer-range terms}.
+]
+这些项出现的原因，可能正是因为你强行用一个 fixed orbital 去表示本来 charge-sector-dependent 的 Cu-O states。
+5. 所以我们和他们的关系不是“重复”，而是“解释 downfolding 之后为什么会出现那些怪项”
+他们已经知道：
+[
+\text{three-band} \rightarrow \text{one-band}
+]
+以后会出现 density-assisted hopping、longer-range interaction、pair hopping 等。比如 2023 年 DMRG downfolding 发现 two-site density-assisted hopping 可达到约 $0.6t$，并影响 electron-hole asymmetry 和 pairing。citeturn755172search0turn755172search16
+我们要说的是：
+> 这些 non-Hubbard terms 不是一堆任意修正，而是 fixed-orbital one-band basis 在 doped charge sector 失效后的 operator fingerprints。
+也就是说，他们看到的是“投影后的项”；我们要揭示的是“为什么这些项必须出现”。
+6. 一个很形象的比喻
+three-band model 像是一张高清照片：
+[
+\text{Cu } d + \text{O } p_x + \text{O } p_y.
+]
+one-band model 像是把高清照片压缩成一个图标：
+[
+\tilde c_i.
+]
+传统做法假设这个图标在所有情形下都一样。但我们说：当这个 site 是空的、单占据的、双占据的，图标本身可能变了。
+所以问题不是：
+> 能不能压缩？
+而是：
+> 压缩图标是不是固定的？
+如果图标随 charge sector 改变，那么强行用一个固定图标，就会在 Hamiltonian 里生成很多 occupation-dependent terms，比如 $X$、$P$、$V$。
+7. 这和 Zhang-Rice singlet 的关系
+Zhang-Rice 的思想本来就是：doped oxygen hole 和 Cu spin 形成一个局域 singlet，然后这个 singlet 可以作为 one-band hole 在 lattice 上运动。这是 one-band reduction 的核心物理。Sheshadri 等人的工作也强调，用实验和三带模型连接 one-band 参数时，Cu-O Zhang-Rice singlet weight 是关键。citeturn755172search7turn755172search12
+我们不是否定 Zhang-Rice。
+我们是在问：
+[
+\text{Zhang-Rice-like object 是否随 local charge environment 改变？}
+]
+比如：
+[
+|\text{ZR}; N_h=1\rangle
+\neq
+|\text{ZR}; N_h=2\rangle
+\neq
+|\text{ZR}; N_h=3\rangle.
+]
+如果是这样，那么 one-band model 仍然可以存在，但它不应该是最简单的 fixed-orbital Hubbard model。它应该是一个 configuration-adaptive one-band effective model。
+8. 最后怎么定位我们自己的贡献
+我们可以这样说：
+> Conventional three-band-to-one-band downfolding integrates out oxygen degrees of freedom and yields effective operators in a reduced single-band space. Our focus is different: we test whether the reduced single-band space itself can be generated from a charge-independent local orbital. When it cannot, the resulting non-Hubbard operators, such as density-assisted hopping, are interpreted as signatures of charge-configuration-dependent Cu-O orbital reorganization.
+中文就是：
+三带到一带，是把氧自由度压缩掉；我们研究的是，压缩后的那个一带自由度是不是固定的。
+如果不是固定的，那么 beyond-Hubbard 项不是随便多加的，而是 charge-sector-dependent orbital 重组的必然结果。
+
+
+You:
+那我们,我们最后说,OK,你要多出其他的一堆东西,那我们怎么证明这堆的东西就是因为那个一个带的自由度不是固定的,这个是来源呢?我们这个地方有办法证明这个东西吗?这是第一个问题。第二个问题就是,我们说的这个,这个一个电子的时候,它的orbit要变,是这样的,两个电子的时候,它的orbit要变,这个非得是那个到最后的一个带的时候吗?你比如说本来copper的时候,copper氧,两个氧的这个三代的时候,你这个copper,它里面有一个hole嘛,对吧?所谓一个hole其实里面已经有一个电子了。你再加入一个电子的时候,就是把这个hole去掉的时候,它不就,这个带本身就要变啊,这个orbital本身就要变啊。所以在三代的那个地方,这个东西就已经要变了。
+
+
+ChatGPT:
+这两个问题都很关键。第一个是“因果归因怎么证明”，第二个是“orbital 重组是不是三带层面早就已经存在”。我先把两者分开讲，因为它们其实决定了这个项目是否有真正的新意。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+对，你这两个问题正好是这个项目的核心。我们必须把逻辑做得非常硬，否则别人会说：你只是把已知的 $X,V,P$ 又说了一遍。
+我先直接回答：
+第一，我们可以证明这些 extra terms 来自 fixed one-band basis 的失效，但要用“对照实验”证明，而不是只靠语言解释。
+第二，你说得完全对：orbital / wavefunction 重组在 three-band 层面已经存在。我们的新问题不是“只有 downfold 到 one-band 才变”，而是：three-band 里已经存在的这种重组，能不能被一个固定的一带自由度压缩进去。
+1. 怎么证明 extra terms 来自 one-band 自由度不固定？
+我们要做一个非常清楚的三步证据链。
+第一步：先定义“固定 one-band 自由度”到底是什么意思
+标准 one-band Hubbard 隐含一个东西：
+[
+\tilde c^\dagger_{i\sigma}
+]
+这个 operator 是固定的。它生成所有 local charge states：
+[
+|0\rangle,
+\quad
+\tilde c^\dagger_{\uparrow}|0\rangle,
+\quad
+\tilde c^\dagger_{\downarrow}|0\rangle,
+\quad
+\tilde c^\dagger_{\uparrow}\tilde c^\dagger_{\downarrow}|0\rangle.
+]
+也就是说，空态、单占据、双占据都来自同一个局域 orbital。
+所以 fixed one-band assumption 可以被转化成一个可检验命题：
+> 是否存在一个单一的局域 quasiparticle operator $\tilde c^\dagger$，能够同时连接不同 charge sectors 的低能态？
+如果不存在，那就不是 $U$ 或 $t$ 没调好，而是 one-band Hilbert space 本身不固定。
+第二步：从 full Cu-O 模型里提取不同 charge sector 的最优局域态
+在 Cu$_2$O$_7$ 或 Cu$4$O${12}$ 里，我们可以分别求：
+[
+|\Psi_{N_h=1}\rangle,\quad
+|\Psi_{N_h=2}\rangle,\quad
+|\Psi_{N_h=3}\rangle.
+]
+然后构造每个 sector 的最优 local Cu-O state：
+[
+|\phi^{(1)}\rangle,\quad
+|\phi^{(2)}\rangle,\quad
+|\phi^{(3)}\rangle.
+]
+如果是 fixed one-band，这些状态应该可以由同一个 $\tilde c^\dagger$ 生成。如果不是，我们会看到：
+[
+|\phi^{(2)}\rangle
+\neq
+\tilde c^\dagger |\phi^{(1)}\rangle,
+]
+或者更直接：
+[
+|\phi^{(3)}\rangle
+\neq
+\tilde c^\dagger |\phi^{(2)}\rangle.
+]
+这时候我们可以定义一个 configuration-adaptation index：
+[
+\mathcal A
+1-
+\max_{\tilde c}
+\left|
+\langle \phi^{(N+1)}|
+\tilde c^\dagger
+|\phi^{(N)}\rangle
+\right|^2.
+]
+如果 $\mathcal A$ 很大，就说明没有一个固定 one-band operator 可以跨 sector 描述这些低能态。
+这就是第一个核心证据。
+第三步：做两个 downfolding，对照 extra terms 是否消失
+这是最关键的“因果证明”。
+我们做两个 effective model：
+模型 A：强制 fixed one-band basis
+[
+H_{\rm fixed}
+H_{\rm Hub}
++
+X+V+P+\cdots.
+]
+这里因为 basis 被固定住，系统为了补偿 wavefunction 重组，就会在 Hamiltonian 里长出 $X,V,P$ 这些 occupation-dependent terms。
+模型 B：允许 configuration-adaptive local states
+用 Hubbard operator 写：
+[
+X_i^{ab}=|a_i\rangle\langle b_i|,
+]
+其中 $|a_i\rangle$ 是从 Cu-O many-body states 学出来的 occupation-dependent local state。此时 Hamiltonian 写成：
+[
+H_{\rm adaptive}
+\sum_{i,a}E_a X_i^{aa}
++
+\sum_{\langle ij\rangle}
+T_{ij}^{ab,cd}
+X_i^{ab}X_j^{cd}.
+]
+如果我们的解释是对的，那么会发生一件事：
+> 在 fixed one-band 表示里很大的 $X,V,P$，在 adaptive basis 里会被吸收到 local states 和简单 hopping matrix elements 中，变得更小、更自然、更稀疏。
+这就是因果证据。
+不是说我们凭空宣称 $X$ 来自 orbital adaptation，而是比较：
+[
+\text{fixed basis} \Rightarrow \text{many non-Hubbard terms},
+]
+[
+\text{adaptive basis} \Rightarrow \text{fewer / smaller non-Hubbard terms}.
+]
+如果这个对照成立，就能证明：extra terms 是固定 basis 压缩真实 Cu-O 重组时产生的 operator residue。
+这和坐标变换有点像：你用不合适的坐标描述一个简单运动，就会出现很多复杂项；换到合适坐标后，复杂项消失或变小。
+2. 我们还能做一个更强的证明：连续调节 orbital reorganization
+为了更硬，我们可以在 full Cu-O 模型里引入一个 tuning parameter：
+[
+\lambda_{\rm adapt}.
+]
+它控制 Cu-O local state 是否能随 charge sector 重组。比如：
+
+$\lambda_{\rm adapt}=0$：强制固定 one-band-like local orbital；
+$\lambda_{\rm adapt}=1$：完整 Cu-O hybridization 和 charge redistribution。
+
+然后看两个量：
+[
+\mathcal A(\lambda)
+]
+和
+[
+X(\lambda),\ P(\lambda),\ V(\lambda).
+]
+如果我们发现：
+[
+\mathcal A(\lambda)\uparrow
+\quad \Rightarrow \quad
+X(\lambda),P(\lambda)\uparrow,
+]
+那这个因果关系就非常强。
+也就是说，随着 local configuration adaptation 被打开，fixed one-band downfolding 里 non-Hubbard terms 系统性长出来。
+这比单点结果有说服力得多。
+3. 你第二个问题完全对：在 three-band 层面它已经变了
+你说：
+> copper 里本来有一个 hole；你再加入一个 electron，把这个 hole 去掉，这个 orbital 本身就要变。在 three-band 那里这个东西就已经要变了。
+完全正确。
+更准确地说，变化发生在两个层面。
+第一层：真实原子 orbital 的 radial relaxation
+比如 Cu 上从 $d^9$ 变成 $d^{10}$ 或 $d^8$，Cu $3d$ radial orbital 本身可能会 expand / contract。这个效应在标准 three-band Emery model 里其实也没有真正放进去，因为 three-band model 通常把 Cu $d$ 和 O $p$ atomic-like orbital 当成固定 basis。
+这个是 Hirsch dynamic Hubbard 想抓的那类 atomic orbital relaxation。Hirsch 的 dynamic Hubbard model 就是为了描述 double occupancy 时 orbital relaxation，并且通常用 auxiliary boson 或 pseudo-spin 来模拟这个效应。citeturn339295search7turn339295search4
+如果我们要真的包括这一层，最后要加更多 Cu orbitals，比如 Cu $4s$、higher $d$、radial breathing basis，甚至 quantum chemistry basis。
+第二层：Cu-O ligand cloud / many-body configuration reorganization
+这层是 three-band model 已经能描述的。比如：
+[
+d^9,
+\quad
+d^{10}\underline L,
+\quad
+d^8,
+\quad
+d^9\underline L,
+\quad
+d^{10}\underline L^2.
+]
+这些状态之间混合以后，local low-energy object 不是裸 Cu orbital，而是 Cu-O many-body state。Zhang-Rice singlet 本身就是一个 Cu-O 复合对象；文献里也一直强调 doped holes 和 oxygen/Zhang-Rice physics 对 one-band/three-band 连接很关键。citeturn339295search1turn339295academia39
+所以你说得对：orbital/wavefunction 重组不是 downfold 到 one-band 后才发生；它在 three-band/full Cu-O Hilbert space 里已经发生。
+我们的工作应该这样表述：
+> The Cu-O many-body wavefunction already reorganizes in the multiband model. The question is whether this reorganization can be represented by a charge-independent one-band quasiparticle.
+这句话非常重要。
+4. 所以我们和 three-band downfolding 的关系是什么？
+三带模型是 full description：
+[
+H_{3b}(d,p_x,p_y).
+]
+在这个空间里，Cu-O 重组是自然发生的。
+Downfold 到 one-band 是把这些复杂自由度压缩成：
+[
+\tilde c_i.
+]
+传统 one-band Hubbard 希望：
+[
+\tilde c_i \text{ 是固定的}.
+]
+我们说，可能不是：
+[
+\tilde c_i^{(N=1)}
+\neq
+\tilde c_i^{(N=2)}
+\neq
+\tilde c_i^{(N=3)}.
+]
+如果你强行用一个固定的 $\tilde c_i$，那么 charge-sector dependence 就只能通过 Hamiltonian 里的复杂项表现出来：
+[
+X,\quad P,\quad V,\quad \text{longer-range terms}.
+]
+这就是我们的核心逻辑。
+5. 换句话说：我们不是说 three-band 不够，而是说 one-band 压缩有代价
+three-band 模型当然已经有 oxygen, hybridization, ligand holes。所以在 three-band 里面，你不需要额外说“orbital 会变”；它的 many-body eigenstate 自己就会变。
+但问题是 cuprate community 很多人仍然希望用 one-band 或 extended one-band 来做大规模计算。Jiang、Scalapino、White 的 DMRG downfolding也正是在做这个：从 three-band 得到 effective single-band model，并发现 density-assisted hopping 很大。citeturn339295search0turn339295search5
+我们的贡献可以是：
+> We diagnose why the downfolded one-band Hamiltonian becomes complicated: the single-band basis is not charge-configuration invariant.
+也就是说，我们解释 one-band downfolding 为什么会产生那些复杂项。
+6. 真正的证明指标可以这样设计
+最后我们应该输出三个量。
+指标 1：fixed-basis projection
+[
+P_N^{\rm fixed}
+\langle \Psi_N |
+P_{\rm one-band}^{\rm fixed}
+|\Psi_N\rangle.
+]
+如果：
+[
+P_{N=2}^{\rm fixed}\approx 1
+]
+但：
+[
+P_{N=3}^{\rm fixed}\ll 1,
+]
+说明 fixed one-band 在 parent sector 好，但在 doped sector 差。
+指标 2：optimal basis mismatch
+对每个 charge sector 单独优化 one-band orbital：
+[
+\tilde c^{(N)}.
+]
+然后比较：
+[
+S_{N,N+1}
+|\langle \tilde c^{(N)}|\tilde c^{(N+1)}\rangle|^2.
+]
+如果 $S$ 明显小于 1，说明最优一带 orbital 随 charge sector 变了。
+指标 3：basis-change removal test
+在 fixed basis 下，拟合出来：
+[
+X_{\rm fixed},P_{\rm fixed},V_{\rm fixed}.
+]
+在 adaptive basis 下，重新拟合：
+[
+X_{\rm adaptive},P_{\rm adaptive},V_{\rm adaptive}.
+]
+如果：
+[
+|X_{\rm adaptive}| \ll |X_{\rm fixed}|,
+]
+或者 adaptive model 用更少 operators 达到同样精度，就说明这些 terms 的来源是 basis mismatch。
+这个是最有说服力的。
+7. 最终我们可以这样回答 referee
+如果 referee 说：
+> These beyond-Hubbard terms are already known.
+我们答：
+> We do not claim that density-assisted hopping or pair hopping are new operators. Our result is that their emergence can be traced to a failure of a charge-independent one-band embedding. We demonstrate this by comparing fixed-basis and configuration-adaptive downfolding: the same multiband Cu-O states that require large non-Hubbard operators in a fixed one-band representation are represented more compactly once charge-sector-dependent local states are allowed.
+这就把新意讲清楚了。
+8. 所以你的第二个问题其实让项目更清楚
+你说的非常对：orbital 变化在 three-band/full Cu-O 层面已经发生。
+我们的项目不是发现这件事本身，而是发现它对 one-band effective Hamiltonian 的后果：
+> 当 three-band 里的 Cu-O wavefunction 重组被压缩到 one-band 时，如果 one-band basis 被强制固定，Hamiltonian 必然长出 occupation-dependent hopping、pair terms 和其他 non-Hubbard operators。
+因此，我们的真正题目不是：
+“orbital changes when an electron is added.”
+而是：
+“Can the charge-dependent Cu-O many-body orbital be represented by a fixed one-band degree of freedom?”
+这个问题才是新的、可证明的、也和 cuprate downfolding 直接相关。
+
+
+You:
+所以说呢,我这个工作可能我觉得是有这么两个或者三个有可能真正有贡献的地方。第一个就是说,我们能够把这个说清楚,就是我们通过对照实验来说清,原来这些extra term是因为我们把这个band给fix了,它其实不fix。这是一个。第二个呢,就是我们可以把这个相图给勾划出来,告诉他到底在哪些地方可能就fail了,哪个地方可以不fail。第三个呢,通过在真正的这个大一点的真实的这个lattice里面呢,通过AI,我们是不是可能找到一个新的项?如果这个地方真的能找到,那可能就比他们原来那个更好了。
+
+
+ChatGPT:
+对，我觉得你现在把项目的贡献层次抓得很准。这里最重要的是：即使第三点“找到全新项”不一定保证发生，第一、第二点如果做硬，也已经可以构成一篇有分量的方法/物理论文。
+
+
+ChatGPT:
+对，我觉得这三个点就是这个项目真正可能站住的贡献，而且它们有一个清楚的层级。
+贡献一：证明 extra terms 的来源
+这是最核心、也最稳的贡献。
+别人可能早就知道：
+[
+X,\quad V,\quad P,\quad \text{three-site hopping},\quad \text{ring exchange}
+]
+这些 beyond-Hubbard terms。
+但是我们要证明的是：
+> 这些项为什么会出现？它们是否只是“多加几个修正项”，还是 fixed one-band basis 失效后的必然结果？
+这就不是重复已有结果了。
+我们要做的对照实验是：
+fixed-basis downfolding
+强制使用一个固定 one-band orbital：
+[
+\tilde c_i
+]
+然后拟合 full Cu-O cluster。结果需要很多 extra terms：
+[
+H_{\rm fixed}
+H_{\rm Hub}
++
+X+V+P+\cdots.
+]
+adaptive-basis downfolding
+允许局域低能态随 charge sector 改变：
+[
+|0;\alpha_0\rangle,\quad |1;\alpha_1\rangle,\quad |2;\alpha_2\rangle.
+]
+然后用 Hubbard operators：
+[
+X_i^{ab}=|a_i\rangle\langle b_i|.
+]
+如果 adaptive basis 下模型明显更 sparse，或者原来很大的 $X,P,V$ 变小，那么我们就证明了：
+[
+\text{large extra terms}
+\quad \Longleftrightarrow \quad
+\text{fixed one-band basis mismatch}.
+]
+这个是最重要的机制性结果。
+一句话：
+我们不是发现 correlated hopping，而是证明 correlated hopping 是 charge-sector-dependent Cu-O wavefunction 被强行压缩到 fixed one-band basis 后留下的 operator residue。
+这个很有意义。
+贡献二：画出 Hubbard approximation 的 failure map
+这个也很重要，而且很实用。
+现在很多人用 Hubbard model，但问题是：什么时候它可以用？什么时候不可以？大部分时候大家凭经验判断。
+我们可以系统扫参数：
+[
+\Delta_{pd},\quad t_{pd},\quad t_{pp},\quad U_d,\quad U_p,\quad V_{pd},\quad \text{doping}.
+]
+然后输出几个指标：
+[
+P_N^{\rm fixed}
+\langle \Psi_N|P_{\rm one-band}^{\rm fixed}|\Psi_N\rangle,
+]
+[
+\mathcal A_N
+1-
+\max_{\tilde c}
+|\langle \phi^{(N+1)}|\tilde c^\dagger|\phi^{(N)}\rangle|^2,
+]
+以及：
+[
+|X|/t,\quad |P|/t,\quad |V|/t.
+]
+最后可以把区域分成三类：
+
+
+
+区域
+物理含义
+可用模型
+
+
+
+Hubbard-valid regime
+fixed one-band projection 高，extra terms 小
+standard Hubbard / $t$-$J$
+
+
+extended-Hubbard regime
+one-band 还可以，但 $X,V,P$ 不可忽略
+extended one-band
+
+
+adaptive-Hilbert-space regime
+fixed one-band projection 明显下降
+configuration-adaptive Hamiltonian
+
+
+这个相图/地图本身就很有价值。它不是说“大家别用 Hubbard”，而是告诉大家：
+> 在这些参数区间，Hubbard 是可控近似；在这些参数区间，它的 fixed-basis assumption 会失效。
+这个姿态很容易被接受。
+贡献三：AI 在大一点的 lattice 里找新项
+这是最高风险、最高回报的部分。
+如果我们在 Cu$_2$O$_7$ 里只找到 $X,V,P$，那不算真正新项，因为这些项大家知道。
+但在更真实的 lattice 里，比如：
+[
+\text{Cu}4\text{O}{12}
+\quad \text{or} \quad
+2\times2\ \text{CuO}_2
+]
+AI 可能会发现更特殊的 operator。比如：
+bridge-oxygen-assisted hopping
+不是简单的：
+[
+X(n_i+n_j)c_i^\dagger c_j,
+]
+而是：
+[
+t_{\rm eff}
+t_0
++
+X_O n_{O_{\rm bridge}}
++
+X_s \mathbf S_i\cdot \mathbf S_j
++\cdots.
+]
+这说明 hopping 取决于中间 oxygen 的 charge/spin configuration。
+ligand-hole-dependent superexchange
+传统是：
+[
+J\sim \frac{4t^2}{U}.
+]
+但真实 Cu-O lattice 里可能是：
+[
+J_{\rm eff}=J_0+J_L n_L+J_{LL} n_L n_{L'}+\cdots.
+]
+也就是说，exchange 不是固定参数，而是随 ligand-hole environment 变化。
+plaquette-assisted pair motion
+pair hopping 不是简单发生在两个 Cu site 之间，而是通过一个 Cu-O-Cu-O plaquette 的 collective ligand configuration 发生：
+[
+P_{\square}
+\left(
+c^\dagger_{1\uparrow}c^\dagger_{2\downarrow}
+c_{3\downarrow}c_{4\uparrow}
++h.c.
+\right)
+]
+并且其强度依赖 oxygen-hole distribution。
+spin-conditioned correlated hopping
+类似：
+[
+t_s
+(\mathbf S_i\cdot \mathbf S_j)
+c^\dagger_{k\sigma}c_{l\sigma}.
+]
+这个会比普通 density-assisted hopping更有物理内容，因为它直接把 charge motion 和 local spin background 绑定起来。
+如果 AI 真能从 full Cu-O many-body data 里选出这种项，并且证明它对 pair binding、electron-hole asymmetry 或 stripe/pairing competition 有影响，那就会比已有的 beyond-Hubbard downfolding更强。
+所以这三个贡献可以这样排序
+
+
+
+层级
+贡献
+风险
+价值
+
+
+
+1
+证明 extra terms 来自 fixed one-band basis 失效
+中低
+高
+
+
+2
+画出 Hubbard-valid / extended / adaptive regimes
+中
+高
+
+
+3
+AI 在真实 lattice 中发现新 operator
+高
+很高
+
+
+我觉得最稳的论文结构是：
+前两个贡献保证文章成立，第三个贡献决定文章能不能变成很大的文章。
+也就是说，我们不能把项目押在“必须发现全新项”。因为这个不一定能保证。但我们可以把核心论文建立在：
+
+fixed one-band Hilbert space 是否存在；
+它什么时候失效；
+失效后 known beyond-Hubbard terms 是否可以被解释为 basis mismatch 的 residue。
+
+然后 AI discovery of new terms 是更高层的 bonus。
+我建议最后文章的核心 claim
+不要写成：
+> We discover new beyond-Hubbard terms.
+因为这风险太大。
+应该写成：
+> We develop an AI-assisted configuration-adaptive downfolding framework for Cu-O systems. The method distinguishes parameter renormalization from Hilbert-space failure, identifies where the fixed one-band Hubbard approximation is valid, and reveals when non-Hubbard operators arise as fingerprints of charge-sector-dependent Cu-O wavefunction reorganization.
+这个 claim 非常稳。
+如果后面真找到新项，再加一句：
+> In larger Cu-O clusters, the same framework further identifies previously overlooked ligand-configuration-dependent hopping/exchange terms.
+那就是更强的版本。
+最重要的判断
+我觉得这个项目不是“再加几个别人知道的 term”。真正的新意应该是：
+从 Hamiltonian 参数问题，转成 Hilbert-space embedding 问题。
+传统问：
+[
+t,U,V,X,P \text{ 是多少？}
+]
+我们问：
+[
+\text{是否存在一个固定的 one-band local Hilbert space？}
+]
+如果不存在，那么那些复杂项不是可有可无的修正，而是 fixed-basis compression 的必然代价。
+这就是这个工作的核心贡献。
+
+
+You:
+但是我觉得呀,其实还有一个更重要的事情,这个可能是下一篇文章里面了,就是呢,我们不管是找到了新的项还是没找到新的项,我们通过AI呢,我们可以找到一个最小的一个set,对吧,这个additional term的set。然后呢,现在的问题就是,比如说,我们在超导的那个相图里面,它正好就在这个phase diagram里面对应了,这个标准的模型呢,不适用了,必须用这些additional term了。那我们做计算的时候,就必须要用这个了。这个时候呢,我们需要一种新的计算方法。因为我们已经知道需要这个了,那怎么计算呢,对吧,那必须要有一种新的计算方法呀,否则的话算不出来呀。
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+You:
+The output of this plugin was redacted.
+
+
+ChatGPT:
+对，这个判断非常重要。其实这可以变成第二篇甚至第三篇文章的核心。
+第一篇回答：
+> 正确的低能 Hamiltonian 是什么？什么时候 Hubbard 不够？最小 additional term set 是什么？
+第二篇回答：
+> 既然正确模型比 Hubbard 复杂，那怎么有效求解它？
+这两个问题是连在一起的。
+1. 为什么这会自然导向一个新计算方法？
+现在很多大型计算方法是围绕 standard Hubbard / $t$-$J$ 优化的：
+[
+H_{\rm Hub}
+-t\sum c_i^\dagger c_j
++
+U\sum n_{i\uparrow}n_{i\downarrow}.
+]
+但是我们如果发现真实 cuprate superconducting regime 需要：
+[
+H_{\rm min}
+H_{\rm Hub}
++
+X H_{\rm density-assisted}
++
+P H_{\rm pair-hop}
++
+V H_{\rm nn}
++
+\cdots,
+]
+那就会遇到一个很实际的问题：这个模型比 Hubbard 更接近真实材料，但也更难算。
+这不是空想。已有 DMRG downfolding 工作已经发现，three-band 到 one-band 后 density-assisted hopping 可以很大，甚至达到 $t_n\sim 0.6t$，而且会影响 electron-hole asymmetry、mobility 和 pairing。citeturn934297search0turn934297search6 如果这些项真的处在 cuprate superconducting regime 的核心区域，那标准 Hubbard solver 不够，必须有新的求解策略。
+2. 这个“新方法”不能只是 brute-force 加项
+如果只是说：
+> 我们把 $X,P,V$ 加进 DMRG / ED / QMC 里算。
+那不够。因为别人会说：这只是更复杂的 Hamiltonian，算不动也没办法。
+真正有意思的是：
+AI 不仅发现最小 Hamiltonian，还根据这个 Hamiltonian 自动生成最有效的 wavefunction ansatz / solver。
+也就是说：
+[
+\text{AI-discovered Hamiltonian}
+\rightarrow
+\text{AI-designed solver}.
+]
+这是非常自然的下一步。
+3. 我觉得最有前途的方法：operator-adaptive variational solver
+核心思想是：
+> Hamiltonian 里出现什么 non-Hubbard operator，wavefunction 里就加入对应的 correlator。
+比如 AI 发现 density-assisted hopping：
+[
+X(n_{i\bar\sigma}+n_{j\bar\sigma})
+c^\dagger_{i\sigma}c_{j\sigma},
+]
+那 wavefunction 就不能只是普通 Gutzwiller-BCS。它应该允许 hopping amplitude 依赖 local occupancy，也就是类似 backflow / occupancy-conditioned hopping。
+如果 AI 发现 pair hopping：
+[
+P c^\dagger_{i\uparrow}c^\dagger_{i\downarrow}
+c_{j\downarrow}c_{j\uparrow},
+]
+那 wavefunction 里就应该显式加入 pair-motion correlator。
+所以可以写成：
+[
+|\Psi_{\rm OA}\rangle
+e^{-\sum_a \theta_a O_a}
+|\Psi_0\rangle,
+]
+其中 $O_a$ 就是 AI 找到的 minimal additional operators��
+[
+O_a \in {H_X,H_P,H_V,H_{\rm ring},H_{\rm ligand},\cdots}.
+]
+这里的重点是：不是任意加神经网络参数，而是让 Hamiltonian 的最小 operator set 直接决定 wavefunction 的结构。
+这可以叫：
+operator-adaptive neural quantum solver
+或者：
+Hamiltonian-aware variational solver。
+4. 为什么这比一般 neural quantum state 更有物理意义？
+现在 neural quantum states 已经开始进入 Hubbard model。比如 2025 年有工作用新的 neural quantum state / Pfaffian 类波函数研究二维 Hubbard model，声称可以处理几百个电子，并讨论 stripe、superconductivity 和 subtle energetics。citeturn934297academia77 这说明 NQS 作为 solver 是很有潜力的。
+但普通 NQS 的问题是：它可能很强，但物理结构不够清楚。
+我们的优势是：
+我们的 neural / variational structure 不是黑箱，而是由 AI-discovered effective Hamiltonian 反过来决定。
+比如：
+
+
+
+AI 发现的项
+Solver 里对应的 wavefunction structure
+
+
+
+density-assisted hopping $X$
+occupancy-dependent backflow
+
+
+pair hopping $P$
+explicit pair-motion correlator
+
+
+nearest-neighbor $V$
+charge Jastrow
+
+
+spin-dependent hopping
+spin-charge backflow
+
+
+ligand-assisted exchange
+local configuration-conditioned correlator
+
+
+ring / plaquette term
+plaquette correlator
+
+
+这就很漂亮：第一篇发现 Hamiltonian，第二篇发明专门求解这种 Hamiltonian 的方法。
+5. 另一个路线：AI 优化 sign-problem-friendly representation
+如果我们想做 QMC，也有一个方向。
+很多 QMC 的困难不是 Hamiltonian 不能写，而是 sign problem。已有研究已经指出，fermionic QMC 的 sign problem 和模型、decoupling、basis choice 有密切关系；也有人通过选择更好的单粒子 basis 来缓解 multi-orbital / SOC Hubbard 模型中的 sign problem。citeturn934297search10turn934297academia78 AFQMC 对 multi-band Hubbard-Kanamori 模型也已经有控制 sign/phase problem 的框架。citeturn934297academia79
+我们可以把这个思想接过来：
+> AI not only discovers the minimal Hamiltonian, but also searches for the representation/decoupling that minimizes the sign problem.
+也就是说，对于：
+[
+H_{\rm min}=H_{\rm Hub}+X+P+V+\cdots,
+]
+AI 自动找：
+
+最好的 basis；
+最好的 Hubbard-Stratonovich decomposition；
+最好的 trial wavefunction；
+最小 sign problem 的 path。
+
+这个方向更难，但如果成功，影响力也很大。
+6. 我建议的文章路线
+Paper 1：Hamiltonian discovery
+题目类似：
+Configuration-Adaptive Downfolding of Cu-O Hamiltonians beyond the Fixed-Orbital Hubbard Approximation
+核心结果：
+
+fixed one-band basis 在 doped sector 失效；
+non-Hubbard terms 是 basis mismatch 的 residue；
+画出 Hubbard-valid / extended-Hubbard / adaptive-Hilbert-space regimes；
+AI 找到 minimal additional operator set。
+
+Paper 2：Solver
+题目类似：
+Operator-Adaptive Neural Solver for AI-Discovered Beyond-Hubbard Hamiltonians
+核心结果：
+
+输入 Paper 1 得到的 minimal Hamiltonian；
+自动构造 operator-aware variational wavefunction；
+在小 cluster 上 benchmark ED/DMRG；
+在更大 lattice 上比较 standard Hubbard vs beyond-Hubbard superconducting / stripe / charge order phase；
+证明 additional terms 在 superconducting regime 不是可忽略修正。
+
+7. 最关键的 conceptual punchline
+你刚才说的这句话其实非常强：
+> 我们知道需要这些 additional terms 以后，问题就变成怎么计算它。
+这个可以转化成一个完整科学路线：
+[
+\boxed{
+\text{Discover the correct Hamiltonian}
+\rightarrow
+\text{identify the minimal added operators}
+\rightarrow
+\text{build a solver adapted to those operators}
+\rightarrow
+\text{recompute the superconducting phase diagram}
+}
+]
+这比单纯“AI 找 Hamiltonian”更大。它变成一个完整 program：
+AI for discovering and solving the physically correct effective model of cuprates.
+8. 我的判断
+你说的这个“新计算方法”非常值得作为下一篇。因为第一篇即使证明 Hubbard 不够，别人还可以说：
+> 好，那又怎样？复杂模型算不了。
+第二篇就回答：
+> 正因为 AI 找到了最小 additional set，我们不需要求解任意复杂 Hamiltonian；我们只需要为这个最小 operator set 设计专门 solver。
+这个逻辑很强。
+所以最终路线应该是：
+第一篇：AI tells us what Hamiltonian must be solved.第二篇：AI builds the solver for that Hamiltonian.第三篇：Use it to revisit cuprate superconductivity.

@@ -1,0 +1,5 @@
+cp: /dev/null and /dev/null are identical (not copied).
+N : cum-rank(<=1) <=2 <=3 <=4   | genuine-4body? (rank<=4 > rank<=3)
+3 :   20  178  620  620   | genuine 4-body present: False  (Δ=0)
+4 :   20  178  620  940   | genuine 4-body present: True  (Δ=320)
+5 :   20  178  620  620   | genuine 4-body present: False  (Δ=0)

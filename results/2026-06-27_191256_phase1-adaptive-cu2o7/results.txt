@@ -1,0 +1,40 @@
+PHASE 1 — adaptive cell-RDM retention, Cu₂O₇ @ Hybertsen-Schluter
+==========================================================================
+
+[validate] adaptive k=1 Wannier == fixed ZR orbital: True
+
+[k=1]  Wannier orbitals/site=1  conditioning: ok
+       mean projection-lost weight = 0.191 (part of accuracy ledger)
+       w_min=0.005 -> d_loc(total natural states retained) = 4
+       w_min=0.01  -> d_loc(total natural states retained) = 4
+       w_min=0.02  -> d_loc(total natural states retained) = 4
+       w_min=0.05  -> d_loc(total natural states retained) = 4
+       w_min=0.1   -> d_loc(total natural states retained) = 4
+       2-hole block natural-state occupations: [0.149]
+       2-hole block ligand weights:           [0.]
+
+[k=2]  Wannier orbitals/site=2  conditioning: ok
+       mean projection-lost weight = 0.105 (part of accuracy ledger)
+       w_min=0.005 -> d_loc(total natural states retained) = 4
+       w_min=0.01  -> d_loc(total natural states retained) = 4
+       w_min=0.02  -> d_loc(total natural states retained) = 4
+       w_min=0.05  -> d_loc(total natural states retained) = 4
+       w_min=0.1   -> d_loc(total natural states retained) = 4
+       2-hole block natural-state occupations: [0.178 0.    0.    0.   ]
+       2-hole block ligand weights:           [0.246 0.761 1.    1.   ]
+       -> ligand state retained in doped block? NO retained ligand-majority 2-hole state 
+
+[k=3]  Wannier orbitals/site=3  conditioning: ok
+       mean projection-lost weight = 0.089 (part of accuracy ledger)
+       w_min=0.005 -> d_loc(total natural states retained) = 4
+       w_min=0.01  -> d_loc(total natural states retained) = 4
+       w_min=0.02  -> d_loc(total natural states retained) = 4
+       w_min=0.05  -> d_loc(total natural states retained) = 4
+       w_min=0.1   -> d_loc(total natural states retained) = 4
+       2-hole block natural-state occupations: [0.175 0.002 0.001 0.001]
+       2-hole block ligand weights:           [0.25 0.95 1.   1.  ]
+       -> ligand state retained in doped block? NO retained ligand-majority 2-hole state 
+
+Reading: if the 2-hole block retains a ligand-majority natural state at usable
+w_min, the adaptive freedom is real on Cu₂O₇ (k≥2 substantive) and the operator
+Pareto comparison is warranted; if not, adaptive ≡ fixed (wiring check confirmed).

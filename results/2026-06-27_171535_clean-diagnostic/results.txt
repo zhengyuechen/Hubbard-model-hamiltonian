@@ -1,0 +1,54 @@
+========================================================================
+code3 (CuO4 d+L, 2 plaquettes)
+========================================================================
+  N=1: E0=-0.83002  (n_up=1, n_dn=0, Sz=+0.5)  in-block gap=0.5918
+  N=2: E0=-1.15079  (n_up=1, n_dn=1, Sz=+0.0)  in-block gap=0.1048
+  N=3: E0=1.83647  (n_up=2, n_dn=1, Sz=+0.5)  in-block gap=0.8444
+
+  step N=1->2 (added dn hole):
+      quasiparticle weight Z        = 0.6504
+      single-addition fidelity F    = 0.6504
+      adaptation index   A = 1-F    = 0.3496
+      Dyson-orbital ligand weight   = 0.2025
+  step N=2->3 (added up hole):
+      quasiparticle weight Z        = 0.4320
+      single-addition fidelity F    = 0.6555
+      adaptation index   A = 1-F    = 0.3445
+      Dyson-orbital ligand weight   = 0.1666
+
+  orbital rotation (full cluster)  S = |<u12|u23>|^2       = 0.0000
+  orbital rotation (cell-0 local)  S_local                 = 0.9979
+    (full S mixes real rotation with 2-site bonding/antibonding k-filling;
+     S_local removes the cell phase -> isolates true local reorganization)
+
+  Reading: F measures whether the doped state is one coherent extra hole;
+  A=1-F and (1-S) are the clean, saturation-immune breakdown signals that
+  replace the partly-circular fixed-N=1-orbital projection.
+
+========================================================================
+code1 (Cu2O7 three-band)
+========================================================================
+  N=1: E0=-1.19454  (n_up=1, n_dn=0, Sz=+0.5)  in-block gap=0.4005
+  N=2: E0=-1.99757  (n_up=1, n_dn=1, Sz=+0.0)  in-block gap=0.0437
+  N=3: E0=-0.09560  (n_up=2, n_dn=1, Sz=+0.5)  in-block gap=0.3097
+
+  step N=1->2 (added dn hole):
+      quasiparticle weight Z        = 0.6154
+      single-addition fidelity F    = 0.6154
+      adaptation index   A = 1-F    = 0.3846
+      Dyson-orbital ligand weight   = 0.2332
+  step N=2->3 (added up hole):
+      quasiparticle weight Z        = 0.5421
+      single-addition fidelity F    = 0.7823
+      adaptation index   A = 1-F    = 0.2177
+      Dyson-orbital ligand weight   = 0.5692
+
+  orbital rotation (full cluster)  S = |<u12|u23>|^2       = 0.0000
+  orbital rotation (cell-0 local)  S_local                 = 0.6922
+    (full S mixes real rotation with 2-site bonding/antibonding k-filling;
+     S_local removes the cell phase -> isolates true local reorganization)
+
+  Reading: F measures whether the doped state is one coherent extra hole;
+  A=1-F and (1-S) are the clean, saturation-immune breakdown signals that
+  replace the partly-circular fixed-N=1-orbital projection.
+

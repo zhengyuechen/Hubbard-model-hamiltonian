@@ -1,0 +1,7 @@
+DMRG benchmark — Emery Cu-O (bridging-O, parent filling), tuned + multithreaded
+========================================================================================
+2x2: Cu4 8orb  E_DMRG=-2.661796  E/hole=-0.6654  Mmax=500  converged  1s  | E_ED=-2.661796 diff=+4.06e-13
+2x3: Cu6 13orb  E_DMRG=-4.555834  E/hole=-0.7593  Mmax=500  converged  11s  | E_ED=-4.555834 diff=+3.69e-13
+2x4: Cu8 18orb  E_DMRG=-6.448423  E/hole=-0.8061  Mmax=1000  converged  42s  | ED-infeasible (30,260,340)
+3x3: Cu9 21orb  E_DMRG=-7.647894  E/hole=-0.8498  Mmax=4000  converged  527s  | ED-infeasible (445,891,810)
+4x4: Cu16 40orb  E_DMRG=-15.068937  E/hole=-0.9418  Mmax=2000  time_budget  5147s  | ED-infeasible (26,958,221,130,508,525)

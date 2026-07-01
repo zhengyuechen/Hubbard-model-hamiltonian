@@ -1,0 +1,18 @@
+DIRECTION 1 — one-band-dark vs retained states of Cu4O12 (HS)
+==========================================================================
+
+N=4 (parent): 61 retained, 9 dark, of 70 low-energy states
+   retained (proj>0.5)   : E-E0=[0.00,4.67]  O-frac=0.32  spin=-0.001
+                           pair: diag(density)=+0.882  offdiag d-wave=+0.009  offdiag s-wave=-0.026
+   dark (proj<0.1)       : E-E0=[4.70,4.72]  O-frac=0.41  spin=-0.138
+                           pair: diag(density)=+1.718  offdiag d-wave=-0.235  offdiag s-wave=+0.281
+
+N=5 (doped): 32 retained, 24 dark, of 56 low-energy states
+   retained (proj>0.5)   : E-E0=[0.00,0.93]  O-frac=0.32  spin=+0.002
+                           pair: diag(density)=+1.411  offdiag d-wave=+0.005  offdiag s-wave=-0.005
+   dark (proj<0.1)       : E-E0=[2.00,2.11]  O-frac=0.38  spin=-0.146
+                           pair: diag(density)=+2.377  offdiag d-wave=-0.015  offdiag s-wave=+0.029
+
+Reading: the breakthrough signal is the OFF-DIAGONAL d-wave coherence (pair_d), not
+the diagonal density. Real only if dark's pair_d exceeds retained's AND the d-wave
+channel dominates s-wave. If the excess is only diagonal, it is trivial hole-count.

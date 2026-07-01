@@ -1,0 +1,22 @@
+EXPERIMENT 1 - absorb correlation:  X_fixed(Delta)  vs  A_orb(Delta)
+t_pd=1.0, U_d=8.0, U_p=4.0, V_pd=1.0   (units of t_pd); absolute-energy fit
+
+   Delta |  RMSE tU | RMSE tUV | RMSE full |    |X| |    |P| |  A_orb
+  ----------------------------------------------------------------------
+     0.5 |   0.2314 |   0.1021 |    0.0188 |  0.131 |  0.052 |  0.159
+     1.0 |   0.2223 |   0.0691 |    0.0144 |  0.085 |  0.061 |  0.242
+     2.0 |   0.2171 |   0.0294 |    0.0100 |  0.015 |  0.069 |  0.392
+     3.0 |   0.2158 |   0.0311 |    0.0085 |  0.037 |  0.029 |  0.483
+     4.0 |   0.2141 |   0.0609 |    0.0085 |  0.080 |  0.008 |  0.519
+     6.0 |   0.1831 |   0.0983 |    0.0078 |  0.130 |  0.005 |  0.450
+    10.0 |   0.0518 |   0.0434 |    0.0014 |  0.057 |  0.004 |  0.066
+    20.0 |   0.0082 |   0.0078 |    0.0001 |  0.010 |  0.000 |  0.001
+   100.0 |   0.0002 |   0.0002 |    0.0000 |  0.000 |  0.000 |  0.000
+
+Pearson corr( |X| , A_orb ) over Delta<=20 : +0.170
+Hubbard-limit check (Delta=100): |X|, A_orb -> 0; RMSE(tU) -> 0 (one-band exact).
+
+Reading: RMSE(tU) = how badly pure Hubbard fails; the drop tU->full = what
+beyond-Hubbard terms buy. If |X| tracks A_orb (both peak in CT regime, both die
+in the Hubbard limit), X is the operator fingerprint of orbital reorganization.
+

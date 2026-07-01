@@ -1,0 +1,22 @@
+numpy 2.4.5 scipy 1.17.1 
+
+==========================================================================================
+N=4
+  E0=-5.1994  z=2.3363  ret_top=4.6727  n_dark=9
+  one-band weight (A_d^2).sum() of DARK states: max=3.164e-24 min=1.459e-30
+  dark eigen-energies w[d]: min=-0.498 max=-0.484
+  per-term Frobenius scale E_d^2 |A_d|^2/|z-eps_d|: max=3.316e-25 sum=3.436e-25
+  => W(z) frob = 3.432e-25, |W|_max=2.754e-26, rank=0
+  INTERPRETATION: dark columns A_d have one-band weight ~3.2e-24; the dark CT states barely live in the active-det space, so |A_d><A_d| ~ 0 there,
+  and the restored second-order vertex W is ~machine-zero ON THE MODEL SPACE regardless of z.
+
+==========================================================================================
+N=5
+  E0=-2.6743  z=0.4658  ret_top=0.9315  n_dark=24
+  one-band weight (A_d^2).sum() of DARK states: max=3.120e-26 min=6.962e-32
+  dark eigen-energies w[d]: min=-0.674 max=-0.569
+  per-term Frobenius scale E_d^2 |A_d|^2/|z-eps_d|: max=7.605e-27 sum=7.632e-27
+  => W(z) frob = 7.612e-27, |W|_max=7.761e-28, rank=0
+  INTERPRETATION: dark columns A_d have one-band weight ~3.1e-26; the dark CT states barely live in the active-det space, so |A_d><A_d| ~ 0 there,
+  and the restored second-order vertex W is ~machine-zero ON THE MODEL SPACE regardless of z.
+

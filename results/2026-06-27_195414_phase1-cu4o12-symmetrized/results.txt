@@ -1,0 +1,28 @@
+PHASE 1 — Cu4O12 doped hole (symmetry-clean, degeneracy-checked)
+==========================================================================
+Classes: Cu (x4), bridging/internal O (x4), terminal/edge O (x8).
+
+N=4 (parent): dim=35960  lowest energies [-5.1994 -5.1481 -5.1481 -5.0884]
+              gap to 1st excited = 0.0513
+N=5 (doped):  dim=201376  lowest energies [-2.6743 -2.6316 -2.4805 -2.4255]
+              GS degeneracy: 1 state(s) at the minimum; gap to next distinct level = 0.0427
+
+--- THE ADDED (doped) HOLE, by symmetry class ---
+  total added = 1.000  (should be 1.0)
+  Cu          : +0.0470/orbital  (within-class scatter 0.0130)  class total 0.188
+  bridging O  : +0.0743/orbital  (within-class scatter 0.0001)  class total 0.297
+  terminal O  : +0.0644/orbital  (within-class scatter 0.0149)  class total 0.515
+  -> oxygen total = 0.812  (81% of the doped hole)
+     of that oxygen: bridging 37%, terminal/edge 63%
+  (within-class scatter ~ the residual degeneracy/convergence artifact; the physical
+   density is symmetric, so the class means are the result, not the per-orbital numbers.)
+
+Caveats (finite cluster, one parameter point):
+  * ~63% of the doped oxygen weight sits on terminal/edge O that do NOT
+    exist in the bulk -> the oxygen fraction is edge-inflated as a bulk number.
+  * These are Hybertsen-Schluter params (Delta 3.6, V_pd 1.2, U_p 6) -- different from the
+    Cu2O7 runs (Delta 3.0, V_pd 0.5, U_p 4); a Cu2O7-vs-Cu4O12 oxygen-fraction comparison
+    is therefore parameter-confounded, not purely 'more oxygen'.
+  * Robust, symmetry-clean takeaway: the doped carrier is oxygen-rich and uniformly
+    delocalized over the plaquette (uniform by C4v symmetry); bridging O carry real weight,
+    so it is not holes hiding on dangling edges.

@@ -1,0 +1,10 @@
+[sanity] U_d=0 adaptive-orbital oxygen weight = 0.171 (static one-hole ZR ~ comparable)
+
+  U_d  R1_static  R1_Uadapt  u_oxywt
+  3.0      0.033      0.083    0.304
+  6.0      0.110      0.264    0.459
+  8.8      0.213      0.436    0.574
+ 12.0      0.312      0.574    0.659
+
+Reading: R1_static rises with U_d (the failure-map anomaly). If R1_Uadapt stays ~flat -> the
+anomaly was the static-orbital artifact (orbital should adapt to U). If it still rises -> physics.

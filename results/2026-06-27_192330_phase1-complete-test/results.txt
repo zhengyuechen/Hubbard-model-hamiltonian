@@ -1,0 +1,61 @@
+==============================================================================
+PHASE 1 — COMPLETE TEST (plain language)
+==============================================================================
+Each test re-runs a piece of Phase 1 and checks the answer is what we reported.
+
+[PASS] 1. The maths engine is correct
+      Plain: do our Hamiltonians obey the rules of physics, and does a second,
+      independent rebuild agree with the production code?
+      Checked: fermion anticommutation; 1- and 2-site Hubbard against the textbook
+      formula; the production Cu-O Hamiltonian rebuilt from the audited engine agrees
+      to ~1e-10; Cu2O7 is Hermitian and conserves particle number. All 5 pass.
+
+[PASS] 2. The effective model reproduces the exact energies
+      Plain: the simplified (one-band) model we build by projection should reproduce
+      the exact cluster energies, because it is built from them — not fitted.
+      Largest energy mismatch across charge sectors = 2.7e-15 (essentially zero).
+
+[PASS] 3. The beyond-Hubbard term values are now trustworthy
+      Plain: the OLD way (fitting energies) could not pin down the pair-hopping term P;
+      the NEW way (reading it straight off the projected Hamiltonian) gives one number.
+      OLD (energy fit): P ranges -3.59 .. +3.76  (spread 2.18) -> not trustworthy
+      NEW (projection): P = +0.033  (a single determined value) -> trustworthy
+
+[PASS] 4. The biggest correction term is the inter-site repulsion V
+      Plain: of the correction terms, which is largest? If it is V (repulsion between
+      neighbouring coppers), the important physics lives BETWEEN sites, not on one site.
+      |V|/t=1.74, |X|/t=0.19, |P|/t=0.13, |J|/t=0.04  -> largest is V
+
+[PASS] 5. The doped carrier sits mostly on oxygen
+      Plain: when we add a hole (dope), does it go onto the copper or the oxygen?
+      Added-hole orbital: 57% oxygen.  Removed-hole orbital: 23% oxygen.
+      The doped carrier is oxygen-rich (this is the known Zhang-Rice physics).
+
+[PASS] 6. The bigger 4-copper chain agrees
+      Plain: repeat the doped-carrier check on a larger 4-copper cluster.
+      Added-hole orbital: 50% oxygen -> same oxygen-rich result as the small cluster.
+
+[PASS] 7. The adaptive basis reduces to the fixed basis at k=1
+      Plain: the simplest adaptive choice (one orbital per copper) must be exactly the
+      fixed one-band orbital, or the comparison is unfair.
+      They match to 1e-10: True.
+
+[PASS] 8. The per-site adaptive basis gives NO simplification on Cu2O7
+      Plain: does letting the local orbital adapt to charge actually buy a simpler model?
+      Retained local states d_loc = 4 in EVERY case (k=1,2,3 x all thresholds): True.
+      The oxygen-heavy on-site 2-hole states are essentially never occupied (max 0.0020 < 0.01).
+      Meaning: the adaptive per-site basis collapses to the fixed one -> no gain (MARGINAL).
+      Why: the oxygen physics is BETWEEN sites (see test 4), not on a single site -> the
+      natural unit is the plaquette, not the site. This is the main Phase-1 conclusion.
+
+==============================================================================
+SUMMARY: 8/8 tests passed.
+  [PASS] 1. The maths engine is correct
+  [PASS] 2. The effective model reproduces the exact energies
+  [PASS] 3. The beyond-Hubbard term values are now trustworthy
+  [PASS] 4. The biggest correction term is the inter-site repulsion V
+  [PASS] 5. The doped carrier sits mostly on oxygen
+  [PASS] 6. The bigger 4-copper chain agrees
+  [PASS] 7. The adaptive basis reduces to the fixed basis at k=1
+  [PASS] 8. The per-site adaptive basis gives NO simplification on Cu2O7
+==============================================================================

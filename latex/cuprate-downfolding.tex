@@ -1,0 +1,896 @@
+% =====================================================================
+%  Disciplined downfolding of the cuprate plaquette:
+%  identifiability, a conditioning gate, and a bounded negative result
+%
+%  Compiles with a standard TeX distribution (TeX Live / MiKTeX):
+%      pdflatex cuprate-downfolding
+%      pdflatex cuprate-downfolding      % (second pass for refs/links)
+%  All figures are drawn in TikZ / pgfplots (no external image files).
+%
+%  NOTE: author name and affiliation below are placeholders -- edit them.
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% --- palette (color-blind-safe-ish) ---
+\definecolor{cu}{HTML}{D85A30}      % copper  (orange)
+\definecolor{ox}{HTML}{1D9E75}      % oxygen  (teal)
+\definecolor{acc}{HTML}{534AB7}     % accent  (indigo)
+\definecolor{bad}{HTML}{C0392B}     % warning (red)
+\definecolor{mut}{HTML}{6b6b6b}     % muted
+
+\captionsetup{font=small,labelfont=bf}
+\sisetup{detect-weight=true}
+
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+\newcommand{\tref}{t_{\mathrm{ref}}}
+\newcommand{\Vknown}{\mathcal{V}_{\mathrm{known}}}
+\newcommand{\Vnovel}{\mathcal{V}_{\mathrm{novel}}}
+\newcommand{\dx}{d_{x^2-y^2}}
+
+\title{\bfseries Disciplined downfolding of the cuprate plaquette:\\
+identifiability, a conditioning gate, and a bounded negative result}
+\author{J.\ Chen\thanks{Placeholder author/affiliation -- edit before submission.}\\[2pt]
+\small Department of Physics, Washington University in St.\ Louis}
+\date{June 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Most large-scale theory of the cuprate superconductors rests on the one-band Hubbard
+model, and thus on the rarely-stated assumption that a single, charge-configuration-%
+independent effective orbital describes the material at every doping. We test that
+assumption by exact diagonalization of copper--oxygen clusters ($\mathrm{Cu_2O_7}$,
+$\mathrm{Cu_4O_{12}}$) and controlled downfolding to a one-band description, and we report
+three results, in increasing order of caveat. \textbf{(i)~Identifiability.} Effective
+beyond-Hubbard couplings obtained by \emph{matching the cluster spectrum} are ill-posed:
+across $39$ equally good fits the pair-hopping $P$ spans $[-2.9,+3.0]$ and is even
+sign-indeterminate, whereas a projection (canonical) downfolding returns a single
+determined value for every operator at any parameter point. \textbf{(ii)~A many-body conditioning gate.} The
+full-sector one-band downfold of the real plaquette is \emph{singular}---low-energy
+charge-transfer states are one-band-dark---so a valid one-band model exists only on a
+sub-manifold below a clean spectral gap, a condition detected cheaply by the smallest
+eigenvalue of the projected-state overlap matrix. \textbf{(iii)~A bounded negative.} On
+that conditioning-clean sub-manifold the effective model is spanned by the known
+extended-Hubbard\,/\,$t$--$J$ vocabulary ($t$ and $U\!\approx\!9\text{--}11\,t$ pinned); no
+novel or configuration-adaptive operator carries detectable weight. This is coherent across
+scales with the doped carrier being an oxygen-dominated Zhang--Rice object whose dominant
+beyond-Hubbard correction is the inter-site repulsion $V$. We frame (i)--(ii) as
+unconditional method-level cautions for the downfolding literature and (iii) as an
+explicitly bounded physical negative.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+The copper--oxygen plane of the cuprates involves copper $\dx$ and oxygen $2p$ orbitals
+strongly hybridized through the charge-transfer gap, a multi-orbital many-body problem too
+large to solve directly at relevant system sizes. For three decades the field has therefore
+worked with a drastic reduction: each copper site carries \emph{one} effective orbital that
+holds zero, one, or two holes---the one-band Hubbard (or $t$--$J$) model
+\cite{Anderson1987,ZhangRice1988}. Almost all controlled large-scale results on cuprate
+superconductivity, including the recent ground-state controversy
+\cite{QinPRX2020,XuScience2024}, are stated in this language.
+
+The reduction hides an assumption that is rarely made explicit:
+\begin{quote}
+\emph{there exists a single fixed effective orbital that works regardless of how many
+holes occupy the site---empty, singly, or doubly occupied use the same orbital.}
+\end{quote}
+If, instead, the optimal one-band orbital reorganizes with charge sector, then forcing a
+fixed orbital is wrong, and the cost surfaces as a proliferation of ``beyond-Hubbard''
+correction operators in the downfolded model. Several lines of work indeed report such
+terms---density-assisted hopping, correlated and pair hopping, occupation-dependent Wannier
+functions \cite{HybertsenSchluter1989,Hirsch2002,Schuler2013}. A natural and provocative
+program follows: treat those operators as the \emph{operator residue} of an inadequate fixed
+local Hilbert space, discover the minimal set, and build a solver structured around it.
+
+This paper reports the outcome of testing that program on small Cu--O clusters, and it is
+largely a \emph{methodological} and \emph{negative} result---which is the point. We find
+that the most striking apparent ``discoveries'' of beyond-Hubbard terms are
+\emph{identifiability artifacts} of how the couplings are extracted (Sec.~\ref{sec:ident}),
+that a valid one-band downfold of the real plaquette exists only on a restricted
+sub-manifold which must be checked for (Sec.~\ref{sec:cond}), and that on that sub-manifold
+the effective model is spanned by the already-known extended-Hubbard\,/\,$t$--$J$ vocabulary
+with no detectable novel operator (Sec.~\ref{sec:hunt}). The negative is coherent with
+textbook charge-transfer / Zhang--Rice physics, which we recover quantitatively
+(Sec.~\ref{sec:coherence}). We state all claims at their proper strength: the method-level
+results are unconditional, while the physical negative is explicitly bounded
+(Sec.~\ref{sec:discussion}).
+
+% =====================================================================
+\section{Models and methods}\label{sec:methods}
+% =====================================================================
+
+\paragraph{Clusters.}
+We use the three-band Emery model \cite{Emery1987} in the hole representation (vacuum
+$=$ filled $d^{10}p^6$) on two clusters, drawn in Fig.~\ref{fig:clusters}. $\mathrm{Cu_2O_7}$
+(two Cu, seven O, $18$ spin-orbitals) is the smallest cluster with a shared bridging oxygen;
+$\mathrm{Cu_4O_{12}}$ (the $2\times2$ plaquette: four Cu each fully coordinated, twelve O,
+$32$ spin-orbitals) is the smallest cluster on which four-site ring and plaquette operators
+can exist. The Hamiltonian is
+\begin{align}
+H =\;& \varepsilon_d\!\sum_{i\sigma}\! n^{d}_{i\sigma}
+     + \varepsilon_p\!\sum_{\ell\sigma}\! n^{p}_{\ell\sigma}
+     + t_{pd}\!\!\sum_{\langle i\ell\rangle\sigma}\!\! s_{i\ell}\big(d^\dagger_{i\sigma}p_{\ell\sigma}\!+\mathrm{h.c.}\big)
+     \nonumber\\
+   &+ t_{pp}\!\!\sum_{\langle \ell\ell'\rangle\sigma}\!\!\big(p^\dagger_{\ell\sigma}p_{\ell'\sigma}\!+\mathrm{h.c.}\big)
+     + U_d\!\sum_i n^{d}_{i\uparrow}n^{d}_{i\downarrow}
+     \nonumber\\
+   &+ U_p\!\sum_\ell n^{p}_{\ell\uparrow}n^{p}_{\ell\downarrow}
+     + V_{pd}\!\!\sum_{\langle i\ell\rangle}\! n^{d}_i n^{p}_\ell ,
+\label{eq:emery}
+\end{align}
+with charge-transfer energy $\Delta_{pd}=\varepsilon_p-\varepsilon_d$ and the
+$\dx$ lobe sign $s_{i\ell}=\pm1$. We diagonalize in fixed $(N,S_z)$ sectors by sparse
+Lanczos \cite{eigsh}; the $\mathrm{Cu_4O_{12}}$ doped sector ($N=5$, dimension
+$\num{201376}$) builds in seconds and converges in under one second on a workstation. Two
+parameter sets are used and are \emph{not} interchanged between phases
+(Table~\ref{tab:params}): a generic three-band set on $\mathrm{Cu_2O_7}$ and the
+Hybertsen--Schl\"uter (HS) set \cite{HybertsenSchluter1989} on $\mathrm{Cu_4O_{12}}$.
+
+The exact-diagonalization engine was cross-checked: an independent Jordan--Wigner
+construction reproduces every $\mathrm{Cu_2O_7}$ eigenvalue to $\le\!\num{2e-14}$, and the
+half-filled ($N{=}2$) ground state is a spin singlet ($\langle \bm S^2\rangle=0$ to
+machine precision) while $N=1,3$ are doublets ($\langle \bm S^2\rangle=0.75$), as required.
+
+\begin{table}[t]
+\centering
+\caption{Bare parameters (eV). The two sets are used on different clusters and are never
+mixed within a quantitative statement.}
+\label{tab:params}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+set / cluster & $\Delta_{pd}$ & $t_{pd}$ & $t_{pp}$ & $U_d$ & $U_p$ & $V_{pd}$ \\
+\midrule
+generic / $\mathrm{Cu_2O_7}$ & 3.0 & 1.0 & 0.3 & 8.0 & 4.0 & 0.5 \\
+HS / $\mathrm{Cu_4O_{12}}$   & 3.6 & 1.3 & 0.0 & 8.8 & 6.0 & 1.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Projection downfolding.}
+Given a target manifold of exact low-energy states $\{|\Psi_a\rangle\}_{a=1}^{M}$ in a
+charge sector and a one-band model space with projector $P$ (built from Cu-centered
+Zhang--Rice Wannier orbitals; see Sec.~\ref{sec:cond}), the canonical (des~Cloizeaux)
+effective Hamiltonian \cite{desCloizeaux1960} is the Hermitian operator on the model space
+that reproduces the exact target energies $\{E_a\}$,
+\begin{equation}
+\Heff=\sum_a E_a\,|\chi_a\rangle\langle\chi_a|,\quad
+|\chi_a\rangle=\sum_b (M^{-1/2})_{ba}\,P|\Psi_b\rangle,
+\label{eq:downfold}
+\end{equation}
+with $M_{ab}=\langle\Psi_a|P|\Psi_b\rangle$ the overlap of the \emph{projected} target
+states; the $|\chi_a\rangle$ are their L\"owdin (symmetric) orthonormalization, so the
+construction inverts $M^{1/2}$ and is controlled by $\min\mathrm{eig}(M)$
+(Sec.~\ref{sec:cond}). Crucially, Eq.~\eqref{eq:downfold} is a \emph{constructive}
+definition: each coupling is a matrix element of $\Heff$, not a fit parameter. Couplings are read off by Frobenius (Hilbert--Schmidt)
+projection of $\Heff$ onto a complete, symmetry-adapted ($C_{4v}\times$SU(2)) operator basis
+on the one-band Fock space; named operators are identified within that basis.
+
+\paragraph{Operator vocabularies and gates.}
+We partition the operator dictionary into a known extended-Hubbard\,/\,$t$--$J$ set
+$\Vknown=\{\,\mathrm{const},\varepsilon,t,t',U,V,V',J,J',X,P,P',X',\text{3-site}\,\}$ (fourteen classes;
+$X$ is the bond-charge term, not duplicated)
+and a candidate-novel set
+$\Vnovel=\{\,$ring exchange, plaquette pair-hopping, spin-conditioned hopping
+$(\bm S_i\!\cdot\!\bm S_j)c^\dagger c$, conditioned correlated hopping $\}$. A claimed
+discovery must clear three gates (Fig.~\ref{fig:pipeline}): \textbf{(G1)}
+identifiability---couplings are projection matrix elements, not spectral fits
+(Sec.~\ref{sec:ident}); \textbf{(G2)} a candidate
+operator must be \emph{linearly independent} of $\Vknown$ on the model space (so it cannot
+be a relabeling of a known term), and the named dictionary's representation residual
+$\|\Heff-P_{\mathrm{dict}}\Heff\|_F$ is reported; \textbf{(G3)} any survivor is checked
+against the prior-art vocabulary before the word ``novel'' is used. The decomposition is run
+on a conditioning-clean sub-manifold whose selection is itself gated by the smallest
+eigenvalue of $M$ (Sec.~\ref{sec:cond}).
+
+% ---------- FIG 1: clusters ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92,
+  cu/.style={circle,draw=white,line width=0.6pt,fill=cu,minimum size=7.5mm,inner sep=0,font=\scriptsize\bfseries,text=white},
+  ob/.style={circle,draw=white,line width=0.6pt,fill=ox,minimum size=5mm,inner sep=0,font=\tiny\bfseries,text=white},
+  ot/.style={circle,draw=ox,line width=0.9pt,fill=white,minimum size=4.6mm,inner sep=0,font=\tiny\bfseries,text=ox},
+  bond/.style={mut,line width=1.1pt}]
+
+% ---- Cu2O7 (left) ----
+\begin{scope}[xshift=0cm]
+  \node at (1.0,2.55) {\small\textbf{(a)} $\mathrm{Cu_2O_7}$};
+  \coordinate (A) at (0,0); \coordinate (B) at (2,0);
+  \foreach \s/\e in {A/{(-0.95,0)},A/{(0,0.95)},A/{(0,-0.95)},B/{(2.95,0)},B/{(2,0.95)},B/{(2,-0.95)}}
+     \draw[bond] (\s) -- \e;
+  \draw[bond] (A) -- (1,0); \draw[bond] (B) -- (1,0);
+  \node[ot] at (-0.95,0){O}; \node[ot] at (0,0.95){O}; \node[ot] at (0,-0.95){O};
+  \node[ot] at (2.95,0){O};  \node[ot] at (2,0.95){O};  \node[ot] at (2,-0.95){O};
+  \node[ob] at (1,0){O};
+  \node[cu] at (A){Cu}; \node[cu] at (B){Cu};
+\end{scope}
+
+% ---- Cu4O12 (right) ----
+\begin{scope}[xshift=5.2cm,yshift=-1cm]
+  \node at (1.0,3.55) {\small\textbf{(b)} $\mathrm{Cu_4O_{12}}$};
+  \coordinate (C0) at (0,0); \coordinate (C1) at (2,0);
+  \coordinate (C2) at (0,2); \coordinate (C3) at (2,2);
+  % bonds to bridging
+  \draw[bond] (C0)--(1,0); \draw[bond](C1)--(1,0);
+  \draw[bond] (C2)--(1,2); \draw[bond](C3)--(1,2);
+  \draw[bond] (C0)--(0,1); \draw[bond](C2)--(0,1);
+  \draw[bond] (C1)--(2,1); \draw[bond](C3)--(2,1);
+  % terminal bonds
+  \draw[bond] (C0)--(-0.9,0); \draw[bond](C0)--(0,-0.9);
+  \draw[bond] (C1)--(2.9,0);  \draw[bond](C1)--(2,-0.9);
+  \draw[bond] (C2)--(-0.9,2); \draw[bond](C2)--(0,2.9);
+  \draw[bond] (C3)--(2.9,2);  \draw[bond](C3)--(2,2.9);
+  % bridging O (shaded ring)
+  \node[ob] at (1,0){O}; \node[ob] at (1,2){O};
+  \node[ob] at (0,1){O}; \node[ob] at (2,1){O};
+  % terminal O
+  \foreach \p in {(-0.9,0),(0,-0.9),(2.9,0),(2,-0.9),(-0.9,2),(0,2.9),(2.9,2),(2,2.9)}
+     \node[ot] at \p {O};
+  \foreach \c in {C0,C1,C2,C3} \node[cu] at (\c){Cu};
+\end{scope}
+\end{tikzpicture}
+\caption{Cu--O clusters in the $\dx$/$2p_\sigma$ basis. Filled teal $=$ bridging oxygen
+(shared by two Cu); open teal $=$ terminal oxygen. (a) $\mathrm{Cu_2O_7}$: one bridge.
+(b) $\mathrm{Cu_4O_{12}}$: four bridges forming a closed Cu--O--Cu ring---the smallest
+cluster on which ring/plaquette operators can exist. The shared (bridge) oxygens are the
+locus of the per-site downfolding's central difficulty (Sec.~\ref{sec:discussion}).}
+\label{fig:clusters}
+\end{figure}
+
+% ---------- FIG 2: pipeline ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4.5mm and 7mm,>=Latex,
+  box/.style={draw=acc!70,line width=0.8pt,rounded corners=2pt,fill=acc!6,
+              align=center,font=\footnotesize,inner sep=3.5pt,text width=2.45cm},
+  gate/.style={draw=bad!75,line width=0.9pt,fill=bad!7,align=center,
+               font=\footnotesize,inner sep=3.5pt,text width=2.45cm},
+  term/.style={draw=ox!75,line width=0.9pt,fill=ox!9,align=center,
+               font=\footnotesize\bfseries,inner sep=3.5pt,text width=2.45cm},
+  ar/.style={->,acc!80,line width=0.8pt}]
+\node[box](ed){Exact diagonalization\\\scriptsize Cu$_2$O$_7$, Cu$_4$O$_{12}$};
+\node[gate,right=of ed](g1){\textbf{G1} identifiability\\\scriptsize projection, not spectral fit};
+\node[gate,right=of g1](g2){\textbf{G2} conditioning\\\scriptsize $\min\mathrm{eig}(M)>0$};
+\node[box,below=7mm of g2](dec){Frobenius decomp.\\\scriptsize complete dictionary};
+\node[gate,left=of dec](g3){\textbf{G2a/G3}\\\scriptsize independence + prior-art};
+\node[term,left=of g3](out){verdict\\\scriptsize known vs.\ novel};
+\draw[ar](ed)--(g1); \draw[ar](g1)--(g2); \draw[ar](g2)--(dec);
+\draw[ar](dec)--(g3); \draw[ar](g3)--(out);
+\node[font=\scriptsize\itshape,text=bad,below=1mm of g1,text width=2.4cm,align=center]
+   {fixes runaway $P$};
+\node[font=\scriptsize\itshape,text=bad,above=1mm of g2,text width=2.4cm,align=center]
+   {catches singular downfold};
+\end{tikzpicture}
+\caption{The gated pipeline. Each gate blocks a specific way of manufacturing a false
+positive: \textbf{G1} (Sec.~\ref{sec:ident}) replaces spectral fitting, whose pair-hopping is
+unidentifiable; \textbf{G2} (Sec.~\ref{sec:cond}) refuses an ill-posed (singular) downfold;
+\textbf{G2a/G3} reject relabelings of known operators and require a prior-art check.}
+\label{fig:pipeline}
+\end{figure}
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\subsection{Identifiability: beyond-Hubbard couplings are not determined by the spectrum}
+\label{sec:ident}
+% ---------------------------------------------------------------------
+A common route to an effective model fits a parametrized one-band Hamiltonian
+$H(\varepsilon,t,U,V,X,P)$ to a set of exact cluster eigenvalues by least squares. We
+replicate this on $\mathrm{Cu_2O_7}$, fitting the lowest four energies in each of $N=1,2,3$
+from $40$ random starts. \emph{$39$ of $40$ starts reach a near-perfect spectrum match}
+(cost $<10^{-6}$), yet the optimizers do not agree on the couplings. The single-particle and
+density terms are pinned (standard deviation $\approx0$ across all good fits), but the
+density-assisted hopping $X$ is barely determined and the pair-hopping $P$ is \emph{not
+determined at all}: it ranges over $[-2.94,+2.98]$ with standard deviation $1.53$ and is
+sign-indeterminate (Fig.~\ref{fig:ident}, Table~\ref{tab:ident}). Any single optimizer run
+would have reported a specific, dramatic $P$; it is an artifact of the starting point.
+
+The cause is structural, not numerical. On a two-site cluster $P$ connects
+high-energy doubly-occupied configurations that are projected out of the low-lying spectrum,
+so the matched eigenvalues barely constrain it---the inverse problem has a flat direction.
+The projection downfolding of Eq.~\eqref{eq:downfold} removes the pathology by construction:
+because each coupling is a matrix element rather than a fit parameter, every operator
+acquires a \emph{single} determined value. At the HS point the projected $\mathrm{Cu_2O_7}$
+pair-hopping is $P=+0.033\,$eV---small, and with no sign ambiguity. The lesson is unconditional
+and is the paper's centerpiece: \emph{effective beyond-Hubbard couplings must be extracted as
+matrix elements of a projected Hamiltonian, not by fitting the spectrum.}
+
+\begin{table}[t]
+\centering
+\caption{Spread of fitted couplings across the $39$ equally-good eigenvalue fits of
+$\mathrm{Cu_2O_7}$ (generic set). ``Pinned'' $=$ std $<10^{-2}$. The spectrum determines the
+single-particle and density terms but not $X$, $P$.}
+\label{tab:ident}
+\small
+\begin{tabular}{lcccl}
+\toprule
+coupling & min & max & std & verdict\\
+\midrule
+$\varepsilon$ & $-0.994$ & $-0.994$ & $0.000$ & pinned\\
+$t$           & $+0.200$ & $+0.200$ & $0.000$ & pinned\\
+$U$           & $+2.973$ & $+2.973$ & $0.000$ & pinned\\
+$V$           & $+0.035$ & $+0.035$ & $0.000$ & pinned\\
+$X$           & $+0.023$ & $+0.178$ & $0.073$ & barely\\
+$P$           & $\bm{-2.935}$ & $\bm{+2.981}$ & $\bm{1.532}$ & \textbf{unidentifiable}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------- FIG 3: identifiability ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=0.82cm]
+% axis from -3.5 to 3.5
+\def\xa{-3.4}\def\xb{3.4}
+\draw[mut,line width=0.7pt] (\xa,-0.4) -- (\xb,-0.4);
+\foreach \v in {-3,-2,-1,0,1,2,3}{
+  \draw[mut] (\v,-0.35) -- (\v,-0.45);
+  \node[font=\scriptsize,text=mut,below] at (\v,-0.45) {$\v$};
+}
+\node[font=\scriptsize,text=mut] at (0,-1.0) {fitted coupling value};
+% rows: y positions
+\def\rowP{4} \def\rowX{3.1} \def\rowV{2.4} \def\rowU{1.7} \def\rowt{1.0} \def\rowe{0.3}
+% helper macro: \band{ymin..}{xmin}{xmax}{label}
+% P (wide band)
+\fill[bad!20] (-2.935,\rowP-0.18) rectangle (2.981,\rowP+0.18);
+\draw[bad,line width=1.4pt] (-2.935,\rowP) -- (2.981,\rowP);
+\node[font=\scriptsize\bfseries,text=bad,left] at (\xa,\rowP) {$P$};
+\node[font=\scriptsize,text=bad,right] at (3.0,\rowP) {std $1.53$};
+% X (small band)
+\draw[ox,line width=2.6pt] (0.023,\rowX) -- (0.178,\rowX);
+\node[font=\scriptsize,text=ox,left] at (\xa,\rowX) {$X$};
+\node[font=\scriptsize,text=mut,right] at (3.0,\rowX) {barely};
+% V,U,t,eps pinned dots
+\foreach \v/\y/\lab in {0.035/\rowV/$V$, 2.973/\rowU/$U$, 0.200/\rowt/$t$, -0.994/\rowe/$\varepsilon$}{
+  \fill[acc] (\v,\y) circle (1.6pt);
+  \node[font=\scriptsize,text=acc,left] at (\xa,\y) {\lab};
+}
+\node[font=\scriptsize,text=mut,right] at (3.0,1.0) {pinned (std$\approx$0)};
+\end{tikzpicture}
+\caption{Eigenvalue fitting is ill-posed for the higher operators. Each row shows the range
+of a coupling across the $39$ equally-good fits of $\mathrm{Cu_2O_7}$ (Table~\ref{tab:ident}):
+$\varepsilon,t,U,V$ are pinned to a point, $X$ is barely determined, and the pair-hopping
+$P$ (red) spans almost the entire axis and is sign-indeterminate. Projection downfolding
+returns a single value for each (e.g.\ $P=+0.033\,$eV), eliminating the spread.}
+\label{fig:ident}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{A many-body conditioning gate for downfolding}\label{sec:cond}
+% ---------------------------------------------------------------------
+Building a one-band effective model on $\mathrm{Cu_4O_{12}}$ requires a one-band Wannier
+orbital per copper. We construct it as the Zhang--Rice orbital (the $\dx$ trial plus its
+$b_{1g}$ oxygen-ligand combination), L\"owdin-orthogonalized across the four sites; the
+single-particle overlap is well-conditioned (smallest eigenvalue $0.892$, no singularity),
+and the $k{=}1$ orbital coincides with the fixed one-band orbital to $10^{-10}$ by
+construction.
+
+That single-particle check is \emph{not}, however, what the downfolding stands on. To read
+off operators one must match a manifold of exact low-energy states---up to $\binom{8}{N}$ of
+them---onto the one-band sector, and Eq.~\eqref{eq:downfold} requires $M^{-1/2}$. Its
+validity is controlled by $\min\mathrm{eig}(M)$, the smallest eigenvalue of the
+\emph{many-body} projected-state overlap, an object independent of the single-particle
+orthogonalization. We find it \emph{singular} when the full low-energy sector is matched:
+several of the lowest exact states have \emph{zero} one-band weight---they are
+charge-transfer (CT) states the one-band space cannot represent
+(Fig.~\ref{fig:cond}). The naive ``project the whole low-energy sector and read the
+operators'' is therefore ill-posed; an unguarded analyst would extract operators from a
+divergent $M^{-1/2}$ and report numerical noise as physics.
+
+The resolution, and the reusable gate, is to retain only the conditioning-clean
+sub-manifold. The CT states sit \emph{above} a clean spectral gap (positions $61$--$69$ of
+$70$ at $N{=}4$; from position $32$ at $N{=}5$), so the well-retained low-energy block is
+contiguous and well-conditioned ($\min\mathrm{eig}(M)=0.985$ at $N{=}4$, $0.618$ at $N{=}5$;
+Fig.~\ref{fig:cond}a). This already yields a physical statement independent of any operator:
+\emph{a clean one-band effective Hamiltonian exists on the low-energy block but not on the
+full sector}---the one-band picture is incomplete for the spectrum, not merely an imperfect
+basis. We emphasize the selection axis: ``below the spectral gap'' and ``one-band-retained''
+are different criteria, and only the latter guarantees conditioning.
+
+% ---------- FIG 4: conditioning ----------
+\begin{figure}[t]
+\centering
+% (a) min-eig bar
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.3cm,height=4.2cm,
+  ybar,bar width=10pt,
+  ymin=0,ymax=1.05,
+  ylabel={$\min\mathrm{eig}(M)$},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={full4,full5,sub4,sub5},
+  xtick=data,
+  xticklabels={full $N4$,full $N5$,sub $N4$,sub $N5$},
+  xticklabel style={font=\scriptsize,rotate=20,anchor=east},
+  ytick={0,0.25,0.5,0.75,1.0},
+  yticklabel style={font=\scriptsize},
+  every axis plot/.append style={fill=acc!70,draw=acc},
+  title={\scriptsize\textbf{(a)} conditioning gate},
+  ]
+\addplot coordinates {(full4,0.002)(full5,0.002)(sub4,0.985)(sub5,0.618)};
+\draw[bad,dashed,line width=0.8pt] (axis cs:full4,0.05) -- (axis cs:sub5,0.05)
+  node[pos=0.12,above,font=\tiny,text=bad]{floor};
+\end{axis}
+\end{tikzpicture}\hfill
+% (b) level schematic
+\begin{tikzpicture}[y=0.42cm,x=1cm]
+\node[font=\scriptsize] at (0.9,7.2) {\textbf{(b)} spectrum};
+% one-band block
+\foreach \y in {0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.2}
+  \draw[acc,line width=1.1pt] (0,\y)--(1.8,\y);
+\node[acc,font=\scriptsize,align=center] at (0.9,-0.35)
+  {one-band block\\(retained)};
+% gap
+\draw[mut,decorate,decoration={brace,amplitude=4pt},line width=0.6pt]
+  (1.95,3.3)--(1.95,4.5) node[midway,right,font=\tiny,text=mut,xshift=2pt]{gap};
+% CT block
+\foreach \y in {4.6,5.0,5.4}
+  \draw[bad,line width=1.1pt,dashed] (0,\y)--(1.8,\y);
+\node[bad,font=\scriptsize,align=center] at (0.9,6.1)
+  {CT states\\(one-band-dark)};
+\draw[->,mut,line width=0.6pt] (-0.25,0.2)--(-0.25,6.0)
+  node[midway,left,font=\tiny,rotate=90,yshift=4pt]{energy};
+\end{tikzpicture}
+\caption{(a) The many-body overlap $M$ is singular ($\min\mathrm{eig}\approx0$) when the
+full low-energy sector is matched, but well-conditioned on the retained sub-manifold.
+(b) Why: low-energy charge-transfer states (red, dashed) carry zero one-band weight and sit
+above a clean spectral gap; matching them makes $M^{-1/2}$ diverge. The gate retains only the
+one-band block below the gap.}
+\label{fig:cond}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{The operator hunt: extended-Hubbard confirmed, no novel operator}
+\label{sec:hunt}
+% ---------------------------------------------------------------------
+On the conditioning-clean sub-manifold we decompose $\Heff$ of $\mathrm{Cu_4O_{12}}$
+(HS set, sectors $N=3,4,5$) onto the complete symmetry-adapted dictionary and measure the
+weight carried \emph{outside} $\Vknown$,
+\begin{equation}
+R_2 \;=\; \frac{\big\|\,\Heff - P_{\Vknown}\Heff\,\big\|_F}{\|\Heff\|_F}.
+\end{equation}
+We find $R_2 = 0.37\%,\,0.47\%,\,0.00\%$ for $N=3,4,5$: the known extended-Hubbard\,/\,$t$--$J$
+vocabulary essentially spans the effective Hamiltonian, and \emph{no candidate-novel operator
+carries detectable weight} (Fig.~\ref{fig:coherence}c). The verdict is the pre-registered
+null---``extended-Hubbard confirmed.''
+
+The result is properly bounded by what the sub-manifold can determine, and we do not inflate
+it. The full audited dictionary changes nothing: the newly added $P',X',\text{3-site}$ carry
+$\lesssim 0.02\,t$. The leading scales are robust: $t$ and an on-site
+$U\!\approx\!9\text{--}11\,t$ (cuprate-typical) come out stable across $N=3,4,5$ and across two
+sub-manifold sizes. The sub-leading couplings $V,V',J,X$ are only weakly determined---the
+identifiable rank is $12$ of $14$ on the sub-manifold ($11/14$ at $N{=}5$), and an unconverged
+choice of manifold size returns even unphysical values (a $16$-state block gives $U=-0.02$, the
+correct $61$-state block gives $U=+10.3$), the warning that a too-small manifold under-determines
+the model.
+
+A joint cross-sector fit settles the filling dependence cleanly. Fitting one \emph{shared}
+physical coupling set across $N=3,4,5$ with per-sector constant (chemical-potential) gauges
+reproduces all three sectors to a joint residual of $0.8\%$: a single, filling-\emph{independent}
+extended-Hubbard model fits every sector. The apparent per-sector drift of $V/t$ (from $-4.5$ to
+$-2.3$)---which would have been the configuration-adaptive headline---is therefore
+gauge/truncation, not physics. The founding configuration-adaptive hypothesis is thus
+\emph{positively disconfirmed} on these clusters, not merely unconfirmed.
+
+Finally, to remove any dependence on which operators we chose to name, we decompose $\Heff$ onto
+the \emph{complete} symmetry-adapted few-body basis, generated automatically by body order (every
+$S_z$-conserving fermion-string operator). The residual not captured by operators of body order
+$\le\!2$ is $R_2^{(\le2)}=0.30\%,\,0.41\%,\,0.00\%$ for $N=3,4,5$, while the independent rank
+($178$ of a $1378$--$1891$-dimensional symmetric-operator space) is far below saturation, so the
+test has teeth (it is not the trivial statement that the operators span the small manifold).
+The one-band $\Heff$ is, provably, a pure two-body (extended-Hubbard) operator: \emph{no
+three-site, ring, or plaquette term of any kind---named or not---carries weight}. This upgrades
+the null from ``none among a chosen list'' to ``none in the complete few-body vocabulary.''
+One finite-size caveat must be stated, however: independent four-body (ring/plaquette) operators
+exist on these one-band sectors \emph{only at half filling} ($N{=}4$; rank jumps $620\!\to\!940$),
+being identically zero at $N{=}3$ by particle count and collapsing into the $\le\!3$-body span at
+$N{=}5$. The ``no ring/plaquette'' statement is therefore \emph{directly} tested only at $N{=}4$;
+at $N{=}3,5$ it is vacuous (no independent four-body operator exists on the finite cluster to carry
+weight). The three-site ($\le\!3$-body) part of the claim holds at all fillings.
+
+% ---------------------------------------------------------------------
+\subsection{Coherence across scales}\label{sec:coherence}
+% ---------------------------------------------------------------------
+The negative is not an isolated null; it is coherent with the textbook charge-transfer
+picture, recovered quantitatively at every cluster (Fig.~\ref{fig:coherence}a,b). A clean,
+fit-free single-particle diagnostic---the oxygen weight of the optimal hole-addition (Dyson)
+orbital---shows the doped carrier becoming oxygen-dominated: on $\mathrm{Cu_2O_7}$ it rises
+from $0.23$ (adding toward half filling) to $0.57$ (doping past half filling), and on the
+full $\mathrm{Cu_4O_{12}}$ plaquette the added hole is $81\%$ oxygen (a finite-cluster value
+inflated by terminal oxygens; see Fig.~\ref{fig:coherence}) and delocalized uniformly over
+the four coppers by $C_{4v}$ symmetry. This is the Zhang--Rice / charge-transfer
+reorganization, and the dominant beyond-Hubbard correction it generates in the downfolded
+$\mathrm{Cu_2O_7}$ model is the \emph{inter-site} repulsion $V\!=\!1.74\,t$
+(Fig.~\ref{fig:coherence}b)---an inter-site object that no per-site basis rotation can absorb,
+explaining directly why a configuration-adaptive \emph{per-site} basis offered no compactness
+gain. The same physics appears as a known operator at every scale; nothing beyond it is
+needed.
+
+% ---------- FIG 5: coherence ----------
+\begin{figure}[t]
+\centering
+% (a) O-weight
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=4.2cm,ybar,bar width=10pt,
+  ymin=0,ymax=1.0,ylabel={doped-hole O weight},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={a,b,c},xtick=data,
+  xticklabels={Cu$_2$O$_7$ und.,Cu$_2$O$_7$ dop.,Cu$_4$O$_{12}$ dop.},
+  xticklabel style={font=\scriptsize,rotate=20,anchor=east},
+  yticklabel style={font=\scriptsize},
+  every axis plot/.append style={fill=ox!70,draw=ox},
+  title={\scriptsize\textbf{(a)} oxygen character}]
+\addplot coordinates {(a,0.23)(b,0.57)(c,0.81)};
+\end{axis}
+\end{tikzpicture}\hfill
+% (b) beyond-Hubbard couplings on Cu2O7
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.2cm,ybar,bar width=10pt,
+  ymin=0,ymax=2.0,ylabel={$|g|/t$ (beyond $U$)},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={V,X,P,J},xtick=data,
+  xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  every axis plot/.append style={fill=acc!70,draw=acc},
+  title={\scriptsize\textbf{(b)} Cu$_2$O$_7$ corrections}]
+\addplot coordinates {(V,1.74)(X,0.19)(P,0.13)(J,0.04)};
+\end{axis}
+\end{tikzpicture}\hfill
+% (c) R2
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.2cm,ybar,bar width=10pt,
+  ymin=0,ymax=1.0,ylabel={$R_2$ (\% outside $\mathcal{V}_{\mathrm{known}}$)},
+  ylabel style={font=\scriptsize},
+  symbolic x coords={n3,n4,n5},xtick=data,
+  xticklabels={$N3$,$N4$,$N5$},
+  xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  every axis plot/.append style={fill=bad!55,draw=bad},
+  title={\scriptsize\textbf{(c)} novelty weight}]
+\addplot coordinates {(n3,0.37)(n4,0.47)(n5,0.00)};
+\end{axis}
+\end{tikzpicture}
+\caption{The coherent negative across scales. (a) The doped carrier is oxygen-dominated at
+both clusters (Dyson-orbital oxygen weight); the $\mathrm{Cu_4O_{12}}$ value $0.81$ is a
+finite-cluster number---about two-thirds of that oxygen weight sits on terminal oxygens that
+are absent in the bulk. (b) The dominant beyond-Hubbard correction in the downfolded
+$\mathrm{Cu_2O_7}$ model is the \emph{inter-site} $V=1.74\,t$ (the large but ordinary on-site
+$U\approx15\,t$ is off-scale and omitted). (c) On $\mathrm{Cu_4O_{12}}$ the weight of $\Heff$
+outside the known vocabulary is $\le0.5\%$ in every sector: extended-Hubbard spans the
+effective model.}
+\label{fig:coherence}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Validity across the parameter plane}\label{sec:map}
+% ---------------------------------------------------------------------
+The single-point negative of Sec.~\ref{sec:hunt} generalizes to a region. Rebuilding the
+Zhang--Rice one-band space at each point, we sweep $\mathrm{Cu_4O_{12}}$ across
+$\Delta_{pd}\in[1,7]$ and $U_d\in[3,12]$ (the Zaanen--Sawatzky--Allen plane) and evaluate, at
+parent ($N{=}4$) and doped ($N{=}5$) filling, three validity measures: the operator residual
+$R_2$, the downfold conditioning $\min\mathrm{eig}(M)$, and the static one-band inadequacy
+$R_1$ (one minus the exact ground manifold's weight in the per-Cu Zhang--Rice space;
+Fig.~\ref{fig:failuremap}). Two notions agree across the entire plane: the effective model
+stays plain extended-Hubbard everywhere ($R_2\le0.77\%$ parent, $0.00\%$ doped;
+$\min\mathrm{eig}(M)\in[0.59,0.69]$, never ill-posed), and the static one-band orbital remains
+adequate ($R_1\le0.34<0.5$). The \emph{form} of the one-band model never breaks in the
+explored range; only the carrier's oxygen content drifts.
+
+The structure is itself informative, and one pre-registered prediction failed honestly. At
+half-filling $R_1\le0.06$ and is essentially $U_d$-independent---no Cu double occupancy to
+penalize---governed only by covalency $\Delta$. In the doped sector $R_1$ is governed by $U_d$:
+it \emph{rises} with $U_d$ (the doped Zhang--Rice doublon pulls onto oxygen as $d^2$ is
+penalized), opposite to the naive expectation, with a weaker, sign-changing $\Delta$
+dependence. The pre-registered ZSA-diagonal boundary at $U_d\approx\Delta$ \emph{does not
+exist}: $R_1$ varies smoothly and tracks $\Delta$ (parent) or $U_d$ (doped), not their ratio;
+we report this as a failed prediction rather than re-grid to manufacture a feature.
+
+The doped rise with $U_d$ is a genuine feature, not an artifact of the (U-independent) Zhang--Rice
+orbital. We checked this directly by rebuilding the projector from a \emph{U-dependent} local orbital---
+the Dyson orbital of the local $\mathrm{CuO_4}$ many-body problem, which is construction-independent and
+becomes oxygen-richer as $U_d$ grows (its oxygen weight rises $0.30\!\to\!0.66$ over $U_d=3\!\to\!12$).
+The rise \emph{survives}: doped $R_1$ with the U-adapted orbital tracks and slightly exceeds the static
+result ($0.08\!\to\!0.57$ vs $0.03\!\to\!0.31$). That it does not improve is itself diagnostic---the
+adapting orbital pulls weight onto the wrong, \emph{on-site} oxygens, whereas the doped carrier's
+reorganization is \emph{inter-site} (the shared-bridge-oxygen physics of Sec.~\ref{sec:discussion} and the
+dominant inter-site $V$ of Sec.~\ref{sec:coherence}), which no per-Cu orbital can absorb. So the
+counter-ZSA $U_d$ dependence is a real, mechanistically coherent property of the doped one-band downfold,
+not an artifact of the per-Cu (local) orbital. (What is ruled out is that any \emph{local} orbital,
+static or $U$-adapted, accounts for it; whether a fully non-local one-band Wannier with inter-site tails
+could absorb it is untested---the same boundary as the projector check of Sec.~\ref{sec:tpp}.)
+
+This is a static, single-cluster validity statement, and it points at the natural follow-up
+while bounding how far it can be pushed. Within the cuprates' own positive-$\Delta$
+charge-transfer regime the one-band form never becomes inadequate, and the doped trend is
+\emph{mild}: at the physical $U_d$ the doped $R_1$ is nearly flat ($\approx0.20$ across
+$\Delta\in[1,7]$), so a naive extrapolation of these curves crosses the inadequacy threshold only
+at unphysically large negative \emph{bare} $\Delta$. Genuine failure ($R_1\to1$) is expected only
+in the self-doped ligand-hole regime of the nickelates (perovskite RNiO$_3$, \emph{effective}
+$\Delta\!\approx\!-1$~eV)---but the model's bare $\Delta$ is not the spectroscopic effective
+$\Delta$, and a single-orbital cluster cannot reach that regime honestly: driving the bare oxygen
+level below copper merely places the hole on oxygen by construction, a tautology rather than an
+emergent breakdown. The proper test is therefore not an extrapolation but a direct multi-orbital
+computation---a two-$e_g$ Hund nickelate cluster (with O--O hopping) analyzed through the same
+calibrated gates---which we leave to future work and frame as \emph{compute, do not extrapolate}:
+a marginal or null outcome there would itself be informative.
+
+% ---------- FIG 6: failure / validity map ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=5.4cm,
+  xlabel={charge-transfer energy $\Delta_{pd}$ (eV)},
+  ylabel={one-band inadequacy $R_1$},
+  xlabel style={font=\small},ylabel style={font=\small},
+  xmin=-1.7,xmax=7.4,ymin=0,ymax=1.0,
+  xtick={-1,0,1,2,3,4,5,6,7},ytick={0,0.25,0.5,0.75,1.0},
+  tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,at={(0.98,0.55)},anchor=east,draw=none,
+                fill=white,fill opacity=0.85},
+  legend cell align=left,axis on top]
+\addplot[acc,mark=*,mark size=1pt,line width=1pt] coordinates
+ {(1,0.055)(1.5,0.042)(2,0.033)(2.5,0.025)(3,0.019)(3.6,0.014)(4,0.012)(4.5,0.009)(5,0.007)(6,0.005)(7,0.003)};
+\addlegendentry{parent, $U_d{=}8.8$}
+\addplot[ox,mark=*,mark size=1pt,line width=1pt] coordinates
+ {(1,0.096)(1.5,0.079)(2,0.064)(2.5,0.052)(3,0.042)(3.6,0.033)(4,0.028)(4.5,0.022)(5,0.018)(6,0.012)(7,0.008)};
+\addlegendentry{doped, $U_d{=}3$}
+\addplot[cu,mark=*,mark size=1pt,line width=1pt] coordinates
+ {(1,0.204)(1.5,0.204)(2,0.205)(2.5,0.208)(3,0.211)(3.6,0.213)(4,0.213)(4.5,0.212)(5,0.208)(6,0.194)(7,0.168)};
+\addlegendentry{doped, $U_d{=}8.8$}
+\addplot[bad!80,mark=*,mark size=1pt,line width=1pt] coordinates
+ {(1,0.251)(1.5,0.259)(2,0.27)(2.5,0.283)(3,0.296)(3.6,0.312)(4,0.32)(4.5,0.33)(5,0.336)(6,0.34)(7,0.327)};
+\addlegendentry{doped, $U_d{=}12$}
+\draw[bad,dashed,line width=0.8pt] (axis cs:-1.7,0.5) -- (axis cs:7.4,0.5);
+\node[font=\scriptsize,text=bad,anchor=south east] at (axis cs:7.3,0.5) {one-band inadequate};
+\fill[bad!12] (axis cs:-1.7,0) rectangle (axis cs:0,1.0);
+\node[font=\scriptsize\itshape,text=bad,rotate=90] at (axis cs:-0.85,0.5) {nickelate};
+\end{axis}
+\end{tikzpicture}
+\caption{One-band validity across the parameter plane. Static one-band inadequacy $R_1$ for
+$\mathrm{Cu_4O_{12}}$, swept over the ZSA plane (representative $U_d$ cuts shown; points are
+measured). Throughout the cuprate charge-transfer regime $R_1\le0.34$, well below the
+inadequacy threshold (dashed), while $R_2\le0.8\%$ and $\min\mathrm{eig}(M)\in[0.59,0.69]$
+everywhere---the one-band \emph{form} never breaks; only oxygen content drifts. Parent is
+excellent and nearly $U_d$-independent; the doped carrier degrades with $U_d$. The doped
+curves are mild and nearly flat at the physical $U_d$. The negative-$\Delta$ nickelate regime
+(shaded) is where genuine inadequacy ($R_1\to1$) would live, but it is a regime to \emph{compute}
+directly (multi-orbital, calibrated gates), not to reach by extrapolating these bare-$\Delta$
+curves---and not via a single-orbital model, in which negative bare $\Delta$ trivially places the
+hole on oxygen.}
+\label{fig:failuremap}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Robustness to oxygen--oxygen hopping}\label{sec:tpp}
+% ---------------------------------------------------------------------
+The $\mathrm{Cu_4O_{12}}$ analysis above sets $t_{pp}=0$ (Table~\ref{tab:params}), a common
+idealization. Because $t_{pp}$ is a genuine Emery term [Eq.~\eqref{eq:emery}] and a plausible
+source of the very 3-site/ring operators hunted in Sec.~\ref{sec:hunt}, we restore it to the
+Hybertsen--Schl\"uter value $t_{pp}=0.65$~eV \cite{HybertsenSchluter1989} and repeat the
+analysis. Two effects appear, and they cut in opposite directions.
+
+\emph{The two-body class is robust.} The complete-basis residual does not rise: $R_2^{(\le2)}$
+is $0.00\%$ (doped) and $\le0.41\%$ (parent) at $t_{pp}=0$ and $0.65$~eV alike---turning on O--O
+hopping generates no beyond-extended-Hubbard operator. The \emph{named} fourteen-operator subset,
+however, is no longer exhaustive: the unnamed two-body residual reaches named-$R_2=3.07\%$ at
+$N{=}5$, i.e.\ $t_{pp}$ activates a two-body operator outside our list. The operator \emph{class}
+survives; the named dictionary at $t_{pp}\neq0$ does not.
+
+\emph{But one-band adequacy erodes.} The conditioning-clean retained manifold collapses (most
+sharply at the parent, $61\!\to\!25$ states; $32\!\to\!24$ doped) and $\min\mathrm{eig}(M)$ falls
+to $\approx0.5$, the floor of the conditioning gate; the two-body basis then spans $\sim\!30\%$ of
+the symmetric-operator space on the retained block, up from $9\%$, so the surviving
+$R_2^{(\le2)}=0$ is the span of a smaller, \emph{less stringent} target---a bound, not a
+tightening. This is not a stale-projector artifact: rebuilding the Zhang--Rice orbital
+\emph{consistently}, with $t_{pp}$ inside the local block, reproduces the fixed-projector numbers
+to every digit, so the collapse is physical for any \emph{per-Cu} orbital (a fully non-local
+Wannier is untested). The validity map of Sec.~\ref{sec:map} is therefore a $t_{pp}=0$ statement:
+the one-band \emph{form} (no beyond-two-body operator) is $t_{pp}$-robust, but one-band
+\emph{adequacy} degrades at physical $t_{pp}$.
+
+% ---------------------------------------------------------------------
+\subsection{Stress-testing the null: an injected beyond-Hubbard source}\label{sec:breathing}
+% ---------------------------------------------------------------------
+The sharpest objection to a null operator hunt is that the downfolded model never contained
+beyond-Hubbard physics to begin with: the Emery Hamiltonian has no operator above two-body, so
+finding none below could be tautological. We therefore inject one by construction and ask whether it
+survives downfolding. To each copper we add an expanded orbital $d'$ at energy $\omega_0$ above
+$\dx$, coupled to $\dx$ \emph{only} through an on-site pair conversion
+$d^2\!\leftrightarrow\!d'^{\,2}$ (amplitude $g$) with a reduced expanded repulsion
+$U_{d'd'}=U_d-\Delta U$. This is the Hirsch dynamic-Hubbard mechanism \cite{Hirsch2002}: orbital
+relaxation on double occupancy makes the on-site repulsion occupation-dependent, $U\!\to\!U(n)$---a
+genuine three-body operator. A single dimensionless knob $\lambda\in[0,1]$ scales the relaxation
+($\Delta U=3\lambda$, $g=1.5\lambda$~eV; $\omega_0=2.5$~eV, robustness band $1.5$--$4.0$); at
+$\lambda=0$ the channel decouples and the model is identical to Emery $\mathrm{Cu_4O_{12}}$
+(ground-state energy reproduced to $5\times10^{-14}$). We downfold onto the \emph{same} Zhang--Rice
+one-band space ($d'$ is integrated out) and measure the residual against the complete set of
+$\le\!2$-body one-band operators, $R_2(\!\le\!2)$, as a function of $\lambda$.
+
+The injected three-body source is absorbed, not transmitted. Across the whole sweep---every
+$\lambda$ and every $\omega_0$, including the resonance $2\omega_0=\Delta U$ where the channel is
+maximally active---$R_2(\!\le\!2)$ does not move: $0.00\%$ at $N{=}5$ and $0.41\%$ at $N{=}4$,
+non-vacuous and far below any threshold, with the $\le\!3$-body residual at the $10^{-12}$ level. The
+relaxation \emph{is} active (the ground-state energy falls with $\lambda$, most at resonance), yet
+its entire one-band footprint is a $\sim\!0.5\%$ decrease of the effective $U$. The reason is
+structural: the one-band doublon is the Zhang--Rice singlet, whose energy the relaxation shifts by a
+nearly uniform amount---a renormalized constant and a sliver of $U$, carrying no
+occupation-\emph{dependent} structure through the projection---and the charge-transfer ground state
+keeps the doped hole on oxygen, starving the on-copper channel in the first place. The negative thus
+survives its strongest test: a beyond-Hubbard operator placed in the high-energy model by hand
+reappears in the low-energy model only as a renormalized Hubbard $U$. As with the validity map, the
+breathing would matter where copper double occupancy is large---small-$\Delta$, Mott-Hubbard
+hosts---not in the charge-transfer cuprates.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================
+
+\paragraph{What the result is, precisely.}
+We state the claim at exactly its strength. \emph{No novel operator has detectable weight in
+what the conditioning-clean low-energy sub-manifold of these clusters can determine; $t$ and
+$U\!\approx\!9\text{--}11\,t$ are pinned; finer couplings are weakly determinable.} This is
+\emph{not} ``no novel operator exists,'' and it is \emph{not} ``inconclusive''---it is a
+real, caveated negative. The identifiability (Sec.~\ref{sec:ident}) and conditioning
+(Sec.~\ref{sec:cond}) results are method-level and unconditional; the physical negative
+(Secs.~\ref{sec:hunt}--\ref{sec:coherence}) is bounded. It is, however, robust to an explicit
+beyond-Hubbard source: a dynamic-Hubbard breathing channel added to the cluster by hand downfolds to
+a renormalized $U$ rather than a new operator (Sec.~\ref{sec:breathing}), which rules out the
+tautology that the hunt could only fail because nothing was there to find.
+
+\paragraph{Weakened-null caveat.}
+The trustworthy sub-manifold is smaller than the full sector and its identifiable rank is
+$12/14$ ($11/14$ at $N{=}5$), so operators that act mainly \emph{outside} the low-energy block,
+or that live in the undetermined directions, are invisible to this calculation. Moreover $R_2$ is normalized
+by $\|\Heff\|_F$, which is dominated by $U\!\approx\!10\,t$; it therefore measures novel weight
+\emph{relative to the leading scale}, and a sub-leading novel operator (magnitude $\sim V$ or
+$J$) would itself register only as a small $R_2$. A clean null here thus bounds novelty at the
+leading scale but cannot rule out sub-leading new terms; doing so requires a larger,
+better-conditioned cluster---and, given that the one-band space is itself incomplete for the
+spectrum (Sec.~\ref{sec:cond}), plausibly a multi-band rather than one-band target.
+
+\paragraph{The multi-band frontier is beyond four-site exact diagonalization.}
+The natural sequel---does the minimal multi-band model (two bands, or the charge-transfer states the
+one-band picture deletes) require a beyond-Hubbard \emph{inter-band} operator?---we find is not
+answerable \emph{with teeth} on these clusters, for a reason worth stating because it recurs. Our
+complete-basis null relies on non-vacuity: the retained manifold must be large enough that the
+$\le\!2$-body operator space does not trivially span it, i.e.\ $k(k{+}1)/2$ must exceed the dictionary
+size. For the multi-band $\le\!2$-body dictionary on the doubled ($16$-mode) space that requires
+$k\gtrsim107$ retained states; the two-band (Zhang--Rice $+$ charge-transfer) manifold on
+$\mathrm{Cu_4O_{12}}$ measures $k=64$, so the complete-basis test is vacuous, and a faithful two-$e_g$
+nickelate plaquette is infeasible by exact diagonalization in the first place. Both routes hit the same
+finite-cluster wall: a multi-band \emph{operator-content} verdict needs larger low-energy manifolds than
+four-site clusters provide, i.e.\ density-matrix renormalization / embedding methods or
+exact diagonalization on larger clusters. The identifiability and conditioning gates of this work
+transfer directly to that setting; the verdict itself awaits it.
+
+\paragraph{A nickelate contrast: $d^8$ is inherently two-band.}
+That the operator-content frontier lives specifically in the nickelates is made concrete by a
+cheap, fit-free check that needs neither the operator arm nor a large manifold. On a two-$e_g$
+Hund--Kanamori Ni--O bond cluster---validated against the atomic $d^8$ limit (an $S{=}1$ triplet
+ground state at $U-3J$)---the one-band ($\dx$-only) inadequacy is $R_1=1.00$ at every filling: the
+$d^8$ carrier has \emph{zero} one-band weight. The reason is structural and textbook---$d^8$ carries
+two $e_g$ holes per Ni, Hund-locked into an $S{=}1$ moment with both $e_g$ half-filled, so the
+$d_{z^2}$ band is occupied by construction and a single-orbital model cannot represent the moment at
+all. This is the structural opposite of the cuprate $d^9$ case, where one band is adequate
+($R_1\le0.34$ across the entire plane, Fig.~\ref{fig:failuremap}). The contrast is descriptive and
+deliberately modest---a $d$-only bond cluster, an $e_g$-\emph{adequacy} verdict, \emph{not} the
+operator-content verdict that remains the larger-method frontier above---but it locates that
+frontier sharply: the multi-band operator question is forced in the nickelates by Hund's rule,
+exactly where the single-orbital cuprate map said one band ceases to suffice.
+
+\paragraph{Probing the deleted states directly.}
+The conditioning gate does more than protect the downfold: it isolates the low-energy
+charge-transfer states the one-band model structurally deletes. As a completeness check we asked
+whether \emph{those} states carry the physics the projection discards. Splitting the
+$\mathrm{Cu_4O_{12}}$ low-energy manifold into one-band-retained (projection $>0.5$) and
+one-band-dark (projection $<0.1$) states and comparing pairing, charge, and spin correlations, a
+naive lumped $d$-wave pair correlator is indeed larger in the dark states (doped sector: $2.4$ vs
+$1.4$). But that excess is \emph{entirely the diagonal pair density}---charge-transfer states simply
+carry more on-site hole-pair density; the off-diagonal pair \emph{coherence}, the actual pairing
+measure, is $\approx 0$ in both groups (and slightly negative in the dark states), and the small
+off-diagonal weight that does appear is $s$-wave, not $d$-wave. The only robust difference is that the
+dark states are oxygen-rich and more antiferromagnetic (nearest-neighbour spin correlation $-0.15$ vs
+$\approx 0$)---ordinary charge-transfer character, not a superconducting signal. So the states the
+one-band picture discards carry no hidden $d$-wave pairing or charge-order coherence at the static,
+finite-cluster level. This is itself bounded---the off-diagonal coherence is $\approx 0$ in the
+retained states as well, since four coppers cannot host pairing off-diagonal long-range order, and the
+probe is static, leaving any \emph{dynamical} role of these states untested---but within that reach it
+strengthens the negative: we looked precisely where the one-band model is blind and found only the
+expected charge-transfer character, not deleted low-energy order.
+
+\paragraph{The shared oxygen.}
+A structural reading ties the phases together. In the CuO$_2$ plane every oxygen bridges two
+coppers, and the doped (Zhang--Rice) hole lives on those shared oxygens. A per-site local
+Hilbert space therefore cannot cleanly own its oxygen, which is (i) why a configuration-%
+adaptive per-site basis buys nothing---the relevant reorganization is inter-site---and (ii)
+why the dominant correction is the inter-site $V$. The difficulty is not a finite-size
+artifact: the fraction of shared oxygens $\to 1$ in the bulk. This is the genuine,
+long-known crux of cuprate effective-model theory \cite{ZhangRice1988}, recovered here from
+the downfolding-compactness angle.
+
+\paragraph{Relation to prior work.}
+We do not contradict the three-band$\to$one-band downfoldings of Hybertsen--Schl\"uter and
+Jefferson--Eskes--Feiner \cite{HybertsenSchluter1989,JSW1992}; we add the identifiability
+discipline (G1) and the conditioning gate (G2) that determine when their products are
+well-posed. Our oxygen-character and singlet results reproduce Zaanen--Sawatzky--Allen and
+Zhang--Rice physics \cite{ZSA1985,ZhangRice1988}. The atomic radial-relaxation mechanism of
+the Hirsch dynamic-Hubbard model \cite{Hirsch2002}---where the $3d$ orbital itself breathes on
+double occupancy---is the natural home of a genuinely configuration-adaptive term, and Hirsch
+derives precisely such a correlated-hopping effective interaction from it. That degree of
+freedom, however, lies \emph{beyond} the Emery model we downfold, which fixes the Cu $d$ and
+O $p$ orbitals; our negative therefore does not constrain it. Testing it requires enriching the
+source with a breathing orbital and is left to future work---though we note it would largely
+re-examine Hirsch's established mechanism rather than seek a new one.
+
+\paragraph{A methodological caution for the field.}
+The practical message is for anyone reporting ``newly downfolded'' beyond-Hubbard terms:
+couplings determined by matching a spectrum can be unidentifiable (the spectrum simply does
+not constrain them), and one-band downfolds of charge-transfer systems can be singular at the
+many-body level even when the single-particle orbitals are clean. Both failure modes are
+silent---they return a confident number---and both are caught by cheap, pre-registrable gates.
+The strongest form of the discipline is to \emph{calibrate before claiming}: validate the
+extraction on a known null and on a synthetically injected known positive, so a null is
+demonstrably the absence of a signal rather than the blindness of the method.
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+Testing whether the cuprate one-band picture hides a charge-configuration-adaptive
+effective orbital, we reached a gated negative: on small Cu--O clusters the disciplined
+downfolded model needs no operator beyond the known extended-Hubbard\,/\,$t$--$J$ vocabulary,
+the apparent ``new'' terms of spectral fitting are identifiability artifacts, and a valid
+one-band downfold of the real plaquette exists only on a conditioning-clean sub-manifold. The
+contribution is the method---reusable gates that, in this study alone, prevented five
+distinct false positives (a runaway pair-hopping, an over-read ligand ``Zhang--Rice'' weight, a
+singular downfold, an artifactual doping dependence, and a pairing-density red herring in the
+deleted states)---and a coherent, explicitly bounded negative. The original program's
+discovered-operator premise is not supported by this evidence; what stands is a defensible
+statement about \emph{how} to do correlated-electron downfolding without fooling oneself, and
+about what the cuprate plaquette's low-energy model actually is.
+
+\paragraph{Data and reproducibility.}
+Every number derives from a recorded run (one immutable folder per computation) and a
+self-contained exact-diagonalization package; the parameter sets are those of
+Table~\ref{tab:params}; all couplings are matrix elements of Eq.~\eqref{eq:downfold}.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{Anderson1987} P.~W.~Anderson, Science \textbf{235}, 1196 (1987).
+\bibitem{ZhangRice1988} F.~C.~Zhang and T.~M.~Rice, Phys.\ Rev.\ B \textbf{37}, 3759 (1988).
+\bibitem{QinPRX2020} M.~Qin \emph{et al.}, Phys.\ Rev.\ X \textbf{10}, 031016 (2020).
+\bibitem{XuScience2024} H.~Xu \emph{et al.}, Science \textbf{384}, eadh7691 (2024).
+\bibitem{HybertsenSchluter1989} M.~S.~Hybertsen, M.~Schl\"uter, and N.~E.~Christensen,
+   Phys.\ Rev.\ B \textbf{39}, 9028 (1989).
+\bibitem{Hirsch2002} J.~E.~Hirsch, Phys.\ Rev.\ B \textbf{65}, 184502 (2002).
+\bibitem{Schuler2013} M.~Sch\"uler \emph{et al.}, Phys.\ Rev.\ Lett.\ \textbf{111}, 036601 (2013).
+\bibitem{Emery1987} V.~J.~Emery, Phys.\ Rev.\ Lett.\ \textbf{58}, 2794 (1987).
+\bibitem{desCloizeaux1960} J.~des~Cloizeaux, Nucl.\ Phys.\ \textbf{20}, 321 (1960).
+\bibitem{ZSA1985} J.~Zaanen, G.~A.~Sawatzky, and J.~W.~Allen,
+   Phys.\ Rev.\ Lett.\ \textbf{55}, 418 (1985).
+\bibitem{JSW1992} J.~H.~Jefferson, H.~Eskes, and L.~F.~Feiner,
+   Phys.\ Rev.\ B \textbf{45}, 7959 (1992).
+\bibitem{eigsh} R.~B.~Lehoucq, D.~C.~Sorensen, and C.~Yang,
+   \emph{ARPACK Users' Guide} (SIAM, 1998).
+\end{thebibliography}
+
+\end{document}

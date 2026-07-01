@@ -1,0 +1,30 @@
+================================================================
+(0) CALIBRATION CHECKS
+================================================================
+CuO4: E(1 hole)=-1.0000  E(2 hole)=1.2997
+CuO4 2-hole ground <S^2> = -0.0000   (ZRS => ~0 singlet)  PASS
+Cu-O-Cu N_h=1: Emery vs dense match = True
+Cu-O-Cu N_h=2: Emery vs dense match = True
+Cu-O-Cu N_h=3: Emery vs dense match = True
+
+================================================================
+(1) Cu2O7 PARENT CHECK
+================================================================
+Cu2O7 parent (N_h=2) E0=-1.9589  <S_L.S_R>=-0.4838  (AF => <0)  PASS
+
+================================================================
+(2) FIXED ONE-BAND FIT:  Cu-O-Cu  vs  Cu2O7
+================================================================
+Cu-O-Cu: RMSE  tU=0.2158  tUV=0.0311  full=0.0085 |  t=0.279 U=4.816 V=0.896 X=-0.037 P=-0.029
+Cu2O7 : RMSE  tU=0.0397  tUV=0.0235  full=0.0001 |  t=0.201 U=3.366 V=0.134 X=+0.026 P=+0.033
+
+================================================================
+(3) A_orb on CuO4 (Dyson orbital of 1st vs 2nd hole, over d + 4 O)
+================================================================
+  Delta=  1.0:  L-wt 1st hole=0.379  2nd hole=0.700  A_orb=0.104
+  Delta=  2.0:  L-wt 1st hole=0.276  2nd hole=0.657  A_orb=0.146
+  Delta=  3.0:  L-wt 1st hole=0.200  2nd hole=0.612  A_orb=0.177
+  Delta=  4.0:  L-wt 1st hole=1.000  2nd hole=0.329  A_orb=0.986
+  Delta=  6.0:  L-wt 1st hole=1.000  2nd hole=0.177  A_orb=0.938
+  Delta= 20.0:  L-wt 1st hole=0.010  2nd hole=0.022  A_orb=0.002
+

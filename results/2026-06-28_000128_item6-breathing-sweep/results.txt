@@ -1,0 +1,27 @@
+ITEM 6 — breathing/Hirsch-enriched downfold; R2(<=2-body) vs lambda
+==========================================================================
+N=5 omega0=2.5 lam=0.00: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6743
+N=5 omega0=2.5 lam=0.25: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6764
+N=5 omega0=2.5 lam=0.50: retained=32 min-eig=0.620  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.54  E0=-2.6834
+N=5 omega0=2.5 lam=0.75: retained=32 min-eig=0.623  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.53  E0=-2.6964
+N=5 omega0=2.5 lam=1.00: retained=32 min-eig=0.627  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.52  E0=-2.7170
+N=5 omega0=1.5 lam=0.00: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6743
+N=5 omega0=1.5 lam=0.25: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6769
+N=5 omega0=1.5 lam=0.50: retained=32 min-eig=0.620  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.54  E0=-2.6854
+N=5 omega0=1.5 lam=0.75: retained=32 min-eig=0.624  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.53  E0=-2.7018
+N=5 omega0=1.5 lam=1.00: retained=32 min-eig=0.629  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.52  E0=-2.7285
+N=5 omega0=4.0 lam=0.00: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6743
+N=5 omega0=4.0 lam=0.25: retained=32 min-eig=0.618  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6760
+N=5 omega0=4.0 lam=0.50: retained=32 min-eig=0.619  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.55  E0=-2.6815
+N=5 omega0=4.0 lam=0.75: retained=32 min-eig=0.622  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.54  E0=-2.6914
+N=5 omega0=4.0 lam=1.00: retained=32 min-eig=0.625  R2(<=2)= 0.00% R2(<=3)= 0.00%  U/t=+6.53  E0=-2.7068
+
+N=4 omega0=2.5 lam=0.00: retained=57 min-eig=0.624  R2(<=2)= 0.35% R2(<=3)= 0.00%  U/t=+10.31  E0=-5.1994  <-- NOT CAPTURED (raise buffer)
+N=4 omega0=2.5 lam=0.25: retained=61 min-eig=0.619  R2(<=2)= 0.41% R2(<=3)= 0.01%  U/t=+10.27  E0=-5.1995
+N=4 omega0=2.5 lam=0.50: retained=61 min-eig=0.622  R2(<=2)= 0.41% R2(<=3)= 0.01%  U/t=+10.25  E0=-5.1998
+N=4 omega0=2.5 lam=0.75: retained=61 min-eig=0.626  R2(<=2)= 0.41% R2(<=3)= 0.01%  U/t=+10.22  E0=-5.2003
+N=4 omega0=2.5 lam=1.00: retained=61 min-eig=0.633  R2(<=2)= 0.41% R2(<=3)= 0.01%  U/t=+10.16  E0=-5.2010
+
+lambda=0 ANCHOR (must reproduce Emery):
+  enriched E0(N=5,lam=0)=-2.674304  vs  Emery E0=-2.674304  diff=5.24e-14
+  R2(<=2): N=5=0.00% (Phase-2 ~0.00), N=4=0.35% (Phase-2 ~0.41); retained(N=5)=32 (~32)

@@ -1,0 +1,57 @@
+ADVERSARIAL ATTACK -- reproducible probe outputs (env: ds100quarto, numpy 2.4.5 / scipy 1.17.1)
+Generated 2026-06-27.
+
+### test suite status (mirrors tests/test_fermion.py top-level import) ###
+--- test_fermion.py top import: from cuo_downfold import fermion, model ---
+ImportError : cannot import name 'model' from 'cuo_downfold' (D:\Software\My Drive\Ran's Lab\projects\research-agents\Hubbard-model-hamiltonian\src\cuo_downfold\__init__.py)
+--- attributes test_fermion.py needs ---
+  fermion.fixed_n_states: False
+  fermion.restrict: False
+  fermion.creation: True
+  fermion.annihilation: True
+  fermion.number: True
+  cuo_downfold.model module exists: False
+  cuo_downfold.models package exists: True
+--- is fermion.py imported anywhere in the pipeline? ---
+
+### physics probes: (1) ED cross-check  (2) S^2/ZRS  (3) fit-free hole distribution  (4) t_pp sensitivity ###
+==========================================================================
+(1) Independent ED cross-check: fermion.py engine vs clusters.py pipeline
+==========================================================================
+  N=1: max|clusters-fermion| (lowest 5) = 0.00e+00 ;  fermion-H asym=0.0e+00
+        clusters lowest: [-1.19454 -1.19454 -0.79405 -0.79405  2.28385]
+        fermion  lowest: [-1.19454 -1.19454 -0.79405 -0.79405  2.28385]
+  N=2: max|clusters-fermion| (lowest 5) = 1.75e-14 ;  fermion-H asym=0.0e+00
+        clusters lowest: [-1.99757 -1.9539  -1.9539  -1.9539   0.87299]
+        fermion  lowest: [-1.99757 -1.9539  -1.9539  -1.9539   0.87299]
+  N=3: max|clusters-fermion| (lowest 5) = 1.15e-14 ;  fermion-H asym=0.0e+00
+        clusters lowest: [-0.0956  -0.0956   0.21411  0.21411  0.8084 ]
+        fermion  lowest: [-0.0956  -0.0956   0.21411  0.21411  0.8084 ]
+
+==========================================================================
+(2) ZRS singlet check: <S^2> of the N=2 ('undoped', half-filled) ground state
+    singlet S=0 -> <S^2>=0 ; triplet S=1 -> <S^2>=2
+==========================================================================
+  Cu2O7 explicit-O   N=1: <S^2>=0.7500  -> S~0.500  (Sz=+0.5, E0=-1.19454, in-block gap=0.4005)
+  Cu2O7 explicit-O   N=2: <S^2>=0.0000  -> S~0.000  (Sz=+0.0, E0=-1.99757, in-block gap=0.0437)
+  Cu2O7 explicit-O   N=3: <S^2>=0.7500  -> S~0.500  (Sz=+0.5, E0=-0.09560, in-block gap=0.3097)
+  d+L lumped         N=1: <S^2>=0.7500  -> S~0.500  (Sz=+0.5, E0=-0.83002, in-block gap=0.5918)
+  d+L lumped         N=2: <S^2>=0.0000  -> S~0.000  (Sz=+0.0, E0=-1.15079, in-block gap=0.1048)
+  d+L lumped         N=3: <S^2>=0.7500  -> S~0.500  (Sz=+0.5, E0=1.83647, in-block gap=0.8444)
+
+==========================================================================
+(3) Fit-free hole distribution (full GS, no orbital choice): is 0.57 just ZRS?
+==========================================================================
+  Cu2O7 N=1: total holes on Cu=0.778  on O=0.222  O-fraction=0.222  (full-GS gap=0.0000)
+  Cu2O7 N=2: total holes on Cu=1.597  on O=0.403  O-fraction=0.202  (full-GS gap=0.0437)
+           added hole N=1->2: dCu=+0.819 dO=+0.181  -> 18% of the added hole on O
+  Cu2O7 N=3: total holes on Cu=1.734  on O=1.266  O-fraction=0.422  (full-GS gap=0.0000)
+           added hole N=2->3: dCu=+0.137 dO=+0.863  -> 86% of the added hole on O
+
+==========================================================================
+(4) Is the headline Dyson O-weight (0.57) robust to the (unverified) t_pp sign?
+==========================================================================
+  t_pp=+0.30: O-weight undoped=0.233 doped=0.569 | A undoped=0.385 doped=0.218 | S_local=0.692
+  t_pp=+0.00: O-weight undoped=0.233 doped=0.552 | A undoped=0.384 doped=0.218 | S_local=0.717
+  t_pp=-0.30: O-weight undoped=0.233 doped=0.569 | A undoped=0.385 doped=0.218 | S_local=0.692
+  t_pp=+0.60: O-weight undoped=0.235 doped=0.632 | A undoped=0.385 doped=0.262 | S_local=0.594

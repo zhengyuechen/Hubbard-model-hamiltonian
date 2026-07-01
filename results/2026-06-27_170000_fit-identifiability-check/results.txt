@@ -1,0 +1,18 @@
+Cu2O7 extended-fit identifiability check
+==================================================
+Full-model parameters: {'Delta': 3.0, 't_pd': 1.0, 't_pp': 0.3, 'U_d': 8.0, 'U_p': 4.0, 'V_pd': 0.5}
+Random starts: 40
+Runs reaching cost < 1e-6 (near-perfect spectrum match): 39
+
+Among near-perfect fits, spread of each parameter:
+param         min         max        mean         std
+  eps     -0.9943     -0.9943     -0.9943      0.0000
+    t      0.2002      0.2002      0.2002      0.0000
+    U      2.9725      2.9727      2.9727      0.0001
+    V      0.0347      0.0348      0.0347      0.0000
+    X      0.0227      0.1775      0.0743      0.0730
+    P     -2.9345      2.9815     -0.7377      1.5318
+
+Interpretation: if a parameter's spread across near-perfect fits is large
+(comparable to its magnitude), that parameter is NOT identifiable from the
+spectrum alone -- the fit is ill-posed and its value is not a discovery.

@@ -1,0 +1,39 @@
+Independent re-verification of the PI-prototype claims (ds100quarto env)
+======================================================================
+Re-ran the two load-bearing claims and probed one confound the prior
+assessment under-weighted. Script: verify.py (this folder).
+
+(1) Fixed-one-band projection drop -- REPRODUCES
+  code3 (d+L):   N=1 0.988 | N=2 0.978 | N=3 0.524
+  code1 (Cu2O7): N=1 0.999 | N=2 0.998 | N=3 0.702
+  -> the doped-sector drop is real and reproduces.
+
+(2) Extended-fit identifiability (code1), 30 random starts, all reach cost<1e-6 -- REPRODUCES
+  eps,t,U,V pinned (std=0)        -> identifiable
+  X  0.023..0.178 (std 0.075~mean)-> barely identifiable
+  P -2.94..+2.98 (std 1.62)       -> NOT identifiable, sign-indeterminate
+  -> the runaway P=-2.93 in code1's single run is a starting-point artifact, not a discovery.
+
+(3) CONFOUND probe (new): the fixed orbital is built from the N=1 sector, so the
+    "fit-free" projection drop is partly circular. Re-optimize the single active
+    orbital angle to MAXIMIZE the N=3 projection (code3):
+  N=1-derived orbital -> N=3 GS projection = 0.524
+  BEST single orbital  -> N=3 GS projection = 0.719  (theta=0.638)
+  -> ~0.20 of the 0.99->0.52 "drop" is just the N=1 orbital being suboptimal at N=3.
+     BUT the best single orbital still tops out at 0.72: a 2nd complementary orbital
+     is genuinely required. Reorganization is real, but the headline number overstates
+     it; a per-sector OPTIMAL orbital (S_{N,N+1} / A_N) is the clean diagnostic.
+
+(4) Cleaner, assumption-light signal (new): per-cell d vs L hole occupation vs doping
+    (code3, fit-free, no orbital choice, no saturation ambiguity):
+  N=1: n_d 0.40 n_L 0.10  (ligand frac 0.20)
+  N=2: n_d 0.84 n_L 0.16  (ligand frac 0.16)
+  N=3: n_d 0.96 n_L 0.54  (ligand frac 0.36)
+  -> the doping step N=2->N=3 puts ~76% of the added hole on the ligand (n_L 0.16->0.54).
+     This is the ZRS/ligand reorganization stated without any fixed-orbital choice --
+     a stronger Paper-1 headline than the projection drop.
+
+(5) Engine status: src/cuo_downfold is incomplete. fermion.py exports only
+    creation/annihilation/number; fixed_n_states, restrict, and model.py are MISSING,
+    so tests/test_fermion.py cannot import. "Reproduce via the tested engine" is not
+    yet actionable -- the engine must be finished first.

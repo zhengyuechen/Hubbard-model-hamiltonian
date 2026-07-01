@@ -1,0 +1,58 @@
+GATE 0 — dark-mediated dynamical d-wave pairing read (Cu4O12 @ HS), GS-weighted sandwich, z in [0,ret_top]
+====================================================================================================
+
+--- N=4 (parent): #ret=61 #dark=9 #unassigned=0 ---
+ret_top=4.6727  gap=0.0288  dropped_wt=0.0000  nm2_wt=0.9965
+min_eig(chi0)=1.0000e+00  gram_min_eig=6.1867e-01
+chi0 eigvals = [1.     1.     1.3606 1.6224]   g_d.chi0.g_d = 6.4897   g_s.chi0.g_s = 5.4422
+        z    sym     Dtilde  gf_agree
+   0.0000      d    +0.0000     False
+   0.2336      d    +0.0000     False
+   0.4673      d    +0.0000     False
+   0.7009      d    +0.0000     False
+   0.9345      d    +0.0000     False
+   1.1682      d    +0.0000     False
+   1.4018      d    +0.0000     False
+   1.6354      d    +0.0000     False
+   1.8691      d    +0.0000     False
+   2.1027      d    +0.0000     False
+   2.3363      d    +0.0000     False
+   2.5700      d    +0.0000     False
+   2.8036      d    +0.0000     False
+   3.0372      d    +0.0000     False
+   3.2709      d    +0.0000     False
+   3.5045      d    +0.0000     False
+   3.7381      d    +0.0000     False
+   3.9718      d    +0.0000     False
+   4.2054      d    +0.0000     False
+   4.4390      d    +0.0000     False
+   4.6727      d    +0.0000     False
+VERDICT (bubble metric) = MARGINAL   |   identity-metric would say = NULL
+
+--- N=5 (doped): #ret=32 #dark=24 #unassigned=0 ---
+ret_top=0.9315  gap=1.0683  dropped_wt=0.0000  nm2_wt=0.9934
+min_eig(chi0)=-1.6995e-16  gram_min_eig=6.1768e-01
+chi0 eigvals = [-0.   0.5  0.5  1. ]   g_d.chi0.g_d = 0.0000   g_s.chi0.g_s = 4.0000
+        z    sym     Dtilde  gf_agree
+   0.0000      s    +0.0000     False
+   0.0466      s    +0.0000     False
+   0.0932      s    +0.0000      True
+   0.1397      s    +0.0000     False
+   0.1863      s    +0.0000     False
+   0.2329      s    +0.0000     False
+   0.2795      s    +0.0000     False
+   0.3260      s    +0.0000     False
+   0.3726      s    +0.0000      True
+   0.4192      s    +0.0000     False
+   0.4658      s    +0.0000     False
+   0.5123      s    +0.0000     False
+   0.5589      s    +0.0000     False
+   0.6055      s    +0.0000     False
+   0.6521      s    +0.0000      True
+   0.6986      s    +0.0000     False
+   0.7452      s    +0.0000     False
+   0.7918      s    +0.0000     False
+   0.8384      s    +0.0000     False
+   0.8849      s    +0.0000     False
+   0.9315      s    +0.0000      True
+VERDICT (bubble metric) = MARGINAL   |   identity-metric would say = NULL

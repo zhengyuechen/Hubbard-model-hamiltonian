@@ -1,0 +1,25 @@
+PHASE 2 — operator decomposition on the retained sub-manifold (Cu4O12 @ HS)
+==============================================================================
+
+N=3: matched 52/56 states (retention>0.5), min-eig(M_sub)=0.599, identifiable rank 9/11
+   R2 (weight outside V_known) = 0.43%  (-> extended-Hubbard spans it (NULL-leaning))
+   couplings /t : U=+9.34  t=+1.00  tp=+0.07  V=-4.49  Vp=-4.91  J=+0.01  Jp=+0.00  X=-0.14  P=+0.17
+
+N=4: matched 61/70 states (retention>0.5), min-eig(M_sub)=0.619, identifiable rank 9/11
+   R2 (weight outside V_known) = 0.51%  (-> extended-Hubbard spans it (NULL-leaning))
+   couplings /t : U=+10.27  t=+1.00  tp=+0.06  V=-3.81  Vp=-4.47  J=+0.00  Jp=+0.00  X=-0.11  P=+0.20
+
+N=5: matched 32/56 states (retention>0.5), min-eig(M_sub)=0.618, identifiable rank 9/11
+   R2 (weight outside V_known) = 0.00%  (-> extended-Hubbard spans it (NULL-leaning))
+   couplings /t : U=+8.60  t=+1.00  tp=+0.02  V=-2.26  Vp=-2.77  J=-0.06  Jp=+0.00  X=-0.30  P=+0.76
+
+[N=4 robustness] gap-16 vs retained-61, big couplings /t:
+   U: 16-block -0.02   61-block +10.27   (DIFFER)
+   V: 16-block -10.45   61-block -3.81   (DIFFER)
+   J: 16-block +0.34   61-block +0.00   (DIFFER)
+
+[filling-dependence] coupling /t across sectors (robust difference = configuration-adaptive signal):
+   U/t: N3=+9.34 N4=+10.27 N5=+8.60  spread=1.67  <- FILLING-DEPENDENT
+   V/t: N3=-4.49 N4=-3.81 N5=-2.26  spread=2.23  <- FILLING-DEPENDENT
+   J/t: N3=+0.01 N4=+0.00 N5=-0.06  spread=0.06  
+   X/t: N3=-0.14 N4=-0.11 N5=-0.30  spread=0.18  

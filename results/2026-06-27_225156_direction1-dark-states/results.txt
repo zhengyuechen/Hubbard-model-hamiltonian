@@ -1,0 +1,14 @@
+DIRECTION 1 — one-band-dark vs retained states of Cu4O12 (HS)
+==========================================================================
+
+N=4 (parent): 61 retained, 9 dark, of 70 low-energy states
+   retained (proj>0.5)   : E-E0=[0.00,4.67]  O-frac=0.32  spin=-0.001  charge=-0.032  d-pair=+0.891
+   dark (proj<0.1)       : E-E0=[4.70,4.72]  O-frac=0.41  spin=-0.138  charge=-0.030  d-pair=+1.483
+
+N=5 (doped): 32 retained, 24 dark, of 56 low-energy states
+   retained (proj>0.5)   : E-E0=[0.00,0.93]  O-frac=0.32  spin=+0.002  charge=-0.000  d-pair=+1.416
+   dark (proj<0.1)       : E-E0=[2.00,2.11]  O-frac=0.38  spin=-0.146  charge=-0.000  d-pair=+2.362
+
+Reading: if 'dark' shows larger d-pair or charge magnitude than 'retained',
+the one-band model is deleting low-energy pairing/charge physics (the breakthrough
+thread). If dark ~ retained, the dark states are not special for SC (honest null).

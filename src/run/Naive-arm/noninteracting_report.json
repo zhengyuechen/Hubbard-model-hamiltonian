@@ -1,0 +1,66 @@
+{
+  "band_edges": {
+    "alpha-bonding": [
+      -2.05,
+      1.95
+    ],
+    "alpha-antibonding": [
+      -1.95,
+      2.05
+    ],
+    "beta-bonding": [
+      -0.5,
+      0.30000000000000004
+    ],
+    "beta-antibonding": [
+      0.7,
+      1.5
+    ]
+  },
+  "params": {
+    "t_a": 0.5,
+    "t_b": 0.1,
+    "tp_a": 0.05,
+    "tp_b": 0.6,
+    "Delta": 0.5
+  },
+  "beta-bonding half-filled": {
+    "Ef": -0.09946236559139798,
+    "n_total": 2.793961111111111,
+    "occ": {
+      "alpha-bonding": 0.939,
+      "alpha-antibonding": 0.849,
+      "beta-bonding": 1.006,
+      "beta-antibonding": 0.0
+    },
+    "DOS_total_states_per_eV_site": 9.407751937984658
+  },
+  "overall half-filling n=4": {
+    "Ef": 0.14032258064516157,
+    "n_total": 3.99825,
+    "occ": {
+      "alpha-bonding": 1.183,
+      "alpha-antibonding": 1.1,
+      "beta-bonding": 1.715,
+      "beta-antibonding": 0.0
+    },
+    "DOS_total_states_per_eV_site": 3.7664082687339153
+  },
+  "van_Hove_energies": [
+    -1.7388124999999999,
+    -1.4378125000000002,
+    -1.2873125,
+    -0.09943750000000007,
+    1.0991874999999998,
+    1.7388124999999999
+  ],
+  "scales": {
+    "W_alpha": 4.0,
+    "W_beta": 0.8,
+    "beta_bond_antibond_split": 1.2,
+    "U_over_W_alpha": 0.75,
+    "U_over_W_beta": 3.75,
+    "Kanamori_check_Uprime_eq_U_minus_2J": 0.0,
+    "beta_bond_antibond_gap": 0.3999999999999999
+  }
+}

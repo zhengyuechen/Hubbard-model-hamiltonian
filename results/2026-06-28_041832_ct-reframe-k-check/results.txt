@@ -1,0 +1,5 @@
+N=4: 130 lowest states; retained two-band weight>0.5 -> k=64
+teeth need k>107  ->  VACUOUS (pause confirmed)
+time=42s ; retained-weight of lowest 20: [0.99  0.991 0.991 0.991 0.993 0.993 0.993 0.993 0.993 0.993 0.993 0.994
+ 0.994 0.994 0.994 0.994 0.962 0.964 0.964 0.964]
+# states with weight>0.5 among first 130; max weight=0.994, min=0.000

@@ -1,0 +1,34 @@
+PHASE 1 -- projection downfolding on Cu2O7 (Hybertsen-Schluter params)
+==========================================================================
+
+[A] Canonical effective Hamiltonian reproduces the exact spectrum?
+    N=1: max|eig(H_eff)-exact| = 1.33e-15   min overlap eigenvalue = 0.997   (low overlap => fixed basis failing)
+    N=2: max|eig(H_eff)-exact| = 2.66e-15   min overlap eigenvalue = 0.279   (low overlap => fixed basis failing)
+    N=3: max|eig(H_eff)-exact| = 1.67e-16   min overlap eigenvalue = 0.600   (low overlap => fixed basis failing)
+    -> worst reproduction error 2.7e-15: H_eff is the exact low-energy operator,
+       built by projection, not fitted to eigenvalues.
+
+[B] Couplings from projection (matrix elements -> uniquely determined)
+      const = +0.3569
+        eps = -1.7179
+          t = +0.2523   (|.|/t = 1.00)
+          U = +3.8032   (|.|/t = 15.07)
+          V = +0.4399   (|.|/t = 1.74)
+          X = -0.0475   (|.|/t = 0.19)
+          P = +0.0331   (|.|/t = 0.13)
+          J = +0.0096   (|.|/t = 0.04)
+    operator-fit residual: 0.94% of ||H_eff||  (small => dictionary spans it)
+
+    Identifiability contrast for pair hopping P:
+      projection (this method): P = +0.0331   (single determined value)
+      eigenvalue fit (old):     P in [-3.59, +3.76], std 2.02  -> NOT identifiable
+    -> the precondition holds: projection makes the beyond-Hubbard couplings real numbers.
+
+[C] Fixed-basis complexity metric C  (4 local states + operator term)
+       eps  C (indicator)   C (weighted)
+      0.02          10.00          22.18
+      0.05           9.00          22.18
+      0.10           9.00          22.18
+      0.20           7.00          22.18
+    (this is the FIXED side; the adaptive side + the fixed-vs-adaptive comparison,
+     swept over eps/weighting, is the actual novelty gate and comes next.)

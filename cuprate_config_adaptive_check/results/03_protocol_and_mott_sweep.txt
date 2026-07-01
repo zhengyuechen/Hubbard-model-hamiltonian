@@ -1,0 +1,18 @@
+(a) PROTOCOL: joint-fit-all  vs  fit-N12-predict-N3   (Cu2O7, Delta=3)
+     tU: joint-all RMSE = 0.0397   |   fit N12 RMSE = 0.0125, PREDICT N3 RMSE = 0.1475
+   full: joint-all RMSE = 0.0001   |   fit N12 RMSE = 0.0000, PREDICT N3 RMSE = 1.2591
+
+(b) Cu2O7 beyond-Hubbard magnitude vs Delta (cuprate ~3 -> small/Mott = nickelate-like)
+    Delta |  RMSE tU | RMSE full |    |X| |    |P| |      V
+   --------------------------------------------------------
+      0.0 |   0.0532 |    0.0167 |  0.200 |  0.110 |  0.088
+      1.0 |   0.0510 |    0.0141 |  0.197 |  0.092 |  0.107
+      2.0 |   0.0460 |    0.0006 |  0.038 |  0.046 |  0.132
+      3.0 |   0.0397 |    0.0001 |  0.026 |  0.033 |  0.134
+      4.0 |   0.0339 |    0.0001 |  0.014 |  0.021 |  0.131
+      6.0 |   0.0290 |    0.0004 |  0.011 |  0.006 |  0.116
+
+Reading: if predict-N3 >> joint-all, the chat's 'fixed basis fails in doped sector'
+was mostly an extrapolation artifact. If |X| stays small across all Delta, the
+configuration-adaptive upgrade is negligible for these Cu-O clusters.
+

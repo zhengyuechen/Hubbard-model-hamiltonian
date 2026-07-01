@@ -1,0 +1,4 @@
+DMRG (block2) vs ED — Emery 2xN Cu-O bridging-O sweep, parent filling, Sz=0
+2x2: E_DMRG=-2.661796  E_ED=-2.661796  rel_err=1.50e-13
+2x3: E_DMRG=-4.555834  E_ED=-4.555834  rel_err=4.56e-12
+2x4: E_DMRG=-6.447639  E_ED=N/A (ED dim=30,260,340)

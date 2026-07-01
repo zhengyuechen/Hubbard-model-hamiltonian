@@ -1,0 +1,2 @@
+N=4: dim=1820  nops(<=2-body)=5792  time=45.5s  rank=1830/1830  non-vacuous=False  peak_py_mem=336MB
+N=5: dim=4368  nops(<=2-body)=5792  time=82.2s  rank=1830/1830  non-vacuous=False  peak_py_mem=337MB

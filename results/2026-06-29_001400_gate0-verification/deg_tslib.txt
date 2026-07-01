@@ -1,0 +1,77 @@
+numpy version: 2.1.2
+scipy version: 1.16.3
+
+====================================================================================================
+FILLING N=4  (reference sector = N-2 = 2)
+====================================================================================================
+  N=4 split: n_retained=61 n_dark=9 n_unassigned=0 ret_top=4.6727 gap=0.0288
+  (N-2)=2 reference sector: min eig = -3.438737
+  lowest 6 eigenvalues: [-3.4387 -3.1869 -3.1869 -3.1869 -3.1869 -3.1869]
+  gaps above min (eig-emin): [0.     0.2518 0.2518 0.2518 0.2518 0.2518]
+  --> DEGENERACY d = 1 (states within 1e-8 of min)
+
+  [module nm2_reference -> A2[:,0]] (nm2_weight=0.9965, z=2.3363)
+    gd.chi0.gd=6.490e+00  gs.chi0.gs=5.442e+00  |chi0.gd|=3.245e+00  min_eig(chi0)=1.000e+00  rank=4  lam_lead=-1.189e-27  |M|max=1.333e-27  d_ov=0.22 s_ov=0.11 sym=mixed
+
+  (i) INDIVIDUAL degenerate members m=0..0:
+    m=0: gd.chi0.gd=6.490e+00  gs.chi0.gs=5.442e+00  |chi0.gd|=3.245e+00  min_eig(chi0)=1.000e+00  rank=4  lam_lead=-1.189e-27  |M|max=1.333e-27  d_ov=0.22 s_ov=0.11 sym=mixed
+
+  (ii) RANDOM combos within the d=1 manifold (n=5, seed=0):
+    (manifold non-degenerate, d=1 -> no combos)
+
+  (iii) ENSEMBLE reference: chi0_ens=(1/d)sum P_m^T P_m, M_ens=(1/d)sum P_m^T W P_m:
+    gd.chi0.gd=6.490e+00  gs.chi0.gs=5.442e+00  |chi0.gd|=3.245e+00  min_eig(chi0)=1.000e+00  rank=4  lam_lead=-1.189e-27  |M|max=1.333e-27  d_ov=0.22 s_ov=0.11 sym=mixed
+    chi0_ens eigvals: [1.     1.     1.3606 1.6224]
+
+  SUMMARY N=4:
+    g_d.chi0.g_d across ALL refs: min=6.490e+00 max=6.490e+00
+    |M|_max across ALL refs:      min=1.333e-27 max=1.333e-27
+    |lam_lead| across ALL refs:   min=1.189e-27 max=1.189e-27
+    g_d annihilated (<1e-9) for: 0/3 refs
+    M ~ machine-zero (<1e-12) for: 3/3 refs
+
+====================================================================================================
+FILLING N=5  (reference sector = N-2 = 3)
+====================================================================================================
+  N=5 split: n_retained=32 n_dark=24 n_unassigned=0 ret_top=0.9315 gap=1.0683
+  (N-2)=3 reference sector: min eig = -4.425613
+  lowest 6 eigenvalues: [-4.4256 -4.4256 -4.4256 -4.4256 -4.406  -4.406 ]
+  gaps above min (eig-emin): [0.0000e+00 7.9936e-15 4.7073e-14 5.1514e-14 1.9648e-02 1.9648e-02]
+  --> DEGENERACY d = 4 (states within 1e-8 of min)
+
+  [module nm2_reference -> A2[:,0]] (nm2_weight=0.9934, z=0.4658)
+    gd.chi0.gd=1.665e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=9.876e-16  min_eig(chi0)=5.551e-17  rank=3  lam_lead=-1.409e-26  |M|max=4.901e-27  d_ov=0.00 s_ov=0.07 sym=mixed
+
+  (i) INDIVIDUAL degenerate members m=0..3:
+    m=0: gd.chi0.gd=-3.331e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=4.246e-16  min_eig(chi0)=0.000e+00  rank=3  lam_lead=-1.161e-26  |M|max=3.517e-27  d_ov=0.00 s_ov=0.03 sym=mixed
+    m=1: gd.chi0.gd=1.110e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=3.189e-16  min_eig(chi0)=-5.551e-17  rank=3  lam_lead=-6.897e-27  |M|max=2.307e-27  d_ov=0.00 s_ov=0.16 sym=mixed
+    m=2: gd.chi0.gd=-1.110e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=5.756e-16  min_eig(chi0)=-5.551e-17  rank=3  lam_lead=-1.500e-26  |M|max=6.648e-27  d_ov=0.00 s_ov=0.18 sym=mixed
+    m=3: gd.chi0.gd=-1.665e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=1.066e-15  min_eig(chi0)=-7.454e-17  rank=3  lam_lead=-7.721e-26  |M|max=1.662e-26  d_ov=0.00 s_ov=0.02 sym=mixed
+
+  (ii) RANDOM combos within the d=4 manifold (n=5, seed=0):
+    r=0: gd.chi0.gd=5.551e-17  gs.chi0.gs=4.000e+00  |chi0.gd|=3.189e-16  min_eig(chi0)=2.776e-17  rank=3  lam_lead=-2.577e-26  |M|max=9.032e-27  d_ov=0.00 s_ov=0.04 sym=mixed
+    r=1: gd.chi0.gd=2.220e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=3.765e-16  min_eig(chi0)=6.489e-17  rank=3  lam_lead=-4.448e-26  |M|max=1.043e-26  d_ov=0.00 s_ov=0.02 sym=mixed
+    r=2: gd.chi0.gd=-3.886e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=2.289e-16  min_eig(chi0)=5.551e-17  rank=3  lam_lead=-9.092e-27  |M|max=4.027e-27  d_ov=0.00 s_ov=0.18 sym=mixed
+    r=3: gd.chi0.gd=4.996e-16  gs.chi0.gs=4.000e+00  |chi0.gd|=4.628e-16  min_eig(chi0)=0.000e+00  rank=3  lam_lead=-1.887e-26  |M|max=4.202e-27  d_ov=0.00 s_ov=0.00 sym=mixed
+    r=4: gd.chi0.gd=5.551e-17  gs.chi0.gs=4.000e+00  |chi0.gd|=9.478e-16  min_eig(chi0)=1.256e-16  rank=3  lam_lead=-8.127e-26  |M|max=1.325e-26  d_ov=0.00 s_ov=0.00 sym=mixed
+
+  (iii) ENSEMBLE reference: chi0_ens=(1/d)sum P_m^T P_m, M_ens=(1/d)sum P_m^T W P_m:
+    gd.chi0.gd=-5.551e-17  gs.chi0.gs=4.000e+00  |chi0.gd|=3.724e-16  min_eig(chi0)=0.000e+00  rank=3  lam_lead=-2.263e-26  |M|max=5.094e-27  d_ov=0.00 s_ov=0.01 sym=mixed
+    chi0_ens eigvals: [0.  0.5 0.5 1. ]
+
+  SUMMARY N=5:
+    g_d.chi0.g_d across ALL refs: min=-3.886e-16 max=4.996e-16
+    |M|_max across ALL refs:      min=2.307e-27 max=1.662e-26
+    |lam_lead| across ALL refs:   min=6.897e-27 max=8.127e-26
+    g_d annihilated (<1e-9) for: 11/11 refs
+    M ~ machine-zero (<1e-12) for: 11/11 refs
+
+####################################################################################################
+OVERALL VERDICT LOGIC
+####################################################################################################
+N=4: degeneracy d=1
+  d-annihilation flips across refs? NO (invariant)  [annihilated in 0/3]
+  M~0 flips across refs?            NO (invariant)  [M~0 in 3/3]
+N=5: degeneracy d=4
+  d-annihilation flips across refs? NO (invariant)  [annihilated in 11/11]
+  M~0 flips across refs?            NO (invariant)  [M~0 in 11/11]

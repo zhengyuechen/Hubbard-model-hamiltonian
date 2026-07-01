@@ -1,0 +1,22 @@
+t_pp ROBUSTNESS of the Cu4O12 operator hunt (fixed ZR projector; t_pp in the true Hamiltonian)
+============================================================================================
+ZR Wannier Lowdin min-eig = 0.892  (projector is identical at all t_pp)
+
+################  t_pp = 0.0 eV  ################
+  O-weight parent N=4: holes Cu=3.177  O=0.823   O-fraction=0.206
+  O-weight doped  N=5: holes Cu=3.365  O=1.635   O-fraction=0.327
+  N=3: matched 52, min-eig(M)=0.599, rank 12/14, named-R2= 0.37%  |  complete-2body R2(<=2)= 0.30% (rank 178/1378)
+  N=4: matched 61, min-eig(M)=0.619, rank 12/14, named-R2= 0.47%  |  complete-2body R2(<=2)= 0.41% (rank 178/1891)
+  N=5: matched 32, min-eig(M)=0.618, rank 11/14, named-R2= 0.00%  |  complete-2body R2(<=2)= 0.00% (rank 141/528)
+  joint cross-sector R2 = 0.80%   shared V/t = -2.48, U/t = +11.60   (73s)
+
+################  t_pp = 0.65 eV  ################
+  O-weight parent N=4: holes Cu=3.166  O=0.834   O-fraction=0.208
+  O-weight doped  N=5: holes Cu=3.311  O=1.689   O-fraction=0.338
+  N=3: matched 32, min-eig(M)=0.973, rank 12/14, named-R2= 1.27%  |  complete-2body R2(<=2)= 0.00% (rank 142/528)
+  N=4: matched 25, min-eig(M)=0.505, rank 12/14, named-R2= 0.15%  |  complete-2body R2(<=2)= 0.00% (rank 97/325)
+  N=5: matched 24, min-eig(M)=0.515, rank 11/14, named-R2= 3.07%  |  complete-2body R2(<=2)= 0.00% (rank 92/300)
+  joint cross-sector R2 = 2.46%   shared V/t = -1.97, U/t = +10.63   (41s)
+
+Reading: if R2(<=2) stays ~0 and named-R2 ~0 at t_pp=0.65, the 2-body/extended-Hubbard null is
+robust to O-O hopping. If R2(<=2) rises with t_pp, the t_pp=0 choice had suppressed the novelty.

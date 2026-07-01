@@ -1,0 +1,22 @@
+numpy version: 1.24.3
+scipy version: 1.10.1
+
+====================================================================================================
+FILLING N=4  (reference sector = N-2 = 2)
+====================================================================================================
+Traceback (most recent call last):
+  File "verify_degeneracy.py", line 195, in <module>
+    main()
+  File "verify_degeneracy.py", line 177, in main
+    res4 = run_filling(4)
+  File "verify_degeneracy.py", line 62, in run_filling
+    w, A = project(N, spin_lift(W))
+  File "D:\Software\My Drive\Ran's Lab\projects\research-agents\Hubbard-model-hamiltonian\src\cuo_downfold\phase2_decompose.py", line 126, in project
+    H, basis = clusters.build_cu4o12(N, HS)
+  File "D:\Software\My Drive\Ran's Lab\projects\research-agents\Hubbard-model-hamiltonian\src\cuo_downfold\models\clusters.py", line 359, in build_cu4o12
+    ns, sg = apply_cdag_c(state, a, b)
+  File "D:\Software\My Drive\Ran's Lab\projects\research-agents\Hubbard-model-hamiltonian\src\cuo_downfold\models\clusters.py", line 59, in apply_cdag_c
+    s1, sg1 = _annihilate(state, q)
+  File "D:\Software\My Drive\Ran's Lab\projects\research-agents\Hubbard-model-hamiltonian\src\cuo_downfold\models\clusters.py", line 45, in _annihilate
+    sign = -1 if (int(state & ((1 << p) - 1)).bit_count() % 2) else 1
+AttributeError: 'int' object has no attribute 'bit_count'

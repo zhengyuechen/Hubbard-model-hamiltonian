@@ -1,0 +1,18 @@
+numpy 2.4.5 scipy 1.17.1 
+
+N=4: 70 exact states; one-band weight spectrum (sorted desc):
+  top 10:    [0.9857 0.9857 0.9857 0.9856 0.9856 0.9856 0.9856 0.9856 0.9856 0.9856]
+  around cut: [0.6348 0.6215 0.     0.     0.    ]
+  bottom 5:  [0. 0. 0. 0. 0.]
+  buckets: retained(>0.5)=61  intermediate[0.1,0.5]=0  dark(<0.1)=9
+           of dark: <1e-6 -> 9,  <1e-12 -> 9
+  => the 'dark' states carry weight <1e-6 (in fact <1e-12): a clean bimodal split, no physical CT weight in the one-band space to mediate pairing.
+
+N=5: 56 exact states; one-band weight spectrum (sorted desc):
+  top 10:    [0.7871 0.7871 0.7871 0.7871 0.7855 0.7855 0.7855 0.7855 0.7661 0.7661]
+  around cut: [0.6177 0.6177 0.     0.     0.    ]
+  bottom 5:  [0. 0. 0. 0. 0.]
+  buckets: retained(>0.5)=32  intermediate[0.1,0.5]=0  dark(<0.1)=24
+           of dark: <1e-6 -> 24,  <1e-12 -> 24
+  => the 'dark' states carry weight <1e-6 (in fact <1e-12): a clean bimodal split, no physical CT weight in the one-band space to mediate pairing.
+

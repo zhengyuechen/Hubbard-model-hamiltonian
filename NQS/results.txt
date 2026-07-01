@@ -1,0 +1,22 @@
+Single-band Fermi-Hubbard, half-filling, PBC, U/t=8.0, t=1.0
+Controlled head-to-head on 2x3 (6 sites, Hilbert dim 400); complex RBM alpha=4, best of 3 seeds.
+MC = sampled energy (what VMC reports); EXACT-VAR = true <psi|H|psi> (what MC SHOULD equal).
+
+        method       E (MC)   E (true)   err(MC)  err(true)
+exact (Lanczos)      -2.3108         --        --         --
+      RBM + SR   (diverged)         --        --         --   <- |E| overflowed all seeds
+    RBM + Adam      -1.3350    -1.1701     42.2%      49.4%
+
+HONEST READ (see FINDINGS.md):
+ * Adam arm is the one robust, reproducible result: it converges to a stable variational
+   state with MC ~ true (the sampler is HONEST), but both are ~50% above exact -- a plain RBM
+   simply does not represent the 2D Hubbard ground state.
+ * SR arm DIVERGES (|E| overflows) on every seed -- the standard VMC accelerator is
+   numerically unstable on this ansatz. In its pre-divergence transient the MC energy drops
+   BELOW the true variational energy (a snapshot caught MC -2.13 vs true +0.19): the optimizer
+   momentarily fools its own sampler. That transient under-report is what NaN'd the original
+   multi-size scan -- so any 'SR beats ED' number is doubly untrustworthy.
+ * Scaling is worse still: with a fixed recipe even Adam overflows by 3x4 (E ~ -1e13), and
+   there is no ED to catch it -- which is why no >6-site NQS number is reported here.
+ * A trustworthy NQS needs a fermion-aware ansatz (Slater-Jastrow / backflow) + exact-var
+   validation -- a research-scale build, not this one-file demo.

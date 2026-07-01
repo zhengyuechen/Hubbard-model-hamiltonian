@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# block2 DMRG solver scratch (regenerable MPS tensors) — keep the analysis records, drop the dumps
+scratch_*/
+DMRG/scratch/

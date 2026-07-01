@@ -1,0 +1,15 @@
+CT-reframe two-band operator-basis feasibility pre-flight
+=========================================================
+Model space: 4 sites x 2 bands (ZR + antibonding b1g CT) x 2 spin = 16 spin-orbitals.
+
+Model-space sector dims C(16,N): N=3:560  N=4:1820  N=5:4368   (ED projection trivial)
+
+Complete <=2-body two-band dictionary (Sz-conserving, Hermitian-deduped): ~2896 operators
+  <=1-body raw pairs: 128 ; <=2-body raw pairs: 5664
+
+Memory if all operators held dense (dim x dim): N=4 ~77 GB, N=5 ~442 GB  -> INFEASIBLE to hold all.
+Fit cost: each operator enters as C^T O C (k x k, k ~ tens) -> the FIT is cheap.
+
+VERDICT: feasible with a STREAMING/sparse operator arm (build each op -> project to kxk -> discard),
+NOT the one-band list-returning kbody_ops. Named two-band Hubbard-Kanamori dictionary (dozens of ops)
+is trivially feasible as the baseline; the streamed complete basis is the non-vacuity check. No HPC.

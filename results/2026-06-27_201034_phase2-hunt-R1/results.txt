@@ -1,0 +1,15 @@
+PHASE 2 operator hunt — gate R1 (one-band adequacy), Cu4O12 @ HS
+==========================================================================
+ZR Wannier (one per Cu) Löwdin conditioning: min overlap eig = 0.892 (ok)
+R1 = 1 - retained weight of the exact GS in the 4-site one-band ZR space.
+Pre-committed: retained >= 0.5 -> proceed to operator decomposition; < 0.5 -> one-band
+inadequate -> plaquette unit (the result).
+
+N=4 (parent): dim=35960, kept 12700 significant components, E0=-5.1994
+   retained weight in one-band = 0.986   ->  R1 = 0.014   (one-band OK)
+N=5 (doped): dim=201376, kept 120500 significant components, E0=-2.6743
+   retained weight in one-band = 0.787   ->  R1 = 0.213   (one-band OK)
+
+Note: the ZR orbital includes each Cu's 4 oxygens (with tails), so terminal-O weight is
+partly captured. R1 tells us whether the standard 4-site one-band downfolding is even
+valid here before we read any operators off it.

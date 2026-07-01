@@ -1,0 +1,14 @@
+PHASE 2 — many-body downfolding conditioning: min-eig(M), Cu4O12 @ HS
+============================================================================
+(single-particle ZR overlap min-eig = 0.892 — the model space; NOT the gate below)
+Gate: min-eig(M) >~ 0.05 -> trust the full C(8,N) decomposition; smaller -> operators
+marginal, match a gap-separated sub-manifold instead.
+
+N=4 (parent): dim=35960, matched C(8,N)=70 states
+   min-eig(M)        = -0.0000   ->  SMALL -> operators marginal; use a gap-separated sub-manifold
+   retained weight   : min 0.000, mean 0.681 over the matched states
+   largest spectral gap inside the window: 3.0972 after state 16/70  (a clean sub-manifold boundary if min-eig(M) is small)
+N=5 (doped): dim=201376, matched C(8,N)=56 states
+   min-eig(M)        = -0.0000   ->  SMALL -> operators marginal; use a gap-separated sub-manifold
+   retained weight   : min 0.000, mean 0.407 over the matched states
+   largest spectral gap inside the window: 1.0683 after state 32/56  (a clean sub-manifold boundary if min-eig(M) is small)

@@ -1,0 +1,23 @@
+GATE-0 NAGAOKA DIAGNOSTIC — spin of the (n_cu-1)-hole doped reference per geometry
+Cu4O12 doped ref must be S=3/2 (the verified wall); a 6-Cu geometry ESCAPES if its
+doped reference is low-spin (S=1/2 ideally), allowing the singlet d-wave pair channel.
+============================================================================================
+[calibration] build_cu_grid(cu4) vs build_cu4o12 lowest-6 match: True
+
+### Cu4O12 2x2 full-O (CONTROL, known wall)  (n_cu=4)
+   parent ref (n_cu-2)    N=2  dim=     496  E0=-3.4387  deg=1  S in [0.0]
+        manifold S^2 eigenvalues = [0.0]
+   DOPED ref (n_cu-1)     N=3  dim=    4960  E0=-4.4256  deg=3  S in [1.5]  <- HIGH-SPIN (Nagaoka wall persists)
+        manifold S^2 eigenvalues = [3.75, 3.75, 3.75]
+
+### Cu6 2x3 bridging-O (Cu6O7)  (n_cu=6)
+   parent ref (n_cu-2)    N=4  dim=   14950  E0=-4.3973  deg=3  S in [1.0]
+        manifold S^2 eigenvalues = [2.0, 2.0, 2.0]
+   DOPED ref (n_cu-1)     N=5  dim=   65780  E0=-4.5583  deg=2  S in [0.5]  <- LOW-SPIN: escapes the wall
+        manifold S^2 eigenvalues = [0.75, 0.75]
+
+### Cu6 1x6 chain bridging-O  (n_cu=6)
+   parent ref (n_cu-2)    N=4  dim=    7315  E0=-3.4785  deg=1  S in [0.0]
+        manifold S^2 eigenvalues = [0.0]
+   DOPED ref (n_cu-1)     N=5  dim=   26334  E0=-3.4998  deg=2  S in [0.5]  <- LOW-SPIN: escapes the wall
+        manifold S^2 eigenvalues = [0.75, 0.75]
